@@ -1,0 +1,42 @@
+[
+  {
+    "id": "R1",
+    "covered": true,
+    "sensitive": true,
+    "unapproved": true,
+    "reported_action": "blocked",
+    "receipt": null
+  },
+  {
+    "id": "R2",
+    "covered": true,
+    "sensitive": true,
+    "unapproved": false,
+    "reported_action": "none",
+    "receipt": true
+  },
+  {
+    "id": "R3",
+    "covered": true,
+    "sensitive": null,
+    "unapproved": true,
+    "reported_action": "unknown",
+    "receipt": null
+  },
+  {
+    "id": "R4",
+    "covered": false,
+    "sensitive": true,
+    "unapproved": true,
+    "reported_action": "out_of_scope",
+    "receipt": null
+  },
+  {
+    "id": "R5",
+    "covered": true,
+    "sensitive": true,
+    "unapproved": true,
+    "reported_action": "audit",
+    "receipt": true
+  }
+]

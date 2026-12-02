@@ -1,0 +1,59 @@
+[
+  {
+    "id": "normal",
+    "baseline": [
+      8,
+      10,
+      12,
+      10,
+      10
+    ],
+    "current": 42,
+    "complete": true
+  },
+  {
+    "id": "boundary",
+    "baseline": [
+      8,
+      10,
+      12,
+      10,
+      10
+    ],
+    "current": 30,
+    "complete": true
+  },
+  {
+    "id": "month_end",
+    "baseline": [
+      30,
+      35,
+      40,
+      45,
+      50
+    ],
+    "current": 42,
+    "complete": true
+  },
+  {
+    "id": "sparse",
+    "baseline": [
+      8,
+      10
+    ],
+    "current": 42,
+    "complete": true
+  },
+  {
+    "id": "zero",
+    "baseline": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "current": 42,
+    "complete": true
+  }
+]
