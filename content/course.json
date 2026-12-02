@@ -1,7 +1,7 @@
 {
   "title": "네트워크 트래픽 분석과 위협 탐지",
   "part": "기초 네트워크 분석",
-  "updated": "2026-11-25",
+  "updated": "2026-12-02",
   "lessons": [
     {
       "id": 1,
@@ -659,7 +659,7 @@
       "id": 46,
       "slug": "46-snort-content-search",
       "title": "Snort에서 콘텐츠 검색 범위를 바이트로 읽기",
-      "description": "절대·상대 검색 창을 검산하고 고정 문자열과 정규식이 적용되는 조건을 비교합니다.",
+      "description": "UDP PCAP 실습으로 절대·상대 검색 창, 이진 표식, 정규식이 경보에 주는 차이를 비교합니다.",
       "day_lesson": 7,
       "printed_pages": [
         78,
@@ -667,15 +667,15 @@
       ],
       "day": 3,
       "status": "published",
-      "updated": "2026-11-20",
-      "minutes": 50,
+      "updated": "2026-12-02",
+      "minutes": 70,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 47,
       "slug": "47-snort-stream-alert-validation",
       "title": "TCP 재조립과 Snort 경보를 검증하기",
-      "description": "나뉜 정상 메시지의 순서 번호를 따라가고 방향·세션 상태·경보 필터를 구분합니다.",
+      "description": "TCP PCAP 실습으로 여러 세션을 연결하고 포트·방향·재조립에 따른 검출 차이를 확인합니다.",
       "day_lesson": 8,
       "printed_pages": [
         89,
@@ -683,8 +683,8 @@
       ],
       "day": 3,
       "status": "published",
-      "updated": "2026-11-20",
-      "minutes": 50,
+      "updated": "2026-12-02",
+      "minutes": 70,
       "editorial_status": "detailed_revision"
     },
     {

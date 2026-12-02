@@ -83,6 +83,12 @@
   ],
   "final_review": ".learning/reviews/day-three-final-20261120.md",
   "textbook_coverage_review": "completed",
-  "separate_workbook_verification": "pending_source_access",
+  "separate_workbook_verification": "partial",
+  "workbook_supplements": {
+    "3.5": {
+      "lesson_ids": [46, 47],
+      "review": ".learning/reviews/day-three-workbook-3-5-20261202.md"
+    }
+  },
   "original_capture_verification": "pending_source_access"
 }
