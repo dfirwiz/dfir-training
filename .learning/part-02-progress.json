@@ -42,11 +42,11 @@
   "completed_pdf_through": 186,
   "next_lesson_id": 39,
   "next_printed_page": null,
-  "updated": "2026-11-18",
+  "updated": "2026-12-02",
   "scope": "Textbook goals (printed 4–184) and four supplied lab PDFs cross-checked. Lesson17 adds a synthetic correlation exercise. Separate capstone workbook materials referenced by the textbook remain unavailable.",
   "review": ".learning/reviews/day-two-final-goals-20261118.md",
   "validation_limits": [
-    "Current six-PCAP rerun and Wireshark/tcpdump/TShark filter-engine execution not performed.",
+    "Six local captures re-read offline on 2026-12-02 (1,067 stored records). Filter-engine and endpoint behavior not tested.",
     "Target VM/socket/IDS/endpoint acceptance and score-server behavior not reproduced.",
     "Physical mobile/touch/device emulation not tested; actual narrow CSS viewport checked."
   ],
@@ -157,10 +157,10 @@
       "live_index_sha256": "39afd088101e5407e2b556c94f111d9210aa69c99555e182d500910eae570fe6",
       "render_review": "Public desktop 1363x936 and narrow CSS viewport 454x312; no root overflow. New timeline table internally scrolls from 0 to 170.67 CSS px. Physical mobile and touch not tested."
     },
-    "updated": "2026-11-18",
+    "updated": "2026-12-02",
     "publication_pending": null,
     "last_validation_limits": [
-      "Current six-PCAP rerun and Wireshark/tcpdump/TShark filter-engine execution not performed.",
+      "Six local captures re-read offline on 2026-12-02 (1,067 stored records). Filter-engine and endpoint behavior not tested.",
       "Target VM/socket/IDS/endpoint acceptance and score-server behavior not reproduced.",
       "Physical mobile/touch/device emulation not tested; actual narrow CSS viewport checked."
     ],
@@ -170,7 +170,7 @@
       "page_coverage_is_not_completion": true,
       "unresolved": [
         "Separate capstone workbook/score-server source-item check",
-        "PCAP, filter engine and endpoint verification limits retained"
+        "Filter-engine, endpoint and score-server behavior not verified; six-capture stored-byte inventory rechecked."
       ],
       "review": ".learning/reviews/day-two-final-goals-20261118.md",
       "textbook_printed_range": [
@@ -178,7 +178,16 @@
         184
       ],
       "available_lab_primary_goals": 18,
-      "available_lab_extra_goals": 5
+      "available_lab_extra_goals": 5,
+      "latest_source_check": {
+        "date": "2026-12-02",
+        "source_locator": "Workbook setup guide refers learners to My Labs in the OnDemand portal or instructions from their live instructor.",
+        "capture_files": 6,
+        "stored_records": 1067,
+        "captured_frame_bytes": 215360,
+        "ethernet_ipv4_frames": 1014,
+        "score_server_questions_accessed": false
+      }
     },
     "workbook_pdf_review": {
       "date": "2026-11-18",
@@ -192,5 +201,5 @@
     "workbook_coverage_history_note": "Entries below record earlier lesson-specific verification and access limits at their original dates. The current_workbook_pdf_review entry supersedes workbook-PDF access-pending statements; it does not assert a fresh PCAP, filter-engine or endpoint run."
   },
   "next_scope": "Resume the same final goal audit when the separate capstone records or question materials can be accessed. The public capstone example is verified.",
-  "prior_pcap_review": "See the prior day-two offline capture review; no capture was rerun in the current audit."
+  "prior_pcap_review": "Historical packet analyses are distinct from the 2026-12-02 offline inventory and outer IPv4 protocol-byte check."
 }
