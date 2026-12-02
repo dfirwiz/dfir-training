@@ -2,7 +2,7 @@
   "part": "03",
   "day": 3,
   "status": "completed",
-  "updated": "2026-11-20",
+  "updated": "2026-12-02",
   "completed_lesson_ids": [
     40,
     41,
@@ -44,7 +44,7 @@
   "next_printed_page": null,
   "publication_pending": null,
   "review": ".learning/reviews/day-three-final-20261120.md",
-  "scope": "Day 3 textbook publication and whole-book coverage review complete for printed pages 4–167. Printed page 168 is a resources and contacts page. Separate workbook and original captures were not accessed.",
+  "scope": "Day 3 textbook and eight workbook PDFs reviewed. Published exercises use independent synthetic examples and captures.",
   "completed_printed_through": 167,
   "last_publication": {
     "lesson_id": 55,
@@ -83,11 +83,60 @@
   ],
   "final_review": ".learning/reviews/day-three-final-20261120.md",
   "textbook_coverage_review": "completed",
-  "separate_workbook_verification": "partial",
+  "separate_workbook_verification": "reviewed_all_eight_workbooks",
   "workbook_supplements": {
     "3.5": {
-      "lesson_ids": [46, 47],
+      "lesson_ids": [
+        46,
+        47
+      ],
       "review": ".learning/reviews/day-three-workbook-3-5-20261202.md"
+    },
+    "3.1": {
+      "lesson_ids": [
+        40,
+        41
+      ],
+      "review": ".learning/reviews/day-three-workbooks-20261202.md"
+    },
+    "3.2": {
+      "lesson_ids": [
+        42,
+        43
+      ],
+      "review": ".learning/reviews/day-three-workbooks-20261202.md"
+    },
+    "3.3": {
+      "lesson_ids": [
+        44
+      ],
+      "review": ".learning/reviews/day-three-workbooks-20261202.md"
+    },
+    "3.4": {
+      "lesson_ids": [
+        45
+      ],
+      "review": ".learning/reviews/day-three-workbooks-20261202.md"
+    },
+    "3.6": {
+      "lesson_ids": [
+        48
+      ],
+      "review": ".learning/reviews/day-three-workbooks-20261202.md"
+    },
+    "3.7": {
+      "lesson_ids": [
+        50,
+        51
+      ],
+      "review": ".learning/reviews/day-three-workbooks-20261202.md"
+    },
+    "3.8": {
+      "lesson_ids": [
+        54,
+        55
+      ],
+      "review": ".learning/reviews/day-three-workbooks-20261202.md"
     }
   },
   "original_capture_verification": "pending_source_access"

@@ -56,6 +56,17 @@ tshark -r practice-timeline.pcap -Y 'ip.src == 192.0.2.20 and http.request.metho
 <p><strong>다음 확인.</strong> “메일 전달·클릭 기록, 단말 브라우저·파일·프로세스 이벤트, 프록시와 최종 서버의 처리 결과를 시간과 식별자로 대조한다. 개인정보나 업무 자료가 실제로 외부에 저장됐는지는 그 근거로 판단한다.”</p>
 <p>이 흐름은 고정된 정답 순서가 아닙니다. DNS 기록부터 확인해야 풀리는 사례도 있고, 암호화 때문에 애초에 서버 기록에서 시작해야 하는 사례도 있습니다. 조사표에는 어떤 근거를 먼저 찾았는지와 가설이 바뀐 이유를 남기세요. 운영 조치는 확인된 링크·객체·단말 범위를 바탕으로 조직의 절차와 담당자에게 연결합니다.</p>
 </section>
+<section id="workbook-lab"><h2>실습 3.2 · 통계에서 스트림과 원본 프레임으로 돌아가기</h2>
+<p><a download href="../assets/packet-analysis/day03-workbook/web-mail.pcap">web-mail.pcap 다운로드</a></p>
+<p>HTTP 200이 몇 번인지, 어떤 요청이 이미지를 받았는지, 누가 메일 수신자로 지정됐는지 알아봅니다. 먼저 전체 통계를 보고 필드 표에서 후보 프레임을 정한 뒤, 해당 대화에서 원문을 확인하세요.</p>
+<pre tabindex="0"><code>tshark -n -r web-mail.pcap -q -z conv,tcp
+tshark -n -r web-mail.pcap -Y http.response -T fields -e frame.number -e tcp.stream -e http.response.code
+tshark -n -r web-mail.pcap -Y smtp -T fields -e frame.number -e tcp.stream
+tshark -n -r web-mail.pcap -q -z follow,tcp,ascii,3</code></pre>
+<details><summary>예상 결과와 근거</summary><p>전체 파일을 열면 TCP 대화는 네 개입니다. 6번은 200, 16번은 201, 26번은 200이므로 200은 두 건입니다. 스트림 0의 4번 요청에서 Host와 Referer를 확인하고, 6번 응답에서 파일명 check.png를 읽습니다. 스트림 3의 40번과 44번에 봉투 주소가 보입니다. 분할 저장하면 스트림 번호가 바뀔 수 있어 원본 프레임과 주소·포트도 남깁니다.</p></details>
+<p>시간순 기록의 예는 “4번 GET → 6번 PNG 응답 → 14번 POST → 16번 접수 응답”입니다. 동일 단말에서 순서대로 관측됐다는 사실과 사용자가 앞서 받은 이미지를 전송했다는 가설을 구분하세요. 14번의 실제 본문은 id=7입니다.</p>
+<p><a href="40-first-signature-test.html#day3-labs">셋째 날 워크북 실습 목차</a></p></section>
+
 <section id="review"><h2>복습 · 어떤 근거까지 연결됐나요?</h2>
 <p><strong>1. TCP 통계에서 외부로 18,400바이트가 나갔습니다. 유출량으로 보고해도 될까요?</strong></p><p>집계 범위부터 읽습니다. 대화 전체의 바이트와 특정 요청의 본문은 다릅니다. 실제 본문과 데이터 분류, 서버 응답을 확인한 뒤 판단합니다.</p>
 <p><strong>2. 메일에 링크가 있고 단말이 같은 이름을 곧 질의했습니다. 누른 사람이 확인됐나요?</strong></p><p>시간과 이름이 일치하는 단서입니다. 자동 검사나 미리 불러오기도 가능하므로 브라우저 이벤트, 메일 클릭 기록이나 단말 프로세스를 확인합니다.</p>

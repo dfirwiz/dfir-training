@@ -37,6 +37,19 @@ byte_test:1,&amp;,0x02,2;</code></pre>
 <p>조사 메모에는 센서 위치, 평문 여부, 프로토콜 해석 여부와 방향을 남기세요. 가령 “센서는 TCP 853 연결을 봤다”는 관측이고 “관리 리졸버에 암호화된 DNS를 보냈다”는 가설입니다. 단말 설정과 승인된 리졸버의 질의 로그를 봐야 확인할 수 있습니다. 예전 자료의 해석기 지원 설명은 설치한 제품과 버전의 문서로 다시 확인하세요. 구조를 해석할 수 있는 경우 이름·유형·응답 코드를 먼저 대조하면 원시 바이트 조건만 썼을 때보다 의미를 확인하기 쉽습니다.</p>
 </section>
 
+<section id="workbook-lab"><h2>실습 3.7 · DNS 헤더 필터와 QR 비트 규칙 검증하기</h2>
+<p><a download href="../assets/packet-analysis/day03-workbook/dns-fields.pcap">dns-fields.pcap 다운로드</a></p>
+<p>여섯 개의 작은 UDP 메시지 중 질문이 둘인 패킷, 일반 질의인데 답 레코드를 포함한 패킷, 오류 응답을 찾습니다. Wireshark 표시 필터와 tcpdump 바이트 필터의 기준점을 연결해 보세요. 여기서는 IPv4, UDP, 포트 53, 표준 QUERY opcode를 사용합니다.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="필터를 같은 캡처에 각각 적용하세요"><table><caption>필터를 같은 캡처에 각각 적용하세요</caption><thead><tr><th scope="col">질문</th><th scope="col">Wireshark 표시 필터</th><th scope="col">예상 프레임</th></tr></thead><tbody><tr><td>질문이 둘 이상인가?</td><td><code>dns.flags.response == 0 &amp;&amp; dns.count.queries &gt; 1</code></td><td>3 · desk.example.test, other.example.test</td></tr><tr><td>질의에 답이 들어 있는가?</td><td><code>dns.flags.response == 0 &amp;&amp; dns.count.queries &gt; 0 &amp;&amp; dns.count.answers &gt; 0</code></td><td>4 · A 192.0.2.80</td></tr><tr><td>오류 응답인가?</td><td><code>dns.flags.response == 1 &amp;&amp; dns.flags.rcode != 0</code></td><td>6 · RCODE 3, NXDOMAIN</td></tr></tbody></table></div>
+<pre tabindex="0"><code>tcpdump -nn -r dns-fields.pcap 'udp dst port 53 and (udp[10] &amp; 0x80 = 0) and udp[12:2] &gt; 1'</code></pre>
+<p>UDP 헤더 8바이트 뒤에 DNS가 시작합니다. DNS 기준 2번 바이트의 최상위 비트가 QR이므로 tcpdump의 UDP 기준 위치는 10입니다. 질문 개수는 DNS 기준 4~5, UDP 기준 12~13입니다. TCP DNS에는 메시지 길이 접두부가 있어 이 고정 UDP 식을 그대로 옮길 수 없습니다.</p>
+<h3>도메인 문자열만으로는 응답도 일치할까요?</h3>
+<pre tabindex="0"><code>alert udp any any -&gt; any 53 (msg:"Classroom desk question"; byte_test:1,!&amp;,0x80,2; content:"|04|desk|07|example|04|test|00|",offset 12,depth 19; sid:1003511; rev:1;)</code></pre>
+<p>이 규칙은 UDP 페이로드에서 QR이 0이고 첫 질문 이름이 desk.example.test인 표본을 고릅니다. 길이 바이트와 마지막 00까지 19바이트입니다. 1·3·4번이 예상 대상입니다. 2번 응답에도 이름이 들어 있지만 방향·QR 조건이 다릅니다. 대소문자 변형이나 이름 압축까지 다루는 범용 DNS 파서의 대체용으로 쓰기에는 범위가 좁습니다.</p>
+<details><summary>응답 두 개와 TTL은 어느 프레임에 있나요?</summary><p>1번과 2번의 ID는 17이며 주소·포트의 방향이 서로 반대입니다. 2번은 답 레코드 두 개에 각각 192.0.2.80과 .81을 담고 TTL은 모두 120초입니다. 전달받은 사본을 비교할 때 파일 해시가 같으면 전체 저장 바이트가 같습니다. 시간이나 캡처 형식이 달라 해시가 다르면 DNS 메시지 필드와 레코드도 따로 대조하세요.</p></details>
+<p><a href="https://www.wireshark.org/docs/dfref/d/dns.html">Wireshark DNS 필드 목록</a></p>
+<p><a href="40-first-signature-test.html#day3-labs">셋째 날 워크북 실습 목차</a></p></section>
+
 <section id="review"><h2>복습과 해설</h2><dl class="glossary">
 <dt>1. UDP 시작에서 DNS 플래그의 첫 바이트는?</dt><dd>UDP의 8바이트에 DNS ID 2바이트를 더해 오프셋 10입니다. DNS 버퍼만 볼 때는 오프셋 2입니다.</dd>
 <dt>2. <code>0x83 &amp; 0x82</code>의 결과는?</dt><dd>0x82입니다. QR과 TC는 남고 RD는 마스크에서 선택하지 않았으므로 없어집니다.</dd>

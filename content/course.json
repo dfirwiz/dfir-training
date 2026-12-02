@@ -563,7 +563,7 @@
       "id": 40,
       "slug": "40-first-signature-test",
       "title": "탐지 규칙을 믿기 전에 패킷으로 검증하기",
-      "description": "Scapy로 정상 UDP 표본을 만들어 길이와 체크섬을 검산하고, 시그니처가 기대한 표본만 고르는지 확인합니다.",
+      "description": "셋째 날 워크북 실습 8개의 목차에서 시작해 ICMP 요청·응답을 짝짓고 헤더와 데이터를 검증합니다.",
       "day": 3,
       "day_lesson": 1,
       "printed_pages": [
@@ -571,15 +571,15 @@
         13
       ],
       "status": "published",
-      "updated": "2026-11-19",
-      "minutes": 45,
+      "updated": "2026-12-02",
+      "minutes": 60,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 41,
       "slug": "41-capture-copy-checksums",
       "title": "저장된 캡처를 바꾸면 체크섬은 어떻게 달라질까요?",
-      "description": "가상 UDP 캡처를 복사해 같은 길이와 늘어난 길이의 두 표본을 만들고, 저장된 바이트와 체크섬을 직접 비교합니다.",
+      "description": "ICMP 사본의 순서 번호를 바꿔 저장하고 길이와 체크섬을 다시 읽습니다.",
       "day": 3,
       "day_lesson": 2,
       "printed_pages": [
@@ -587,15 +587,15 @@
         25
       ],
       "status": "published",
-      "updated": "2026-11-19",
-      "minutes": 45,
+      "updated": "2026-12-02",
+      "minutes": 60,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 42,
       "slug": "42-wireshark-object-extraction",
       "title": "Wireshark에서 파일을 꺼내고 원본과 대조하기",
-      "description": "HTTP 객체와 SMTP 첨부를 찾아 재조립·형식·바이트 수·해시를 확인합니다.",
+      "description": "같은 PCAP에서 HTTP 객체와 Base64 메일 본문을 꺼내 길이와 내용을 대조합니다.",
       "day": 3,
       "day_lesson": 3,
       "printed_pages": [
@@ -603,15 +603,15 @@
         35
       ],
       "status": "published",
-      "updated": "2026-11-19",
-      "minutes": 50,
+      "updated": "2026-12-02",
+      "minutes": 65,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 43,
       "slug": "43-wireshark-incident-timeline",
       "title": "Wireshark에서 사건의 시간순서를 재구성하기",
-      "description": "프로토콜 통계와 TCP 대화에서 출발해 HTTP·DNS·메일 단서를 가상 사건 장부에 연결합니다.",
+      "description": "HTTP 상태 코드와 SMTP 스트림을 집계하고 원본 프레임 번호를 조사 장부에 남깁니다.",
       "day": 3,
       "day_lesson": 4,
       "printed_pages": [
@@ -619,15 +619,15 @@
         50
       ],
       "status": "published",
-      "updated": "2026-11-19",
-      "minutes": 50,
+      "updated": "2026-12-02",
+      "minutes": 65,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 44,
       "slug": "44-snort-sensor-alerts",
       "title": "Snort 센서는 패킷을 어떻게 경보로 바꿀까요?",
-      "description": "패킷 입력·재조립·규칙 평가·경보 출력의 흐름을 따라가고 가상 로그의 필드를 검산합니다.",
+      "description": "Snort 3의 설정 검사, 규칙 로드, 오프라인 분석, 경보 파일 출력을 순서대로 확인합니다.",
       "day_lesson": 5,
       "printed_pages": [
         51,
@@ -635,15 +635,15 @@
       ],
       "day": 3,
       "status": "published",
-      "updated": "2026-11-20",
-      "minutes": 50,
+      "updated": "2026-12-02",
+      "minutes": 65,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 45,
       "slug": "45-snort-rule-anatomy",
       "title": "Snort 규칙의 머리말과 검사 조건 읽기",
-      "description": "주소·방향·포트와 검사 영역을 분리해 읽고 정상 표본과 반례로 규칙의 기대 결과를 확인합니다.",
+      "description": "포트만 검사하는 규칙을 먼저 실행한 뒤 문자열 조건과 개정 번호를 바꿔 결과를 비교합니다.",
       "day_lesson": 6,
       "printed_pages": [
         66,
@@ -651,8 +651,8 @@
       ],
       "day": 3,
       "status": "published",
-      "updated": "2026-11-20",
-      "minutes": 50,
+      "updated": "2026-12-02",
+      "minutes": 65,
       "editorial_status": "detailed_revision"
     },
     {
@@ -691,7 +691,7 @@
       "id": 48,
       "slug": "48-http-message-detection",
       "title": "HTTP/1.1 요청과 응답에서 탐지 조건 찾기",
-      "description": "요청·응답의 경계와 상태 코드, Snort의 HTTP 필드 조건을 정상 표본으로 비교합니다.",
+      "description": "시간과 포트로 PCAP을 추출하고 HTTP 요청 경로와 본문을 구별하는 규칙을 시험합니다.",
       "day_lesson": 9,
       "printed_pages": [
         98,
@@ -699,8 +699,8 @@
       ],
       "day": 3,
       "status": "published",
-      "updated": "2026-11-20",
-      "minutes": 50,
+      "updated": "2026-12-02",
+      "minutes": 65,
       "editorial_status": "detailed_revision"
     },
     {
@@ -723,7 +723,7 @@
       "id": 50,
       "slug": "50-dns-resolution-wire-format",
       "title": "DNS 응답을 수집 위치와 바이트로 읽기",
-      "description": "재귀 조회와 위임을 나누고 DNS 헤더·레코드·이름 압축을 가상 응답으로 확인합니다.",
+      "description": "반복되는 TXT 질의와 대조 트래픽을 비교하고 DNS 응답을 질문·종단 증거와 연결합니다.",
       "day": 3,
       "day_lesson": 11,
       "printed_pages": [
@@ -731,15 +731,15 @@
         123
       ],
       "status": "published",
-      "updated": "2026-11-20",
-      "minutes": 50,
+      "updated": "2026-12-02",
+      "minutes": 65,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 51,
       "slug": "51-dns-transport-byte-test",
       "title": "DNS 수송과 잘림 표시를 검증하기",
-      "description": "UDP·TCP·암호화 DNS의 차이와 BPF·Snort의 바이트 검사를 정상 표본으로 비교합니다.",
+      "description": "DNS 질문·답 개수와 응답 코드를 필터링하고 이름이 같은 질의와 응답을 QR 비트로 구분합니다.",
       "day": 3,
       "day_lesson": 12,
       "printed_pages": [
@@ -747,8 +747,8 @@
         136
       ],
       "status": "published",
-      "updated": "2026-11-20",
-      "minutes": 50,
+      "updated": "2026-12-02",
+      "minutes": 65,
       "editorial_status": "detailed_revision"
     },
     {
@@ -787,7 +787,7 @@
       "id": 54,
       "slug": "54-smb-share-trace",
       "title": "SMB 공유에서 요청과 응답 짝짓기",
-      "description": "공유 연결, 파일 열기와 읽기를 나누고 SMB2 Message ID와 반환 데이터 길이를 확인합니다.",
+      "description": "SMB2 Tree Connect를 직접 찾아 Message ID, 방향, NTSTATUS와 공유 경로를 짝짓습니다.",
       "day": 3,
       "day_lesson": 15,
       "printed_pages": [
@@ -795,15 +795,15 @@
         161
       ],
       "status": "published",
-      "updated": "2026-11-20",
-      "minutes": 50,
+      "updated": "2026-12-02",
+      "minutes": 65,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 55,
       "slug": "55-rpc-endpoint-correlation",
       "title": "RPC 매핑과 후속 호출을 하나의 흐름으로 읽기",
-      "description": "TCP 135 매핑에서 후속 바인드와 호출까지 따라가며 RPC 관측과 업무 결과를 구분합니다.",
+      "description": "EPM 바인드와 매핑 응답에서 서비스 인터페이스와 후속 동적 포트를 추적합니다.",
       "day": 3,
       "day_lesson": 16,
       "printed_pages": [
@@ -811,8 +811,8 @@
         167
       ],
       "status": "published",
-      "updated": "2026-11-20",
-      "minutes": 50,
+      "updated": "2026-12-02",
+      "minutes": 65,
       "editorial_status": "detailed_revision"
     },
     {

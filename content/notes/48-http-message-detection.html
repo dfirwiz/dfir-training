@@ -45,6 +45,25 @@ http_uri:path; content:"/health/ready",offset 0,depth 13; bufferlen:13;</code></
 <p>조사 메모의 문장을 세 개로 나눠 보세요. 관측은 “프록시에서 특정 시간에 <code>GET</code>과 해당 경로 및 302를 확인했다”입니다. 가설은 “점검 서비스가 유지보수 응답을 보냈다”입니다. 추가 확인은 “서버의 라우팅 로그와 클라이언트의 후속 요청으로 실제 이동 여부를 확인한다”입니다. 서비스 포트, 본문 속 단어, 응답 부재 하나만으로 성공이나 실패를 확정하지 않습니다.</p>
 </section>
 
+<section id="workbook-lab"><h2>실습 3.6 · HTTP 요청을 추출하고 URI 탐지 규칙 검증하기</h2>
+<p><a download href="../assets/packet-analysis/day03-workbook/web-mail.pcap">web-mail.pcap 다운로드</a></p>
+<h3>분석할 센서와 시간 범위를 고릅니다</h3>
+<p>이 파일은 한 수집 지점의 합성 기록입니다. 첫 프레임을 시간 0으로 놓고 처음 30초의 TCP 80번 트래픽을 별도 PCAP으로 저장하세요. 실제 보관소에서는 센서 이름, 시작·끝 시각과 시간대도 기록합니다. 양방향 ACK와 응답까지 담기 위해 포트 조건을 양방향으로 적용합니다.</p>
+<pre tabindex="0"><code>tshark -r web-mail.pcap -Y "frame.time_relative &lt; 30 &amp;&amp; tcp.port == 80" -F pcap -w web-slice.pcap
+tshark -n -r web-slice.pcap -Y "http.request || http.response" -T fields -e frame.number -e tcp.stream -e http.request.method -e http.request.uri -e http.response.code -e http.server</code></pre>
+<p>첫 30개 프레임에 HTTP 대화 세 개가 있습니다. 첫 줄의 버전은 Follow TCP Stream에서 확인합니다. 4번 요청이 GET /images/check.png HTTP/1.1이고 6번은 200 OK입니다. Server 값 LabDesk/1.2는 응답자가 광고한 문자열입니다. 실제 서버 제품을 확정하려면 자산 기록과 대조하세요.</p>
+<h3>같은 단어를 경로와 본문에서 따로 찾습니다</h3>
+<p>14번과 24번은 모두 POST입니다. 하나는 경로에 Upload가 있고 다른 하나는 본문에 upload가 있습니다. 아래 규칙을 http-lab.rules로 저장하고 두 프레임 중 어느 쪽이 후보가 될지 먼저 적어 보세요.</p>
+<pre tabindex="0"><code>alert http (msg:"Classroom upload path"; flow:to_server,established; http_uri; content:"/upload/",nocase; sid:1003481; rev:1;)</code></pre>
+<p>설정 파일 경로를 설치 환경에 맞춘 다음, 규칙을 불러오고 추출한 PCAP에 적용합니다.</p>
+<pre tabindex="0"><code>SNORT_LUA=/path/to/snort.lua
+snort -c "$SNORT_LUA" -R ./http-lab.rules -T
+snort -q -c "$SNORT_LUA" -R ./http-lab.rules -r web-slice.pcap -A alert_fast</code></pre>
+<details><summary>규칙과 PCAP에서 대조할 결과</summary><p>HTTP가 해석되는 설정에서 14번 요청의 /Upload/check가 예상 후보입니다. nocase가 대소문자 차이를 허용하고 http_uri가 뒤따르는 content의 검사 영역을 경로가 포함된 URI로 지정합니다. 24번의 URI는 /notes이고 upload는 본문에만 있습니다. 16번의 201은 서버가 보고한 처리 결과입니다. 데이터 유출 판단에는 실제 전송 내용과 업무 승인 기록이 더 필요합니다.</p></details>
+<p>다른 경보도 출력되면 먼저 [GID:SID:rev]로 실습 규칙을 골라 보세요. HTTP 검사기가 별도로 기록한 프로토콜 이상은 해당 검사기의 메시지와 원본 프레임으로 조사합니다.</p>
+<p><a href="https://docs.snort.org/rules/options/payload/http/uri">Snort 3 HTTP URI 검사 영역</a></p>
+<p><a href="40-first-signature-test.html#day3-labs">셋째 날 워크북 실습 목차</a></p></section>
+
 <section id="review"><h2>복습과 해설</h2>
 <dl class="glossary">
 <dt>1. 응답의 글자 <code>OK</code>와 상태 코드 <code>200</code> 중 코드 해석 기준은 무엇인가요?</dt><dd>3자리 숫자인 200입니다. 사람이 읽는 문구는 처리 결과를 판정할 기준으로 쓰지 않습니다.</dd>
