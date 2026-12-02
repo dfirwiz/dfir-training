@@ -1,7 +1,7 @@
 {
   "title": "블루팀 필수 지식: 보안 운영과 분석",
   "slug": "network-security",
-  "updated": "2026-11-07",
+  "updated": "2026-12-02",
   "lessons": [
     {
       "id": "d1-01",
@@ -689,76 +689,98 @@
       "id": "d3-02g",
       "day": 3,
       "number": 13,
-      "title": "관리 작업 환경과 후속 단말 방어",
+      "title": "관리 작업 환경과 권한: 신뢰 경계·접근·특권",
+      "status": "published",
+      "short_title": "관리 환경과 권한의 경계",
+      "slug": "day-03-13-privileged-workstation-permissions",
+      "description": "셋째 날 13강. 관리 전용 작업 경로·가상화의 의존성과 객체 권한·특권을 구별하고 가상 조건을 조사 질문으로 연결합니다.",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "d3-02h",
+      "day": 3,
+      "number": 14,
+      "title": "EDR: 단말의 사건 흐름과 대응 결과 확인",
+      "short_title": "EDR 관측과 대응 근거",
+      "slug": "day-03-14-edr-timeline-response",
+      "description": "셋째 날 14강. 단말 센서·프로세스 신원·발생과 수집 시각·원격 대응을 구별하고 가상 타임라인과 조치 기록을 검증합니다.",
+      "status": "published",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "d3-02i",
+      "day": 3,
+      "number": 15,
+      "title": "자료 유출 방지·행동 분석과 방어의 연결",
       "status": "planned"
     },
     {
       "id": "d3-03",
       "day": 3,
-      "number": 14,
+      "number": 16,
       "title": "Windows 로그가 만들어지는 과정",
       "status": "planned"
     },
     {
       "id": "d3-04",
       "day": 3,
-      "number": 15,
+      "number": 17,
       "title": "Linux 로그가 만들어지는 과정",
       "status": "planned"
     },
     {
       "id": "d3-05",
       "day": 3,
-      "number": 16,
+      "number": 18,
       "title": "중요 이벤트를 맥락과 함께 읽기",
       "status": "planned"
     },
     {
       "id": "d3-06",
       "day": 3,
-      "number": 17,
+      "number": 19,
       "title": "Windows 로그 해석 실습",
       "status": "planned"
     },
     {
       "id": "d3-07",
       "day": 3,
-      "number": 18,
+      "number": 20,
       "title": "로그 수집·파싱·정규화",
       "status": "planned"
     },
     {
       "id": "d3-08",
       "day": 3,
-      "number": 19,
+      "number": 21,
       "title": "로그 보강과 시각화 실습",
       "status": "planned"
     },
     {
       "id": "d3-09",
       "day": 3,
-      "number": 20,
+      "number": 22,
       "title": "파일의 내용과 형식 식별",
       "status": "planned"
     },
     {
       "id": "d3-10",
       "day": 3,
-      "number": 21,
+      "number": 23,
       "title": "의심스러운 파일의 식별과 취급",
       "status": "planned"
     },
     {
       "id": "d3-11",
       "day": 3,
-      "number": 22,
+      "number": 24,
       "title": "셋째 날 종합 복습",
       "status": "planned"
     },
     {
       "id": "d3-12",
       "day": 3,
-      "number": 23,
+      "number": 25,
       "title": "파일 식별 실습",
       "status": "planned"
     },
@@ -1025,6 +1047,8 @@
         "d3-02e",
         "d3-02f",
         "d3-02g",
+        "d3-02h",
+        "d3-02i",
         "d3-03",
         "d3-04",
         "d3-05",
@@ -1087,6 +1111,6 @@
       ]
     }
   ],
-  "next_lesson": "d3-02g",
+  "next_lesson": "d3-02i",
   "planning_note": "첫째날26/둘째날24/셋째날1~8의공개본문·ID·URL·번호·날짜보존.3권37~40실제재독후9=d3-02c37~38단말방화벽/10=d3-02d39~40백신으로분할.11=d3-02e41~52잔여방어잠정/41~42미리읽기만했으며다음실제범위확인후세분화.기존Windows로그는12부터잠정.실제수행과원본실습수행구별."
 }

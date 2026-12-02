@@ -1,0 +1,125 @@
+{
+  "events": [
+    {
+      "id": "E1",
+      "host": "endpoint.example.org",
+      "kind": "process",
+      "pid": 700,
+      "proc_key": "bootA-p1",
+      "event_time": "2026-11-07T00:00:00+00:00",
+      "ingest_time": "2026-11-07T00:00:05+00:00",
+      "detail": "notice-helper"
+    },
+    {
+      "id": "E2",
+      "host": "endpoint.example.org",
+      "kind": "connection",
+      "pid": 700,
+      "proc_key": "bootA-p1",
+      "event_time": "2026-11-07T00:01:00+00:00",
+      "ingest_time": "2026-11-07T00:09:00+00:00",
+      "detail": "198.51.100.20"
+    },
+    {
+      "id": "E3",
+      "host": "endpoint.example.org",
+      "kind": "process",
+      "pid": 700,
+      "proc_key": "bootA-p2",
+      "event_time": "2026-11-07T00:03:00+00:00",
+      "ingest_time": "2026-11-07T00:03:10+00:00",
+      "detail": "report-helper"
+    },
+    {
+      "id": "E4",
+      "host": "endpoint.example.org",
+      "kind": "connection",
+      "pid": 700,
+      "proc_key": "bootA-p2",
+      "event_time": "2026-11-07T00:04:00+00:00",
+      "ingest_time": "2026-11-07T00:04:01+00:00",
+      "detail": "203.0.113.40"
+    },
+    {
+      "id": "E5",
+      "host": "endpoint.example.org",
+      "kind": "connection",
+      "pid": 700,
+      "proc_key": null,
+      "event_time": "2026-11-07T00:02:00+00:00",
+      "ingest_time": "2026-11-07T00:02:01+00:00",
+      "detail": "192.0.2.60"
+    },
+    {
+      "id": "E6",
+      "host": "endpoint.example.org",
+      "kind": "file",
+      "pid": 700,
+      "proc_key": "bootA-p1",
+      "event_time": "2026-11-07T00:00:30+00:00",
+      "ingest_time": "2026-11-07T00:00:31+00:00",
+      "detail": "notice.txt"
+    },
+    {
+      "id": "E2",
+      "host": "endpoint.example.org",
+      "kind": "connection",
+      "pid": 700,
+      "proc_key": "bootA-p1",
+      "event_time": "2026-11-07T00:01:00+00:00",
+      "ingest_time": "2026-11-07T00:09:00+00:00",
+      "detail": "198.51.100.20"
+    }
+  ],
+  "actions": [
+    {
+      "id": "S1",
+      "host": "endpoint.example.org",
+      "request": "I1",
+      "state": "requested",
+      "time": "2026-11-07T00:06:00+00:00"
+    },
+    {
+      "id": "S2",
+      "host": "endpoint.example.org",
+      "request": "I1",
+      "state": "success",
+      "time": "2026-11-07T00:07:00+00:00"
+    },
+    {
+      "id": "S3",
+      "host": "endpoint.example.org",
+      "request": "I2",
+      "state": "requested",
+      "time": "2026-11-07T00:06:00+00:00"
+    },
+    {
+      "id": "S4",
+      "host": "endpoint.example.org",
+      "request": "I2",
+      "state": "pending",
+      "time": "2026-11-07T00:09:00+00:00"
+    },
+    {
+      "id": "S5",
+      "host": "endpoint.example.org",
+      "request": "I3",
+      "state": "requested",
+      "time": "2026-11-07T00:06:00+00:00"
+    },
+    {
+      "id": "S6",
+      "host": "endpoint.example.org",
+      "request": "I3",
+      "state": "failed",
+      "time": "2026-11-07T00:08:00+00:00"
+    },
+    {
+      "id": "S7",
+      "host": "endpoint.example.org",
+      "request": "I4",
+      "state": "success",
+      "time": "2026-11-07T00:07:00+00:00"
+    }
+  ]
+}

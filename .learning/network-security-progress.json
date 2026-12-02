@@ -137,7 +137,26 @@
   },
   "menu_reorganized": true,
   "completed_lessons_note": "Legacy numeric IDs are day-two original IDs, not display numbers after splits. New subdivisions use string IDs. Use completed_by_day for displayed numbers.",
-  "active_batch": null,
+  "active_batch": {
+    "batch": "day03-batch07",
+    "date": "2026-11-07",
+    "lesson_ids": [
+      "d3-02g",
+      "d3-02h"
+    ],
+    "lessons": [
+      13,
+      14
+    ],
+    "status": "validated_pending_publication",
+    "source_printed": [
+      46,
+      48
+    ],
+    "base_sha": "984ba6c20b21c950ae5a5d31edce3aef62418f80",
+    "resumed": "2026-12-02",
+    "review": ".learning/reviews/blue-team-day03-batch07-20261202.md"
+  },
   "automation_id": "automation-2",
   "last_publication": {
     "commit": "019068bd03ee1d1c867aba7f52cba9af092317de",

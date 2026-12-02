@@ -1,0 +1,144 @@
+{
+  "paths": [
+    {
+      "id": "R1",
+      "required": 2,
+      "separate_account": true,
+      "dependencies": [
+        {
+          "id": "paw",
+          "level": 2
+        },
+        {
+          "id": "jump",
+          "level": 2
+        },
+        {
+          "id": "target",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "required": 2,
+      "separate_account": true,
+      "dependencies": [
+        {
+          "id": "ordinary-pc",
+          "level": 0
+        },
+        {
+          "id": "jump",
+          "level": 2
+        },
+        {
+          "id": "target",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "required": 2,
+      "separate_account": true,
+      "dependencies": [
+        {
+          "id": "host",
+          "level": 0
+        },
+        {
+          "id": "guest",
+          "level": 2
+        },
+        {
+          "id": "jump",
+          "level": 2
+        },
+        {
+          "id": "target",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "required": 2,
+      "separate_account": true,
+      "dependencies": [
+        {
+          "id": "host",
+          "level": null
+        },
+        {
+          "id": "guest",
+          "level": 2
+        },
+        {
+          "id": "jump",
+          "level": 2
+        },
+        {
+          "id": "target",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "required": 2,
+      "separate_account": false,
+      "dependencies": [
+        {
+          "id": "paw",
+          "level": 2
+        },
+        {
+          "id": "jump",
+          "level": 2
+        },
+        {
+          "id": "target",
+          "level": 2
+        }
+      ]
+    }
+  ],
+  "reads": [
+    {
+      "id": "B1",
+      "acl_read": false,
+      "backup_held": true,
+      "backup_enabled": true,
+      "backup_mode": true
+    },
+    {
+      "id": "B2",
+      "acl_read": false,
+      "backup_held": true,
+      "backup_enabled": false,
+      "backup_mode": true
+    },
+    {
+      "id": "B3",
+      "acl_read": true,
+      "backup_held": false,
+      "backup_enabled": false,
+      "backup_mode": true
+    },
+    {
+      "id": "B4",
+      "acl_read": null,
+      "backup_held": false,
+      "backup_enabled": false,
+      "backup_mode": true
+    },
+    {
+      "id": "B5",
+      "acl_read": false,
+      "backup_held": null,
+      "backup_enabled": true,
+      "backup_mode": true
+    }
+  ]
+}
