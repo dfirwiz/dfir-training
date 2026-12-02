@@ -42,3 +42,10 @@ EDR7행6고유ID/1동일중복/E1,E6,E2,E5,E3,E4발생순서/E2지연480초/연�
 ## 게시 직전 검사 통과
 
 최신main984ba6c(443경로변경)위로백업원고를rebase했고유일한index충돌은최신원격전체본문에우리NETWORK블록만결합해해결했다. 다른과정전부보존.재빌드·30실습다시실행·6입력SHA256불변/66HTML구조ID링크앵커다운로드번호코드/기존62본문날짜IDURL/홈페이지NETWORK밖일치검사통과.새31절129문단3표6SVG32즉시복습.현재CUA불가로실제desktop-mobile-public브라우저시각검증미수행/정적CSS·SVG검사만.기본git diffcheck의기존indexCRLF끝CR표시는cr-at-eol을허용하되나머지공백검사유지하여통과.원격게시는Gitblob원바이트문자열로수집해트리동일성검증예정.
+
+
+## 게시·배포·공개 검증 완료
+
+Contentc71abb887eb8d0c907d95e929aaf2ab7eb285c23;Actions46873538341completed/success.공개80리소스HTTP200내용일치(66HTML/CSS/course.json/6SVG/6다운로드).87소유경로/native-connectortree b715e2b38922e2239049e6619dba3db89dcb5764일치/Gitblob원바이트사용.원격984ba6c부모/expected_sha/forcefalse/다른443변경경로통합보존.공개검증후에만완료1~14/다음15d3-02i49/PDF51/active없음반영.31절129문단3표6SVG32복습/30자체실행6입력불변.시각한계:CUA namespace unavailable this execution. No alternate browser-control path or settings bypass. No current desktop-mobile-public browser visual QA. All6original400x565SVG static Malgunfontbounds[] and contact sheet actually viewed;CSSfigurewidth100%-table/codeinternaloverflowverified statically only. Prior browser screenshots not reused as current proof;not allbreakpoints/accessibility/productexecution.
+
+이번완료46~48만/49~52는이전선행읽기이며다음재독·분할필요.전체과정미완료/다른자동화변경없음/클라우드전환미완료.

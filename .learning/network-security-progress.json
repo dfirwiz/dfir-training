@@ -1,6 +1,6 @@
 {
   "course": "network-security",
-  "updated": "2026-11-07",
+  "updated": "2026-12-02",
   "completed_lessons": [
     1,
     2,
@@ -30,37 +30,41 @@
   "source_scope": {
     "volume": 3,
     "printed_pages": [
-      41,
-      45
+      46,
+      48
     ],
     "pdf_pages": [
-      43,
-      47
+      48,
+      50
     ],
     "actually_read_printed": [
-      41,
-      49
+      46,
+      48
     ],
-    "workbook_vm_scope": "Actuallyread41-46and47-49;completeONLY41-45.46-49read-aheadnotcompletion;50-52truncatednotclaimedread. PrivatePopplerPDF43/47imagesviewed/textcrosschecked. Designated5PDF+SOURCE-MATERIALS/priorworkbookrecords:separateoriginalworkbook-wiki-VM/actualAppControl-FIM-Autoruns-registry-task-processincidentlogs-PCAPnotacquiredinthoseconfirmedlocations. Eightowntextdownloads/28offlinecomparisonruns/two21LFbyterefs;noactualOSpolicy-FIM-Autoruns-registry-task-servicequery/change-or-workbookVM."
+    "prior_read_ahead_printed": [
+      49,
+      52
+    ],
+    "workbook_vm_scope": "December2actuallyreopened46-48/PDF48-50all3pages;privatePopplerPDF48/50imagesviewed/textcrosschecked/Symbol-ArialUnicodewarnings. November7priorread46-52notallfreshDecemberreread. CompleteONLY46-48. Designated5PDF/SOURCE-MATERIALS/priorrelated2022workbookrecords:nooriginalseparateworkbook-wiki-VM/actualPAW-token-ACL-backup-EDRincidentlogs-PCAPacquiredinthoseconfirmedlocations/records.6ownJSON/Python/READMEdownloads30offlinecomparisonruns;noactualOSquery-backup-EDR-response-auth-packetcollect."
   },
   "next_scope": {
     "day": 3,
-    "lesson": 13,
-    "lesson_id": "d3-02g",
-    "topic": "관리 작업 환경과 후속 단말 방어: 원문 확인 뒤 추가 세분화",
+    "lesson": 15,
+    "lesson_id": "d3-02i",
+    "topic": "자료 유출 방지·행동 분석·감사와 방어 연결: 원문 재독 뒤 추가 세분화",
     "volume": 3,
-    "printed_start": 46,
-    "pdf_start": 48,
+    "printed_start": 49,
+    "pdf_start": 51,
     "status": "planned_requires_source_read_and_subdivision",
     "batch_lessons": [
-      13,
-      14
+      15,
+      16
     ],
     "provisional_printed_range": [
-      46,
+      49,
       52
     ],
-    "numbering_note": "Day3display1-12completeprinted5-45. Next13d3-02gstarts46/PDF48;actuallyreopen46-52anddivideONLYUNPUBLISHEDforadequatedepth.46-49read-aheadonly/50-52notread;Windowslogcurrently14plannedwillshiftifsplit. Currentday3plan23. Preserve62publishedIDs-URLs-numbers-bodies-dates/compactredhome/othercourseupdates. Wholecourseunfinished/localautomationactive/cloudmigrationincomplete."
+    "numbering_note": "Day3display1-14completeprinted5-48. Next15d3-02ifrom49/PDF51. ReopenDLP49/UEBA50/auditing51/summary52anddivideONLYUNPUBLISHEDforadequatedepth. CurrentWindowslogs16plannedwillshiftifsplit/day3plan25. Prior49-52readNov7isnotcurrentcompletecoverage. Preserve64publishedIDs-URLs-numbers-bodies-dates/othercourses/compactredhome. Wholecourseunfinished/localautomationactive/cloudmigrationincomplete."
   },
   "workflow": "User authorized direct website authoring and publication without a chat draft from lesson 3 onward. Preserve detailed explanations, examples, diagrams, tables, immediate review explanations and current primary-source supplements. Do not expose third-party course identifiers in public content. User requested menu reorganization first and sequential authoring from day one on 2026-11-03. Do not continue day-two lesson seven before day-one lessons. Hourly heartbeat automation-2 is active: continue the next two lessons per run, resuming unfinished work and preserving depth.",
   "build": "python scripts/build_network_security.py",
@@ -132,60 +136,43 @@
       9,
       10,
       11,
-      12
+      12,
+      13,
+      14
     ]
   },
   "menu_reorganized": true,
   "completed_lessons_note": "Legacy numeric IDs are day-two original IDs, not display numbers after splits. New subdivisions use string IDs. Use completed_by_day for displayed numbers.",
-  "active_batch": {
-    "batch": "day03-batch07",
-    "date": "2026-11-07",
-    "lesson_ids": [
-      "d3-02g",
-      "d3-02h"
-    ],
+  "active_batch": null,
+  "automation_id": "automation-2",
+  "last_publication": {
+    "commit": "c71abb887eb8d0c907d95e929aaf2ab7eb285c23",
+    "day": 3,
     "lessons": [
       13,
       14
     ],
-    "status": "validated_pending_publication",
-    "source_printed": [
-      46,
-      48
-    ],
-    "base_sha": "984ba6c20b21c950ae5a5d31edce3aef62418f80",
-    "resumed": "2026-12-02",
-    "review": ".learning/reviews/blue-team-day03-batch07-20261202.md"
-  },
-  "automation_id": "automation-2",
-  "last_publication": {
-    "commit": "019068bd03ee1d1c867aba7f52cba9af092317de",
-    "day": 3,
-    "lessons": [
-      11,
-      12
-    ],
     "lesson_ids": [
-      "d3-02e",
-      "d3-02f"
+      "d3-02g",
+      "d3-02h"
     ],
     "deployment": "success",
-    "actions_run": 42363037205,
+    "actions_run": 46873538341,
     "public_files_checked": 80,
     "public_content_match": true,
     "new_figures": 6,
     "new_review_questions": 32,
-    "download_files": 8,
-    "html_pages_checked": 64,
-    "previous_bodies_preserved": 60,
-    "new_sections": 30,
-    "new_paragraphs": 132,
+    "download_files": 6,
+    "html_pages_checked": 66,
+    "previous_bodies_preserved": 62,
+    "new_sections": 31,
+    "new_paragraphs": 129,
     "new_tables": 3,
-    "browser_visual_qa": "FreshIABavailable/settingsunchanged/noUIbypass. Actualdesktop11firstfigure414px/page1265<=1280.390x84411figure2upper-lower/captionand12fullfigure3viewed;12all3SVGloaded335px/page375<=390/tables580inside343auto/code541inside343auto. Actual11to12pagerclick/title-activeDay3navigation. Viewportreset. Public12title-activeDay3-finalfigureviewedafterdeployment;notallbreakpoints/accessibility/realproducttest. All6staticMalgunfontbounds[]/contactsheetviewed.",
-    "synthetic_calculations": "Python3.12.14stdlib28processruns/8inputsSHA256unchanged/external0/allactualproductflagsfalse. A1-5coverageT,T,T,F,null/hashT,F,F,null,null;passes_this_hash_check/would_block/block_if_model/unresolved/unresolved. Mode/falseunknown/hashnull/empty/invalidcontracts/duplicate/renamedidenticalbytes/LFremovedchecked. Two21LFbyterefsA=a591b00a377c8f495efde1a470f1feff6d10954f3df3abe06ac68365ecffa6ce;B=b25f21e39639bd3a49b24bcada179e8d6c6ebce4e277b0ca545cb1a0310089fe. Changed2(mode1/hash1)/added1/missing_if_complete1/candidateC1-T1-P1one;incompletecollectionmovesabsencetounresolved;host-path-order-timezone-naivetime-empty-invalidreference-type-duplicatechecked. JSONclaimsnotactualfileattributes/taskcausality/securityapproval.",
-    "official_sources_checked": "2026-11-07MicrosoftAppControl-AppLockercomparison/requirements-KB5024351-edition-notlifecycle/filepathusermodenotdriver-runtimewritecheck/events3076audit3077blockwithchannel-scriptMSI-scope;AppleGatekeeperoutsideAppStoreDeveloperIDnotarizationnotguarantee;UbuntuAppArmorresourceprofilescomplain-enforce/notallLinuxthirdparty/SELinuxupstreamMAC;GoogleCWI2017SHA1collisionCPU6500GPU110historicalnotSHA256orsecondpreimageorprivatekey;WazuhcurrentFIMscheduled-realtime-whodata-attributes-frequencyseconds-collectionlimits;MITRETA0003persistence-accountnotallASEPs-fixedcount;SysinternalsAutorunsdocv14.3June17-2026notinstalled/permanentlatest/-a-c-h-s-v[rs]scope-signature-hashquery-filesubmission-distinction. Linksandcheckeddateinbody.",
-    "product_execution": "OnlyownofflineJSONclaimcomparison/referenceSHA256/candidate-linkcalculation. NoAppControl-AppLockerpolicyquery/deploy/change/actualblock/signatureverification/malware-codeinjection-hashcollision/FIMinstalledagent/Autorunsdownload-run/registry-task-servicequery-change/VirusTotalquery-upload/actualincidentPCAP/originalworkbookwikiVM.",
-    "execution_environment": "local;cloudmigrationincomplete"
+    "browser_visual_qa": "CUA namespace unavailable this execution. No alternate browser-control path or settings bypass. No current desktop-mobile-public browser visual QA. All6original400x565SVG static Malgunfontbounds[] and contact sheet actually viewed;CSSfigurewidth100%-table/codeinternaloverflowverified statically only. Prior browser screenshots not reused as current proof;not allbreakpoints/accessibility/productexecution.",
+    "synthetic_calculations": "Python3.12.16stdlib30processruns/6inputSHA256unchanged/external0/allactualflagsfalse. R1-5pathT,F,F,null,F;backupT,F,F,F,null/readrouteT,F,T,null,null. Own0-2levelsnotcertification/falseunknown/boundary-empty-invalidcontractschecked. EDR7rows6IDs1dup/E1,E6,E2,E5,E3,E4/E2delay480sec/linksE1-E6,E1-E2,E3-E4/unresolvedE5. I1success/I2pending/I3failed/orphanS7/all effect_verifiedfalse. Host-key-PID-order-offset-duplicates-conflicts-naivetime-negativefixture-delay-contractchecked;notrealprocessidentity-causality-maliciousness-isolationproof.",
+    "official_sources_checked": "2026-12-02MicrosoftPAWdevice/clean-source/Phase2newimplementation;Windowssecuritymodel/objectACL-token-vswebtoken/held-enabled-applicablebackup/debugprivilege/VMsnapshotconditional. EDRnotallaudit/throttling/planplatformroleconditions/ProcessUniqueId-vsPID/event-vsingest/sensorhealth/timelinefilters-retentionpagesdiffer-notuniversaldaycount/responseoffline-VPN-request-status-effect/live-responseRBAC-commandlog-notsafephysicalOOB/XDRactualsources. ActioncenterEndpointAIRseparateinvestigation/manualtriggerchangefromSep1-2026notOffice365. Alllinksanddateinbody;noactualinstalledversion/permanentlatestclaims.",
+    "product_execution": "OnlyofflineownJSONclaimcomparison. NoOS-token-ACL-credential-backup-debug-driver-VMquery/change,EDRinstallation-API-console-live-response-isolation-delete-restore,network-auth-packetcollection,incidentPCAP,originalworkbookwikiVM.",
+    "execution_environment": "local;cloudmigrationincomplete;defaultexec-nodeownershipregistrationfailed;approvedrequire_escalatedruntimeworks"
   },
   "completed_lesson_ids_day1": [
     "d1-01",
@@ -426,6 +413,8 @@
     "d3-02c",
     "d3-02d",
     "d3-02e",
-    "d3-02f"
+    "d3-02f",
+    "d3-02g",
+    "d3-02h"
   ]
 }
