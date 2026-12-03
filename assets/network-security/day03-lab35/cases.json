@@ -1,0 +1,119 @@
+[
+  {
+    "block": "SB35-A",
+    "number": 2,
+    "total": 3,
+    "text": "if ($showTrainingNote) {\n",
+    "host": "ledger-35.example.com",
+    "channel": "Microsoft-Windows-PowerShell/Operational",
+    "run": "P35"
+  },
+  {
+    "block": "SB35-A",
+    "number": 1,
+    "total": 3,
+    "text": "$showTrainingNote = $false\n",
+    "host": "ledger-35.example.com",
+    "channel": "Microsoft-Windows-PowerShell/Operational",
+    "run": "P35"
+  },
+  {
+    "block": "SB35-A",
+    "number": 3,
+    "total": 3,
+    "text": "    Write-Output '참고 위치 https://docs.example.com'\n}\n",
+    "host": "ledger-35.example.com",
+    "channel": "Microsoft-Windows-PowerShell/Operational",
+    "run": "P35"
+  },
+  {
+    "block": "SB35-A",
+    "number": 2,
+    "total": 3,
+    "text": "if ($showTrainingNote) {\n",
+    "host": "ledger-35.example.com",
+    "channel": "Microsoft-Windows-PowerShell/Operational",
+    "run": "P35"
+  },
+  {
+    "block": "SB35-B",
+    "number": 1,
+    "total": 3,
+    "text": "Write-Output '첫째 조각'\n",
+    "host": "ledger-35.example.com",
+    "channel": "Microsoft-Windows-PowerShell/Operational",
+    "run": "P35"
+  },
+  {
+    "block": "SB35-B",
+    "number": 3,
+    "total": 3,
+    "text": "Write-Output '셋째 조각'\n",
+    "host": "ledger-35.example.com",
+    "channel": "Microsoft-Windows-PowerShell/Operational",
+    "run": "P35"
+  },
+  {
+    "block": "SB35-C",
+    "number": 1,
+    "total": 2,
+    "text": "# 첫 관측\n",
+    "host": "ledger-35.example.com",
+    "channel": "Microsoft-Windows-PowerShell/Operational",
+    "run": "P35"
+  },
+  {
+    "block": "SB35-C",
+    "number": 1,
+    "total": 2,
+    "text": "# 다른 관측\n",
+    "host": "ledger-35.example.com",
+    "channel": "Microsoft-Windows-PowerShell/Operational",
+    "run": "P35"
+  },
+  {
+    "block": "SB35-C",
+    "number": 2,
+    "total": 2,
+    "text": "Write-Output '점검'\n",
+    "host": "ledger-35.example.com",
+    "channel": "Microsoft-Windows-PowerShell/Operational",
+    "run": "P35"
+  },
+  {
+    "block": "SB35-A",
+    "number": 2,
+    "total": 3,
+    "text": "# 별도 채널\n",
+    "host": "ledger-35.example.com",
+    "channel": "PowerShellCore/Operational",
+    "run": "P35"
+  },
+  {
+    "block": "SB35-A",
+    "number": 3,
+    "total": 3,
+    "text": "# 별도 호스트\n",
+    "host": "other.example.net",
+    "channel": "Microsoft-Windows-PowerShell/Operational",
+    "run": "P35"
+  },
+  {
+    "block": "SB35-A",
+    "number": 3,
+    "total": 3,
+    "text": "# 별도 실행\n",
+    "host": "ledger-35.example.com",
+    "channel": "Microsoft-Windows-PowerShell/Operational",
+    "run": "P35-Other"
+  },
+  {
+    "block": "SB35-D",
+    "number": 4,
+    "total": 3,
+    "text": "# 범위 밖\n",
+    "host": "ledger-35.example.com",
+    "channel": "Microsoft-Windows-PowerShell/Operational",
+    "run": "P35"
+  }
+]

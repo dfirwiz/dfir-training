@@ -1,0 +1,122 @@
+[
+  {
+    "kind": "tgt",
+    "id": "T36-A",
+    "time": "2026-12-04T06:20:00Z",
+    "account": "U36@example.com",
+    "service": "krbtgt/example.com",
+    "result": "success"
+  },
+  {
+    "kind": "service_ticket",
+    "id": "K36-A",
+    "time": "2026-12-04T06:20:10Z",
+    "account": "U36@example.com",
+    "service": "cifs/files-36.example.com",
+    "result": "success"
+  },
+  {
+    "kind": "service_auth",
+    "id": "S36-A",
+    "time": "2026-12-04T06:20:13Z",
+    "account": "U36@example.com",
+    "service": "cifs/files-36.example.com",
+    "result": "success",
+    "package": "Kerberos"
+  },
+  {
+    "kind": "service_auth",
+    "id": "S36-BEFORE",
+    "time": "2026-12-04T06:20:09Z",
+    "account": "U36@example.com",
+    "service": "cifs/files-36.example.com",
+    "result": "success",
+    "package": "Kerberos"
+  },
+  {
+    "kind": "service_auth",
+    "id": "S36-NOTKERB",
+    "time": "2026-12-04T06:20:11Z",
+    "account": "U36@example.com",
+    "service": "cifs/files-36.example.com",
+    "result": "success",
+    "package": "NTLM"
+  },
+  {
+    "kind": "service_auth",
+    "id": "S36-OTHER",
+    "time": "2026-12-04T06:20:12Z",
+    "account": "U36@other.example.net",
+    "service": "cifs/files-36.example.com",
+    "result": "success",
+    "package": "Kerberos"
+  },
+  {
+    "kind": "service_auth",
+    "id": "S36-FAIL",
+    "time": "2026-12-04T06:20:14Z",
+    "account": "U36@example.com",
+    "service": "cifs/files-36.example.com",
+    "result": "denied",
+    "package": "Kerberos"
+  },
+  {
+    "kind": "service_ticket",
+    "id": "K36-B",
+    "time": "2026-12-04T06:22:00Z",
+    "account": "U36@example.com",
+    "service": "cifs/files-36.example.com",
+    "result": "success"
+  },
+  {
+    "kind": "service_auth",
+    "id": "S36-OTHER-SERVICE",
+    "time": "2026-12-04T06:22:03Z",
+    "account": "U36@example.com",
+    "service": "http/report-36.example.com",
+    "result": "success",
+    "package": "Kerberos"
+  },
+  {
+    "kind": "service_ticket",
+    "id": "K36-C",
+    "time": "2026-12-04T06:24:00Z",
+    "account": "U36@example.com",
+    "service": "cifs/review-36.example.com",
+    "result": "success"
+  },
+  {
+    "kind": "service_auth",
+    "id": "S36-C1",
+    "time": "2026-12-04T06:24:01Z",
+    "account": "U36@example.com",
+    "service": "cifs/review-36.example.com",
+    "result": "success",
+    "package": "Kerberos"
+  },
+  {
+    "kind": "service_auth",
+    "id": "S36-C2",
+    "time": "2026-12-04T06:24:02Z",
+    "account": "U36@example.com",
+    "service": "cifs/review-36.example.com",
+    "result": "success",
+    "package": "Kerberos"
+  },
+  {
+    "kind": "service_ticket",
+    "id": "K36-X",
+    "time": "2026-12-04T06:25:00Z",
+    "account": "U36@example.com",
+    "service": "cifs/files-36.example.com",
+    "result": "error"
+  },
+  {
+    "kind": "app",
+    "id": "J36-W",
+    "time": "2026-12-04T06:20:18Z",
+    "account": "U36@example.com",
+    "service": "cifs/files-36.example.com",
+    "result": "denied"
+  }
+]

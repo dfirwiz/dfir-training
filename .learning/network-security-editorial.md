@@ -233,3 +233,8 @@ Actuallyreopened37–42/PDF39–44;completeonly37–40/41–42read-ahead;37–39
 ## 2026-12-04 셋째 날 33·34강
 
 3권 인쇄 97쪽 계정·그룹 감사와 98쪽 Defender 탐지를 읽었다. 계정 생성과 권한 사용, 백신 탐지와 조치 및 단말 영향을 각각 다른 원천으로 확인한다. 다음 순서는 인쇄 99쪽 PowerShell 로그다. 범위와 검증은 .learning/reviews/blue-team-day03-batch17-20261204.md에 남긴다.
+
+
+## 2026-12-04 셋째 날 35·36강
+
+3권 인쇄 99쪽 PowerShell 로깅과 100~102쪽 Kerberos의 세 교환을 읽었다. 스크립트 조각과 실행·결과, TGT와 서비스 발급·서버 인증·업무 결과를 각각 나눠 대조한다. 인쇄 103쪽 Kerberos 감사 이벤트부터 이어간다. 검토는 .learning/reviews/blue-team-day03-batch18-20261204.md.

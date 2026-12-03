@@ -932,54 +932,76 @@
       "day": 3,
       "number": 35,
       "title": "PowerShell 스크립트 블록 감사와 실행 맥락",
+      "short_title": "PowerShell 스크립트 블록 감사",
+      "slug": "day-03-35-powershell-script-block-evidence",
+      "description": "셋째 날 35강. 두 PowerShell 채널의 4104 조각과 단말 프로세스·업무 결과를 대조합니다.",
+      "status": "published",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "d3-05n",
+      "day": 3,
+      "number": 36,
+      "title": "Kerberos 티켓 흐름과 서버의 접근 판단",
+      "short_title": "Kerberos 티켓과 서버 접근",
+      "slug": "day-03-36-kerberos-ticket-flow",
+      "description": "셋째 날 36강. AS·TGS·업무 서버를 거치는 티켓 흐름, 인증과 접근 결과를 대조합니다.",
+      "status": "published",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "d3-05o",
+      "day": 3,
+      "number": 37,
+      "title": "Windows Kerberos 감사 이벤트와 결과 판독",
       "status": "planned"
     },
     {
       "id": "d3-06",
       "day": 3,
-      "number": 36,
+      "number": 38,
       "title": "Windows 로그 해석 실습",
       "status": "planned"
     },
     {
       "id": "d3-07",
       "day": 3,
-      "number": 37,
+      "number": 39,
       "title": "로그 수집·파싱·정규화",
       "status": "planned"
     },
     {
       "id": "d3-08",
       "day": 3,
-      "number": 38,
+      "number": 40,
       "title": "로그 보강과 시각화 실습",
       "status": "planned"
     },
     {
       "id": "d3-09",
       "day": 3,
-      "number": 39,
+      "number": 41,
       "title": "파일의 내용과 형식 식별",
       "status": "planned"
     },
     {
       "id": "d3-10",
       "day": 3,
-      "number": 40,
+      "number": 42,
       "title": "의심스러운 파일의 식별과 취급",
       "status": "planned"
     },
     {
       "id": "d3-11",
       "day": 3,
-      "number": 41,
+      "number": 43,
       "title": "셋째 날 종합 복습",
       "status": "planned"
     },
     {
       "id": "d3-12",
       "day": 3,
-      "number": 42,
+      "number": 44,
       "title": "파일 식별 실습",
       "status": "planned"
     },
@@ -1268,6 +1290,8 @@
         "d3-05k",
         "d3-05l",
         "d3-05m",
+        "d3-05n",
+        "d3-05o",
         "d3-06",
         "d3-07",
         "d3-08",
@@ -1327,6 +1351,6 @@
       ]
     }
   ],
-  "next_lesson": "d3-05m",
-  "planning_note": "3권 인쇄 97쪽은 33강 Windows 계정과 그룹 감사, 98쪽은 34강 Defender 탐지·조치. 인쇄 99쪽 PowerShell 로그부터 이어서 읽는다."
+  "next_lesson": "d3-05o",
+  "planning_note": "3권 인쇄 99쪽은 35강 PowerShell 4104와 실행 맥락, 100~102쪽은 36강 Kerberos 티켓의 세 교환. 인쇄 103쪽의 Kerberos 이벤트부터 이어서 읽는다."
 }
