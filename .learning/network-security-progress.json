@@ -30,38 +30,37 @@
   "source_scope": {
     "volume": 3,
     "printed_pages": [
-      94,
-      96
-    ],
-    "pdf_pages": [
-      96,
+      97,
       98
     ],
-    "actually_read_printed": [
-      94,
-      95,
-      96
-    ],
-    "read_ahead_printed": [
-      97,
+    "pdf_pages": [
+      99,
       100
     ],
-    "workbook_vm_scope": "인쇄 94~96쪽 집필, 인쇄 97~100쪽의 다음 주제 확인. 별도 워크북·EVTX·원본 로그·VM·PCAP은 확인한 위치에서 찾지 못했다. 자체 가상 JSON 검증."
+    "actually_read_printed": [
+      97,
+      98
+    ],
+    "read_ahead_printed": [
+      99,
+      100
+    ],
+    "workbook_vm_scope": "인쇄 97~98쪽 집필, 인쇄 99~100쪽 후속 주제 확인. 별도 워크북·EVTX·원본 로그·VM·PCAP은 확인한 위치에서 찾지 못했다. 합성 JSON으로 검증했다."
   },
   "next_scope": {
     "day": 3,
-    "lesson": 33,
-    "lesson_id": "d3-05k",
-    "topic": "Windows 계정 생성과 그룹 구성원 변경 조사",
+    "lesson": 35,
+    "lesson_id": "d3-05m",
+    "topic": "PowerShell 스크립트 블록 감사와 실행 맥락",
     "volume": 3,
-    "printed_start": 97,
-    "pdf_start": 99,
+    "printed_start": 99,
+    "pdf_start": 101,
     "status": "planned_requires_source_read",
     "batch_lessons": [
-      33,
-      34
+      35,
+      36
     ],
-    "numbering_note": "인쇄 97쪽 계정 생성과 그룹 관리부터 읽는다. Defender·PowerShell·Kerberos와 기존 Windows 로그 해석 실습은 교재 순서에 맞춰 이어간다."
+    "numbering_note": "인쇄 99쪽 PowerShell 로그부터 읽는다. Kerberos와 기존 Windows 로그 해석 실습은 교재 순서에 맞춰 이어간다."
   },
   "workflow": "User authorized direct website authoring and publication without a chat draft from lesson 3 onward. Preserve detailed explanations, examples, diagrams, tables, immediate review explanations and current primary-source supplements. Do not expose third-party course identifiers in public content. User requested menu reorganization first and sequential authoring from day one on 2026-11-03. Do not continue day-two lesson seven before day-one lessons. Hourly heartbeat automation-2 is active: continue the next two lessons per run, resuming unfinished work and preserving depth.",
   "build": "python scripts/build_network_security.py",
@@ -153,64 +152,46 @@
       29,
       30,
       31,
-      32
+      32,
+      33,
+      34
     ]
   },
   "menu_reorganized": true,
   "completed_lessons_note": "Legacy numeric IDs are day-two original IDs, not display numbers after splits. New subdivisions use string IDs. Use completed_by_day for displayed numbers.",
-  "active_batch": {
-    "lesson_ids": [
-      "d3-05k",
-      "d3-05l"
-    ],
+  "active_batch": null,
+  "automation_id": "automation-2",
+  "last_publication": {
+    "commit": "904d940dd13373ce0f1eb08f022176305d278962",
     "day": 3,
     "lessons": [
       33,
       34
     ],
-    "status": "publication_pending",
-    "volume": 3,
-    "printed_pages": [
-      97,
-      98
-    ],
-    "pdf_pages": [
-      99,
-      100
-    ]
-  },
-  "automation_id": "automation-2",
-  "last_publication": {
-    "commit": "ede5defb21faf1cb68b0339ccc7c5d45f69c3689",
-    "day": 3,
-    "lessons": [
-      31,
-      32
-    ],
     "lesson_ids": [
-      "d3-05i",
-      "d3-05j"
+      "d3-05k",
+      "d3-05l"
     ],
     "deployment": "success",
-    "actions_run": 47116512554,
-    "public_files_checked": 98,
+    "actions_run": 47118927345,
+    "public_files_checked": 100,
     "public_content_match": true,
     "new_figures": 6,
     "new_review_questions": 32,
     "download_files": 4,
-    "html_pages_checked": 84,
-    "previous_bodies_preserved": 80,
-    "new_sections": 16,
-    "new_paragraphs": 101,
+    "html_pages_checked": 86,
+    "previous_bodies_preserved": 82,
+    "new_sections": 18,
+    "new_paragraphs": 105,
     "prose_characters": [
-      8277,
-      8240
+      8298,
+      8519
     ],
     "new_tables": 4,
-    "browser_visual_qa": "로컬 Chrome 320·390·1440px에서 목차 이동·도식 로딩·표와 코드 내부 스크롤, 페이지 폭 검증. 두 첫 도식을 모바일에서 확인.",
-    "synthetic_calculations": "합성 CLI 13회. 작업 생성·갱신과 실행 전후, 호스트·부팅·경로, 장치 인식과 볼륨 매핑의 시간창·중복·누락·경계, UTC 변환과 입력 4개 해시 확인.",
-    "official_sources_checked": "2026-12-04 Microsoft 4698·4702·6416·4624·4688, 작업 스케줄러 스키마와 진단, 감사 정책, PnP·SetupAPI·이동식 저장소, PowerShell 조회 문서.",
-    "product_execution": "합성 JSON 사용. 실제 Windows 대상 명령·장치 연결·원본 로그·PCAP·워크북 VM 미수행.",
+    "browser_visual_qa": "로컬 Chrome 320·390·1440px에서 목차 이동·그림 로딩·표와 코드의 내부 스크롤·페이지 폭 및 390px 첫 그림을 검증했다.",
+    "synthetic_calculations": "합성 CLI 14회. SID와 계정 관리 범위, 다른 DC·그룹과 시간창·중복·누락. Defender의 호스트·탐지 식별자와 탐지·오류·조치 간격과 UTC 변환. 입력 해시 4개 유지.",
+    "official_sources_checked": "2026-12-04 Microsoft 4720·4732·4624, 두 감사 하위 범주, AD 보안 그룹, Defender Antivirus 탐지·조치 및 운영 모드, Get-WinEvent와 프로세스 감사.",
+    "product_execution": "가상 JSON 사용. 실제 Windows 계정·그룹 변경, 백신 조치, 실제 악성 파일, 원본 EVTX·워크북 VM·PCAP 미수행.",
     "execution_environment": "local"
   },
   "completed_lesson_ids_day1": [
@@ -472,6 +453,8 @@
     "d3-05g",
     "d3-05h",
     "d3-05i",
-    "d3-05j"
+    "d3-05j",
+    "d3-05k",
+    "d3-05l"
   ]
 }
