@@ -1,6 +1,6 @@
 {
   "course": "network-security",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "completed_lessons": [
     1,
     2,
@@ -30,37 +30,37 @@
   "source_scope": {
     "volume": 3,
     "printed_pages": [
-      90,
-      91
-    ],
-    "pdf_pages": [
       92,
       93
     ],
+    "pdf_pages": [
+      94,
+      95
+    ],
     "actually_read_printed": [
-      90,
-      91
+      92,
+      93
     ],
     "read_ahead_printed": [
-      92,
-      92
+      94,
+      94
     ],
-    "workbook_vm_scope": "인쇄 90~91쪽 집필, 92쪽 객체 접근 선행 확인. 별도 워크북·EVTX·원본 방화벽 로그·VM·PCAP은 확인한 위치에서 찾지 못했다. 자체 JSON만 검증."
+    "workbook_vm_scope": "인쇄 92~93쪽 집필, 94쪽 예약 작업 선행 확인. 별도 워크북·EVTX·원본 로그·VM·PCAP은 확인한 위치에서 찾지 못했다. 자체 JSON만 검증."
   },
   "next_scope": {
     "day": 3,
-    "lesson": 29,
-    "lesson_id": "d3-05g",
-    "topic": "Windows 객체 접근과 구성 변경의 기록",
+    "lesson": 31,
+    "lesson_id": "d3-05i",
+    "topic": "Windows 예약 작업의 등록과 실행 기록",
     "volume": 3,
-    "printed_start": 92,
-    "pdf_start": 94,
+    "printed_start": 94,
+    "pdf_start": 96,
     "status": "planned_requires_source_read",
     "batch_lessons": [
-      29,
-      30
+      31,
+      32
     ],
-    "numbering_note": "인쇄 92쪽 객체·레지스트리 접근부터 읽고 서비스와 예약 작업 등 나머지 중요 이벤트를 주제별로 나눈다. 기존 Windows 로그 해석 실습은 순서대로 이어간다."
+    "numbering_note": "인쇄 94쪽 예약 작업부터 읽고 USB 등 나머지 중요 이벤트의 범위를 나눈다. 기존 Windows 로그 해석 실습은 교재 순서에 맞춰 이어간다."
   },
   "workflow": "User authorized direct website authoring and publication without a chat draft from lesson 3 onward. Preserve detailed explanations, examples, diagrams, tables, immediate review explanations and current primary-source supplements. Do not expose third-party course identifiers in public content. User requested menu reorganization first and sequential authoring from day one on 2026-11-03. Do not continue day-two lesson seven before day-one lessons. Hourly heartbeat automation-2 is active: continue the next two lessons per run, resuming unfinished work and preserving depth.",
   "build": "python scripts/build_network_security.py",
@@ -148,64 +148,46 @@
       25,
       26,
       27,
-      28
+      28,
+      29,
+      30
     ]
   },
   "menu_reorganized": true,
   "completed_lessons_note": "Legacy numeric IDs are day-two original IDs, not display numbers after splits. New subdivisions use string IDs. Use completed_by_day for displayed numbers.",
-  "active_batch": {
-    "lesson_ids": [
-      "d3-05g",
-      "d3-05h"
-    ],
+  "active_batch": null,
+  "automation_id": "automation-2",
+  "last_publication": {
+    "commit": "d8e48a37180fd5087e345ae39a215aa39a3f855a",
     "day": 3,
     "lessons": [
       29,
       30
     ],
-    "status": "publication_pending",
-    "volume": 3,
-    "printed_pages": [
-      92,
-      93
-    ],
-    "pdf_pages": [
-      94,
-      95
-    ]
-  },
-  "automation_id": "automation-2",
-  "last_publication": {
-    "commit": "2c326a4fab191d97f18dafd81293d86dd9aab630",
-    "day": 3,
-    "lessons": [
-      27,
-      28
-    ],
     "lesson_ids": [
-      "d3-05e",
-      "d3-05f"
+      "d3-05g",
+      "d3-05h"
     ],
     "deployment": "success",
-    "actions_run": 47110895664,
-    "public_files_checked": 94,
+    "actions_run": 47113473580,
+    "public_files_checked": 96,
     "public_content_match": true,
     "new_figures": 6,
     "new_review_questions": 32,
     "download_files": 4,
-    "html_pages_checked": 80,
-    "previous_bodies_preserved": 76,
-    "new_sections": 21,
-    "new_paragraphs": 111,
+    "html_pages_checked": 82,
+    "previous_bodies_preserved": 78,
+    "new_sections": 22,
+    "new_paragraphs": 109,
     "prose_characters": [
-      8391,
-      8237
+      8386,
+      8304
     ],
     "new_tables": 4,
-    "browser_visual_qa": "로컬 Chrome 320·390·1440px에서 목차 앵커·도식 로딩·표와 코드 내부 스크롤 및 페이지 폭 검증. 390px에서 첫 그림 각각 확인.",
-    "synthetic_calculations": "자체 JSON 12회. WFP 이벤트 유형과 방향·포트·시간 창·중복 후보, Netfilter 반복 LEN·빈 값과 누락·플래그·오류 입력. IPv4·UDP 길이와 시간차 검산, 입력 4개 해시 불변.",
-    "official_sources_checked": "2026-12-03 Windows Firewall·WFP·Filter Origin·Windows Server 2025 NetSecurity, Ubuntu UFW·iptables·nftables·Linux nf_log_syslog·RFC 791/792/768·systemd.",
-    "product_execution": "가상 JSON 사용. Windows·Linux 명령, 실제 원본 로그·PCAP·워크북 VM 실행 또는 분석은 미수행.",
+    "browser_visual_qa": "로컬 Chrome 320·390·1440px에서 목차 이동·도식 로딩·표 및 코드 내부 스크롤, 페이지 폭을 검증하고 390px 첫 도식을 각각 확인했다.",
+    "synthetic_calculations": "자체 JSON 12회. 객체의 호스트·부팅·프로세스·로그온·핸들, 시간 순서와 복수 후보. 7045·4697의 시간창, 서비스 경로 차이·누락. 시각·마스크·집계 비율 및 입력 4개 해시 확인.",
+    "official_sources_checked": "2026-12-04 Microsoft 파일·레지스트리 감사, 전역 SACL, 4656·4657·4658·4660·4663, SCM·7045·4697·7036, 서비스 구성·트리거, Get-WinEvent·Get-CimInstance.",
+    "product_execution": "가상 JSON 사용. 실제 Windows·서버 명령, 원본 로그·PCAP·워크북 VM 분석과 변경은 미수행.",
     "execution_environment": "local"
   },
   "completed_lesson_ids_day1": [
@@ -463,6 +445,8 @@
     "d3-05c",
     "d3-05d",
     "d3-05e",
-    "d3-05f"
+    "d3-05f",
+    "d3-05g",
+    "d3-05h"
   ]
 }
