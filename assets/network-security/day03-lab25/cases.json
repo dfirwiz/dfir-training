@@ -1,0 +1,84 @@
+{
+  "security": [
+    {
+      "host": "desk-25.example.com",
+      "boot": "boot-a",
+      "image": "C:\\Ops\\Ledger\\report-agent.exe",
+      "id": "W1",
+      "pid": "0x5a0",
+      "time": "2026-12-03T09:10:02Z"
+    },
+    {
+      "host": "desk-25.example.com",
+      "boot": "boot-a",
+      "image": "C:\\Ops\\Ledger\\report-agent.exe",
+      "id": "W2",
+      "pid": "0x5a0",
+      "time": "2026-12-03T09:18:00Z"
+    },
+    {
+      "host": "desk-25.example.com",
+      "boot": "boot-a",
+      "image": "C:\\Ops\\Ledger\\report-agent.exe",
+      "id": "W3",
+      "pid": "0x5a1",
+      "time": "2026-12-03T09:20:01Z"
+    }
+  ],
+  "sysmon": [
+    {
+      "host": "desk-25.example.com",
+      "boot": "boot-a",
+      "image": "c:/ops/ledger/report-agent.exe",
+      "id": "S1",
+      "pid": 1440,
+      "time": "2026-12-03T09:10:03Z",
+      "guid": "G1"
+    },
+    {
+      "host": "copy.example.net",
+      "boot": "boot-a",
+      "image": "C:\\Ops\\Ledger\\report-agent.exe",
+      "id": "S2",
+      "pid": 1440,
+      "time": "2026-12-03T09:10:02Z",
+      "guid": "G4"
+    },
+    {
+      "host": "desk-25.example.com",
+      "boot": "boot-a",
+      "image": "C:\\Ops\\Ledger\\report-agent.exe",
+      "id": "S3",
+      "pid": 1441,
+      "time": "2026-12-03T09:20:00Z",
+      "guid": "G5"
+    },
+    {
+      "host": "desk-25.example.com",
+      "boot": "boot-a",
+      "image": "C:\\Ops\\Ledger\\report-agent.exe",
+      "id": "S4",
+      "pid": 1441,
+      "time": "2026-12-03T09:20:02Z",
+      "guid": "G6"
+    },
+    {
+      "host": "desk-25.example.com",
+      "boot": "boot-a",
+      "image": "C:\\Ops\\Ledger\\other-agent.exe",
+      "id": "S5",
+      "pid": 1440,
+      "time": "2026-12-03T09:18:00Z",
+      "guid": "G2"
+    },
+    {
+      "host": "desk-25.example.com",
+      "boot": "boot-b",
+      "image": "C:\\Ops\\Ledger\\report-agent.exe",
+      "id": "S6",
+      "pid": 1440,
+      "time": "2026-12-03T09:18:00Z",
+      "guid": "G7"
+    }
+  ]
+}

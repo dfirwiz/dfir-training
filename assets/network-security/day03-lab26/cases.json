@@ -1,0 +1,102 @@
+[
+  {
+    "host": "ops.example.com",
+    "boot": "boot-a",
+    "stamp": "1796289000.420",
+    "serial": 77,
+    "type": "SYSCALL",
+    "pid": 4312,
+    "ppid": 3100,
+    "auid": 1001,
+    "uid": 1001,
+    "euid": 1001,
+    "ses": 12,
+    "success": "yes"
+  },
+  {
+    "host": "ops.example.com",
+    "boot": "boot-a",
+    "stamp": "1796289000.420",
+    "serial": 77,
+    "type": "EXECVE",
+    "argv": [
+      "report-review",
+      "status"
+    ]
+  },
+  {
+    "host": "ops.example.com",
+    "boot": "boot-a",
+    "stamp": "1796289000.420",
+    "serial": 77,
+    "type": "CWD",
+    "cwd": "/srv/reports"
+  },
+  {
+    "host": "ops.example.com",
+    "boot": "boot-a",
+    "stamp": "1796289000.420",
+    "serial": 77,
+    "type": "PATH",
+    "item": 0,
+    "name": "/usr/local/bin/report-review"
+  },
+  {
+    "host": "ops.example.com",
+    "boot": "boot-a",
+    "stamp": "1796289000.420",
+    "serial": 77,
+    "type": "PATH",
+    "item": 1,
+    "name": "/usr/lib/example-runtime"
+  },
+  {
+    "host": "ops.example.com",
+    "boot": "boot-a",
+    "stamp": "1796289000.420",
+    "serial": 77,
+    "type": "PROCTITLE",
+    "proctitle": "7265706F72742D72657669657700737461747573"
+  },
+  {
+    "host": "ops.example.com",
+    "boot": "boot-a",
+    "stamp": "1796289010.090",
+    "serial": 78,
+    "type": "SYSCALL",
+    "pid": 4312,
+    "success": "no"
+  },
+  {
+    "host": "ops.example.com",
+    "boot": "boot-a",
+    "stamp": "1796289010.090",
+    "serial": 78,
+    "type": "PATH",
+    "name": "/usr/local/bin/report-review"
+  },
+  {
+    "host": "ops.example.com",
+    "boot": "boot-a",
+    "stamp": "1796289014.000",
+    "serial": 79,
+    "type": "PATH",
+    "name": "/srv/reports/ledger"
+  },
+  {
+    "host": "ops.example.com",
+    "boot": "boot-b",
+    "stamp": "1796289000.420",
+    "serial": 77,
+    "type": "SYSCALL",
+    "success": "no"
+  },
+  {
+    "host": "copy.example.net",
+    "boot": "boot-a",
+    "stamp": "1796289000.420",
+    "serial": 77,
+    "type": "SYSCALL",
+    "success": "no"
+  }
+]
