@@ -1,0 +1,16 @@
+<TrainingEvents xmlns:e="http://schemas.microsoft.com/win/2004/08/events/event">
+  <e:Event>
+    <e:System><e:Provider Name="Example.Ledger"/><e:EventID>700</e:EventID><e:Version>1</e:Version><e:EventRecordID>41</e:EventRecordID></e:System>
+    <e:EventData><e:Data Name="Actor">svc-ledger</e:Data><e:Data Name="Target">ledger.example.com</e:Data></e:EventData>
+    <e:RenderingInfo Culture="ko-KR"><e:Message>대상 ledger.example.com, 요청자 svc-ledger</e:Message></e:RenderingInfo>
+  </e:Event>
+  <e:Event>
+    <e:System><e:Provider Name="Example.Ledger"/><e:EventID>700</e:EventID><e:Version>2</e:Version><e:EventRecordID>42</e:EventRecordID></e:System>
+    <e:EventData><e:Data Name="Target">ledger.example.com</e:Data><e:Data Name="Actor">svc-ledger</e:Data><e:Data Name="SourceIP"/></e:EventData>
+    <e:RenderingInfo Culture="en-US"><e:Message>Requested by svc-ledger; target ledger.example.com</e:Message></e:RenderingInfo>
+  </e:Event>
+  <e:Event>
+    <e:System><e:Provider Name="Example.Ledger"/><e:EventID>701</e:EventID><e:Version>1</e:Version><e:EventRecordID>43</e:EventRecordID></e:System>
+    <e:UserData><Job xmlns="urn:example:ledger"><Owner>batch-owner</Owner></Job></e:UserData>
+  </e:Event>
+</TrainingEvents>

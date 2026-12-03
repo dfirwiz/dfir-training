@@ -1,0 +1,32 @@
+[
+  {
+    "id": "C1",
+    "channel": "Microsoft-Windows-CodeIntegrity/Operational",
+    "event_id": 3076
+  },
+  {
+    "id": "C2",
+    "channel": "Microsoft-Windows-CodeIntegrity/Operational",
+    "event_id": 3077
+  },
+  {
+    "id": "C3",
+    "channel": "Application",
+    "event_id": 3077
+  },
+  {
+    "id": "C4",
+    "channel": "Microsoft-Windows-Windows Defender/Operational",
+    "event_id": 1125
+  },
+  {
+    "id": "C5",
+    "channel": "Microsoft-Windows-Windows Defender/Operational",
+    "event_id": 1126
+  },
+  {
+    "id": "C6",
+    "channel": "Security",
+    "event_id": 4946
+  }
+]
