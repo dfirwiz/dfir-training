@@ -1,0 +1,22 @@
+[
+  {
+    "id": "F1",
+    "message": "[UFW ALLOW] IN= OUT=eth0 SRC=192.0.2.28 DST=198.51.100.53 LEN=84 TOS=0x00 TTL=60 ID=2104 DF PROTO=UDP SPT=53028 DPT=53 LEN=64"
+  },
+  {
+    "id": "F2",
+    "message": "[UFW ALLOW] IN=eth0 OUT= SRC=198.51.100.53 DST=192.0.2.28 LEN=96 PROTO=UDP SPT=53 DPT=53028 LEN=76"
+  },
+  {
+    "id": "F3",
+    "message": "[TRAIN OBSERVE] IN=eth1 OUT=eth0 SRC=192.0.2.31 DST=198.51.100.40 LEN=60 PROTO=TCP SPT=50802 DPT=443 SYN"
+  },
+  {
+    "id": "F4",
+    "message": "[TRAIN ICMP] IN=eth0 OUT= SRC=198.51.100.53 DST=192.0.2.28 LEN=56 PROTO=ICMP TYPE=3 CODE=3"
+  },
+  {
+    "id": "F5",
+    "message": "[TRAIN PARTIAL] OUT=eth0 SRC=192.0.2.28 DST=198.51.100.53 PROTO=UDP"
+  }
+]
