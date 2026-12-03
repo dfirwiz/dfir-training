@@ -132,18 +132,45 @@
       "3": {
         "prior_chars": 8319,
         "revised_chars": 18316
+      },
+      "4": {
+        "prior_chars": 9246,
+        "revised_chars": 20260
+      },
+      "5": {
+        "prior_chars": 8135,
+        "revised_chars": 18668
+      },
+      "6": {
+        "prior_chars": 7883,
+        "revised_chars": 18997
+      },
+      "7": {
+        "prior_chars": 8764,
+        "revised_chars": 19160
+      },
+      "8": {
+        "prior_chars": 7300,
+        "revised_chars": 21073
+      },
+      "9": {
+        "prior_chars": 8006,
+        "revised_chars": 18031
+      },
+      "10": {
+        "prior_chars": 7379,
+        "revised_chars": 20220
+      },
+      "11": {
+        "prior_chars": 8449,
+        "revised_chars": 24036
+      },
+      "12": {
+        "prior_chars": 7818,
+        "revised_chars": 21720
       }
     },
     "remaining_day_lessons": [
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
       13,
       14,
       15,

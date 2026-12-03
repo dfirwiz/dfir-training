@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090e18"><meta name="description" content="PCAP에서 Zeek 이벤트와 로그까지 따라가고 클러스터 손실 지점을 찾습니다."><title>넷째 날 6강 Zeek의 이벤트와 클러스터 구조 이해하기 | DFIR Training</title><link rel="canonical" href="https://dfirwiz.github.io/dfir-training/notes/61-zeek-event-cluster-architecture.html"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/notes.css?v=20261103-toc-all"></head><body><a class="skip" href="#content">본문으로 건너뛰기</a><header class="shell nav"><a class="brand" href="../index.html"><span class="mark">D</span>DFIR TRAINING</a><nav class="navlinks" aria-label="주요 메뉴"><a href="../index.html#courses">교육 과정</a><a href="../index.html#lesson">학습 노트</a></nav><a class="navbtn" href="../index.html#lesson">전체 목차 ↗</a></header><div class="note-layout"><aside class="course-sidebar"><details class="course-menu" open><summary>기초 네트워크 분석 · 전체 목차</summary><div class="course-days"><details class="course-day"><summary>첫째 날 · 기초 네트워크 분석</summary><ol><li><a href="01-why-packets.html"><span class="num">01</span><span>보안 장비가 있는데도 패킷을 공부하는 이유</span></a></li><li><a href="02-alert-triage.html"><span class="num">02</span><span>경고 이름보다 중요한 패킷의 맥락</span></a></li><li><a href="03-network-models.html"><span class="num">03</span><span>TCP/IP 계층과 캡슐화</span></a></li><li><a href="04-bits-and-bytes.html"><span class="num">04</span><span>비트와 바이트를 읽는 방법</span></a></li><li><a href="05-normal-traffic.html"><span class="num">05</span><span>정상 통신을 판단하는 기준</span></a></li><li><a href="06-wireshark-start.html"><span class="num">06</span><span>Wireshark로 패킷 읽기</span></a></li><li><a href="07-wireshark-analysis.html"><span class="num">07</span><span>Wireshark 통계로 조사 범위 정하기</span></a></li><li><a href="08-wireshark-streams.html"><span class="num">08</span><span>TCP 스트림과 HTTP 객체 분석</span></a></li><li><a href="09-link-layer.html"><span class="num">09</span><span>링크 계층과 이더넷</span></a></li><li><a href="10-arp.html"><span class="num">10</span><span>주소 해석과 ARP</span></a></li><li><a href="11-arp-defense.html"><span class="num">11</span><span>ARP 캐시 오염과 방어 검증</span></a></li><li><a href="12-ipv4-header.html"><span class="num">12</span><span>IPv4 헤더 읽기</span></a></li><li><a href="13-ipv4-analysis.html"><span class="num">13</span><span>IPv4 분석과 검증</span></a></li><li><a href="14-fragmentation.html"><span class="num">14</span><span>IPv4 단편화의 원리</span></a></li><li><a href="15-fragmentation-fields.html"><span class="num">15</span><span>단편의 길이와 오프셋 계산</span></a></li><li><a href="16-fragmentation-analysis.html"><span class="num">16</span><span>단편화 트래픽 분석</span></a></li><li><a href="17-vpn-fragmentation.html"><span class="num">17</span><span>VPN과 단편화 문제 해결</span></a></li><li><a href="18-shell-workflow.html"><span class="num">18</span><span>명령줄 분석 워크플로</span></a></li><li><a href="19-packet-streams.html"><span class="num">19</span><span>패킷 스트림과 검색 도구</span></a></li><li><a href="20-regex-review.html"><span class="num">20</span><span>정규표현식의 기초와 일치 범위</span></a></li><li><a href="21-regex-boundaries.html"><span class="num">21</span><span>정규표현식의 경계와 종합 복습</span></a></li><li><a href="22-day-one-practice.html"><span class="num">22</span><span>첫째 날 실습과 IPv6 분석</span></a></li></ol></details><details class="course-day"><summary>둘째 날 · 필터와 전송 프로토콜</summary><ol><li><a href="23-display-filter-basics.html"><span class="num">01</span><span>수많은 패킷 속에서 필요한 것만 찾기</span></a></li><li><a href="24-filter-evidence.html"><span class="num">02</span><span>필터를 만들고 사건의 증거를 묶는 방법</span></a></li><li><a href="25-bpf-offset-mask.html"><span class="num">03</span><span>BPF의 기준점과 비트 마스크</span></a></li><li><a href="26-bpf-three-tests.html"><span class="num">04</span><span>정확히 같음·모두 포함·하나라도 포함</span></a></li><li><a href="27-tcp-sequence-ack.html"><span class="num">05</span><span>TCP의 두 방향과 순서·확인 번호</span></a></li><li><a href="28-tcp-flags-handshake.html"><span class="num">06</span><span>TCP 플래그와 연결 시작을 읽는 순서</span></a></li><li><a href="29-tcp-close-retries.html"><span class="num">07</span><span>TCP 종료·재전송·수신 공백 분석</span></a></li><li><a href="30-tcp-length-window-checksum.html"><span class="num">08</span><span>TCP 길이·윈도·체크섬을 검산하기</span></a></li><li><a href="31-tcp-options.html"><span class="num">09</span><span>TCP 옵션으로 성능과 수신 범위를 이해하기</span></a></li><li><a href="32-tcp-response.html"><span class="num">10</span><span>같은 SYN에 다른 응답이 돌아오는 이유</span></a></li><li><a href="33-udp-traceroute.html"><span class="num">11</span><span>UDP 헤더와 경로 추적을 연결하기</span></a></li><li><a href="34-icmp-echo.html"><span class="num">12</span><span>ICMP Echo에서 요청과 응답을 맞추기</span></a></li><li><a href="35-icmp-errors.html"><span class="num">13</span><span>ICMP 오류 안의 원래 패킷 읽기</span></a></li><li><a href="36-ipv6-header-address.html"><span class="num">14</span><span>IPv6 주소·기본 헤더·확장 헤더 읽기</span></a></li><li><a href="37-ipv6-neighbor-router.html"><span class="num">15</span><span>IPv6 이웃과 라우터는 어떻게 찾을까요?</span></a></li><li><a href="38-day-two-investigation.html"><span class="num">16</span><span>둘째 날 종합: 패킷에서 서비스 지도로</span></a></li><li><a href="39-day-two-workbook.html"><span class="num">17</span><span>둘째 날 워크북: 네 실습의 판단 과정</span></a></li></ol></details><details class="course-day"><summary>셋째 날 · 시그니처 기반 탐지</summary><ol><li><a href="40-first-signature-test.html"><span class="num">01</span><span>탐지 규칙을 믿기 전에 패킷으로 검증하기</span></a></li><li><a href="41-capture-copy-checksums.html"><span class="num">02</span><span>저장된 캡처를 바꾸면 체크섬은 어떻게 달라질까요?</span></a></li><li><a href="42-wireshark-object-extraction.html"><span class="num">03</span><span>Wireshark에서 파일을 꺼내고 원본과 대조하기</span></a></li><li><a href="43-wireshark-incident-timeline.html"><span class="num">04</span><span>Wireshark에서 사건의 시간순서를 재구성하기</span></a></li><li><a href="44-snort-sensor-alerts.html"><span class="num">05</span><span>Snort 센서는 패킷을 어떻게 경보로 바꿀까요?</span></a></li><li><a href="45-snort-rule-anatomy.html"><span class="num">06</span><span>Snort 규칙의 머리말과 검사 조건 읽기</span></a></li><li><a href="46-snort-content-search.html"><span class="num">07</span><span>Snort에서 콘텐츠 검색 범위를 바이트로 읽기</span></a></li><li><a href="47-snort-stream-alert-validation.html"><span class="num">08</span><span>TCP 재조립과 Snort 경보를 검증하기</span></a></li><li><a href="48-http-message-detection.html"><span class="num">09</span><span>HTTP/1.1 요청과 응답에서 탐지 조건 찾기</span></a></li><li><a href="49-http2-http3-visibility.html"><span class="num">10</span><span>HTTP/2와 HTTP/3의 스트림은 어디까지 보일까요?</span></a></li><li><a href="50-dns-resolution-wire-format.html"><span class="num">11</span><span>DNS 응답을 수집 위치와 바이트로 읽기</span></a></li><li><a href="51-dns-transport-byte-test.html"><span class="num">12</span><span>DNS 수송과 잘림 표시를 검증하기</span></a></li><li><a href="52-alert-log-triage.html"><span class="num">13</span><span>경보 로그를 집계하고 조사 순서를 정하기</span></a></li><li><a href="53-capture-protocol-research.html"><span class="num">14</span><span>저장된 캡처에서 연결과 프로토콜 확인하기</span></a></li><li><a href="54-smb-share-trace.html"><span class="num">15</span><span>SMB 공유에서 요청과 응답 짝짓기</span></a></li><li><a href="55-rpc-endpoint-correlation.html"><span class="num">16</span><span>RPC 매핑과 후속 호출을 하나의 흐름으로 읽기</span></a></li></ol></details><details class="course-day"><summary>넷째 날 · 이상 징후와 행동 분석</summary><ol><li><a href="56-ids-ips-placement.html"><span class="num">01</span><span>IDS와 IPS를 어디에 배치할까요?</span></a></li><li><a href="57-tap-span-traffic-collection.html"><span class="num">02</span><span>TAP과 스위치 미러로 양방향 트래픽 모으기</span></a></li><li><a href="58-full-packet-capture-retention.html"><span class="num">03</span><span>대용량 패킷을 보존하고 필요한 흐름 찾기</span></a></li><li><a href="59-tls-starttls-observation.html"><span class="num">04</span><span>TLS 연결과 STARTTLS 전환 해석하기</span></a></li><li><a href="60-tls-inspection-governance.html"><span class="num">05</span><span>TLS 복호화 프록시와 가시성 선택하기</span></a></li><li><a href="61-zeek-event-cluster-architecture.html" aria-current="page"><span class="num">06</span><span>Zeek의 이벤트와 클러스터 구조 이해하기</span></a></li><li><a href="62-zeek-logs-uid-pivot.html"><span class="num">07</span><span>Zeek 로그와 UID로 조사 흐름 연결하기</span></a></li><li><a href="63-zeek-site-policy-signatures.html"><span class="num">08</span><span>Zeek 사이트 정책과 시그니처 검증하기</span></a></li><li><a href="64-zeek-event-driven-scripting.html"><span class="num">09</span><span>Zeek 이벤트 기반 스크립팅 시작하기</span></a></li><li><a href="65-behavior-chain-threat-model.html"><span class="num">10</span><span>행동 연쇄로 위협 모델 만들기</span></a></li><li><a href="66-zeek-stateful-correlation.html"><span class="num">11</span><span>Zeek 상태로 행동 연쇄 이어 붙이기</span></a></li><li><a href="67-behavior-baseline-stream-monitoring.html"><span class="num">12</span><span>행위 기준선과 진행 중인 흐름 관찰하기</span></a></li><li><a href="68-spicy-custom-protocol-analysis.html"><span class="num">13</span><span>Spicy로 낯선 프로토콜 구조화하기</span></a></li><li><a href="69-sensor-endpoint-reassembly.html"><span class="num">14</span><span>센서와 종단의 재조립 차이 검증하기</span></a></li><li><a href="70-tcp-state-alert-validation.html"><span class="num">15</span><span>TCP 상태와 경보 누락 검증하기</span></a></li><li><a href="71-application-parsing-detection-validation.html"><span class="num">16</span><span>응용 필드와 탐지 결과 검증하기</span></a></li><li><a href="72-target-aware-inspection.html"><span class="num">17</span><span>종단에 맞춰 패킷 재조립 검증하기</span></a></li><li><a href="73-zeek-investigation-capstone.html"><span class="num">18</span><span>Zeek 로그 상관분석 종합 실습</span></a></li></ol></details></div></details></aside><main class="note" id="content"><p class="breadcrumb"><a href="../index.html#courses">네트워크 트래픽 분석과 위협 탐지</a> / 기초</p><header class="note-header"><div class="eyebrow">DAY 04 / LESSON 06</div><h1>넷째 날 6강 · Zeek의 이벤트와 클러스터 구조 이해하기</h1><p class="description">PCAP에서 Zeek 이벤트와 로그까지 따라가고 클러스터 손실 지점을 찾습니다.</p><div class="meta"><span>넷째 날 6강</span><span>약 80분</span><span>업데이트 2026-12-03</span></div></header><nav class="toc" aria-label="이 노트의 목차"><strong>이 노트에서 배우는 내용</strong><ul class="toc-list" role="list"><li><a href="#start">1. 패킷을 전부 저장하는 것과 질문할 수 있는 기록을 만드는 것은 다릅니다</a></li><li><a href="#flow">2. 패킷에서 이벤트와 로그가 나오는 처리 순서를 따라갑니다</a></li><li><a href="#event">3. 시그니처는 정적 조건을, 이벤트는 상태와 데이터의 도착을 표현합니다</a></li><li><a href="#roles">4. 클러스터는 역할을 나눠 처리량과 공통 시야를 확보합니다</a></li><li><a href="#balance">5. 패킷별 분산보다 흐름 단위 일관성이 먼저입니다</a></li><li><a href="#correlation">6. 여러 이벤트를 묶을 때 같은 주체라는 증거가 필요합니다</a></li><li><a href="#case-study">같은 캡처로 패킷·이벤트·로그의 단위를 확인합니다</a></li><li><a href="#practice">워커에서 멈춘 흐름과 로거로 못 간 레코드를 가려냅니다</a></li><li><a href="#advanced-practice">센서 현황에서 손실의 위치를 찾아봅니다</a></li><li><a href="#practice-4">파서와 검색 결과의 차이를 원래 패킷까지 좁힙니다</a></li><li><a href="#review">복습과 해설</a></li><li><a href="#sources">공식 자료와 확인일</a></li></ul></nav><div class="callout"><span class="label">학습 범위</span><p>넷째 날 6강에서는 Zeek이 패킷을 연결·프로토콜·이벤트와 로그로 바꾸는 흐름, 시그니처와 이벤트의 차이, 단일 프로세스와 클러스터의 역할 분담, 여러 센서의 행동 상관관계를 배웁니다. 예시는 정상 합성 기록이며 실제 운영 센서를 실행한 결과가 아닙니다.</p></div>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090e18"><meta name="description" content="PCAP에서 Zeek 이벤트와 로그까지 따라가고 클러스터 손실 지점을 찾습니다."><title>넷째 날 6강 Zeek의 이벤트와 클러스터 구조 이해하기 | DFIR Training</title><link rel="canonical" href="https://dfirwiz.github.io/dfir-training/notes/61-zeek-event-cluster-architecture.html"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/notes.css?v=20261103-toc-all"></head><body><a class="skip" href="#content">본문으로 건너뛰기</a><header class="shell nav"><a class="brand" href="../index.html"><span class="mark">D</span>DFIR TRAINING</a><nav class="navlinks" aria-label="주요 메뉴"><a href="../index.html#courses">교육 과정</a><a href="../index.html#lesson">학습 노트</a></nav><a class="navbtn" href="../index.html#lesson">전체 목차 ↗</a></header><div class="note-layout"><aside class="course-sidebar"><details class="course-menu" open><summary>기초 네트워크 분석 · 전체 목차</summary><div class="course-days"><details class="course-day"><summary>첫째 날 · 기초 네트워크 분석</summary><ol><li><a href="01-why-packets.html"><span class="num">01</span><span>보안 장비가 있는데도 패킷을 공부하는 이유</span></a></li><li><a href="02-alert-triage.html"><span class="num">02</span><span>경고 이름보다 중요한 패킷의 맥락</span></a></li><li><a href="03-network-models.html"><span class="num">03</span><span>TCP/IP 계층과 캡슐화</span></a></li><li><a href="04-bits-and-bytes.html"><span class="num">04</span><span>비트와 바이트를 읽는 방법</span></a></li><li><a href="05-normal-traffic.html"><span class="num">05</span><span>정상 통신을 판단하는 기준</span></a></li><li><a href="06-wireshark-start.html"><span class="num">06</span><span>Wireshark로 패킷 읽기</span></a></li><li><a href="07-wireshark-analysis.html"><span class="num">07</span><span>Wireshark 통계로 조사 범위 정하기</span></a></li><li><a href="08-wireshark-streams.html"><span class="num">08</span><span>TCP 스트림과 HTTP 객체 분석</span></a></li><li><a href="09-link-layer.html"><span class="num">09</span><span>링크 계층과 이더넷</span></a></li><li><a href="10-arp.html"><span class="num">10</span><span>주소 해석과 ARP</span></a></li><li><a href="11-arp-defense.html"><span class="num">11</span><span>ARP 캐시 오염과 방어 검증</span></a></li><li><a href="12-ipv4-header.html"><span class="num">12</span><span>IPv4 헤더 읽기</span></a></li><li><a href="13-ipv4-analysis.html"><span class="num">13</span><span>IPv4 분석과 검증</span></a></li><li><a href="14-fragmentation.html"><span class="num">14</span><span>IPv4 단편화의 원리</span></a></li><li><a href="15-fragmentation-fields.html"><span class="num">15</span><span>단편의 길이와 오프셋 계산</span></a></li><li><a href="16-fragmentation-analysis.html"><span class="num">16</span><span>단편화 트래픽 분석</span></a></li><li><a href="17-vpn-fragmentation.html"><span class="num">17</span><span>VPN과 단편화 문제 해결</span></a></li><li><a href="18-shell-workflow.html"><span class="num">18</span><span>명령줄 분석 워크플로</span></a></li><li><a href="19-packet-streams.html"><span class="num">19</span><span>패킷 스트림과 검색 도구</span></a></li><li><a href="20-regex-review.html"><span class="num">20</span><span>정규표현식의 기초와 일치 범위</span></a></li><li><a href="21-regex-boundaries.html"><span class="num">21</span><span>정규표현식의 경계와 종합 복습</span></a></li><li><a href="22-day-one-practice.html"><span class="num">22</span><span>첫째 날 실습과 IPv6 분석</span></a></li></ol></details><details class="course-day"><summary>둘째 날 · 필터와 전송 프로토콜</summary><ol><li><a href="23-display-filter-basics.html"><span class="num">01</span><span>수많은 패킷 속에서 필요한 것만 찾기</span></a></li><li><a href="24-filter-evidence.html"><span class="num">02</span><span>필터를 만들고 사건의 증거를 묶는 방법</span></a></li><li><a href="25-bpf-offset-mask.html"><span class="num">03</span><span>BPF의 기준점과 비트 마스크</span></a></li><li><a href="26-bpf-three-tests.html"><span class="num">04</span><span>정확히 같음·모두 포함·하나라도 포함</span></a></li><li><a href="27-tcp-sequence-ack.html"><span class="num">05</span><span>TCP의 두 방향과 순서·확인 번호</span></a></li><li><a href="28-tcp-flags-handshake.html"><span class="num">06</span><span>TCP 플래그와 연결 시작을 읽는 순서</span></a></li><li><a href="29-tcp-close-retries.html"><span class="num">07</span><span>TCP 종료·재전송·수신 공백 분석</span></a></li><li><a href="30-tcp-length-window-checksum.html"><span class="num">08</span><span>TCP 길이·윈도·체크섬을 검산하기</span></a></li><li><a href="31-tcp-options.html"><span class="num">09</span><span>TCP 옵션으로 성능과 수신 범위를 이해하기</span></a></li><li><a href="32-tcp-response.html"><span class="num">10</span><span>같은 SYN에 다른 응답이 돌아오는 이유</span></a></li><li><a href="33-udp-traceroute.html"><span class="num">11</span><span>UDP 헤더와 경로 추적을 연결하기</span></a></li><li><a href="34-icmp-echo.html"><span class="num">12</span><span>ICMP Echo에서 요청과 응답을 맞추기</span></a></li><li><a href="35-icmp-errors.html"><span class="num">13</span><span>ICMP 오류 안의 원래 패킷 읽기</span></a></li><li><a href="36-ipv6-header-address.html"><span class="num">14</span><span>IPv6 주소·기본 헤더·확장 헤더 읽기</span></a></li><li><a href="37-ipv6-neighbor-router.html"><span class="num">15</span><span>IPv6 이웃과 라우터는 어떻게 찾을까요?</span></a></li><li><a href="38-day-two-investigation.html"><span class="num">16</span><span>둘째 날 종합: 패킷에서 서비스 지도로</span></a></li><li><a href="39-day-two-workbook.html"><span class="num">17</span><span>둘째 날 워크북: 네 실습의 판단 과정</span></a></li></ol></details><details class="course-day"><summary>셋째 날 · 시그니처 기반 탐지</summary><ol><li><a href="40-first-signature-test.html"><span class="num">01</span><span>탐지 규칙을 믿기 전에 패킷으로 검증하기</span></a></li><li><a href="41-capture-copy-checksums.html"><span class="num">02</span><span>저장된 캡처를 바꾸면 체크섬은 어떻게 달라질까요?</span></a></li><li><a href="42-wireshark-object-extraction.html"><span class="num">03</span><span>Wireshark에서 파일을 꺼내고 원본과 대조하기</span></a></li><li><a href="43-wireshark-incident-timeline.html"><span class="num">04</span><span>Wireshark에서 사건의 시간순서를 재구성하기</span></a></li><li><a href="44-snort-sensor-alerts.html"><span class="num">05</span><span>Snort 센서는 패킷을 어떻게 경보로 바꿀까요?</span></a></li><li><a href="45-snort-rule-anatomy.html"><span class="num">06</span><span>Snort 규칙의 머리말과 검사 조건 읽기</span></a></li><li><a href="46-snort-content-search.html"><span class="num">07</span><span>Snort에서 콘텐츠 검색 범위를 바이트로 읽기</span></a></li><li><a href="47-snort-stream-alert-validation.html"><span class="num">08</span><span>TCP 재조립과 Snort 경보를 검증하기</span></a></li><li><a href="48-http-message-detection.html"><span class="num">09</span><span>HTTP/1.1 요청과 응답에서 탐지 조건 찾기</span></a></li><li><a href="49-http2-http3-visibility.html"><span class="num">10</span><span>HTTP/2와 HTTP/3의 스트림은 어디까지 보일까요?</span></a></li><li><a href="50-dns-resolution-wire-format.html"><span class="num">11</span><span>DNS 응답을 수집 위치와 바이트로 읽기</span></a></li><li><a href="51-dns-transport-byte-test.html"><span class="num">12</span><span>DNS 수송과 잘림 표시를 검증하기</span></a></li><li><a href="52-alert-log-triage.html"><span class="num">13</span><span>경보 로그를 집계하고 조사 순서를 정하기</span></a></li><li><a href="53-capture-protocol-research.html"><span class="num">14</span><span>저장된 캡처에서 연결과 프로토콜 확인하기</span></a></li><li><a href="54-smb-share-trace.html"><span class="num">15</span><span>SMB 공유에서 요청과 응답 짝짓기</span></a></li><li><a href="55-rpc-endpoint-correlation.html"><span class="num">16</span><span>RPC 매핑과 후속 호출을 하나의 흐름으로 읽기</span></a></li></ol></details><details class="course-day"><summary>넷째 날 · 이상 징후와 행동 분석</summary><ol><li><a href="56-ids-ips-placement.html"><span class="num">01</span><span>IDS와 IPS를 어디에 배치할까요?</span></a></li><li><a href="57-tap-span-traffic-collection.html"><span class="num">02</span><span>TAP과 스위치 미러로 양방향 트래픽 모으기</span></a></li><li><a href="58-full-packet-capture-retention.html"><span class="num">03</span><span>대용량 패킷을 보존하고 필요한 흐름 찾기</span></a></li><li><a href="59-tls-starttls-observation.html"><span class="num">04</span><span>TLS 연결과 STARTTLS 전환 해석하기</span></a></li><li><a href="60-tls-inspection-governance.html"><span class="num">05</span><span>TLS 복호화 프록시와 가시성 선택하기</span></a></li><li><a href="61-zeek-event-cluster-architecture.html" aria-current="page"><span class="num">06</span><span>Zeek의 이벤트와 클러스터 구조 이해하기</span></a></li><li><a href="62-zeek-logs-uid-pivot.html"><span class="num">07</span><span>Zeek 로그와 UID로 조사 흐름 연결하기</span></a></li><li><a href="63-zeek-site-policy-signatures.html"><span class="num">08</span><span>Zeek 사이트 정책과 시그니처 검증하기</span></a></li><li><a href="64-zeek-event-driven-scripting.html"><span class="num">09</span><span>Zeek 이벤트 기반 스크립팅 시작하기</span></a></li><li><a href="65-behavior-chain-threat-model.html"><span class="num">10</span><span>행동 연쇄로 위협 모델 만들기</span></a></li><li><a href="66-zeek-stateful-correlation.html"><span class="num">11</span><span>Zeek 상태로 행동 연쇄 이어 붙이기</span></a></li><li><a href="67-behavior-baseline-stream-monitoring.html"><span class="num">12</span><span>행위 기준선과 진행 중인 흐름 관찰하기</span></a></li><li><a href="68-spicy-custom-protocol-analysis.html"><span class="num">13</span><span>Spicy로 낯선 프로토콜 구조화하기</span></a></li><li><a href="69-sensor-endpoint-reassembly.html"><span class="num">14</span><span>센서와 종단의 재조립 차이 검증하기</span></a></li><li><a href="70-tcp-state-alert-validation.html"><span class="num">15</span><span>TCP 상태와 경보 누락 검증하기</span></a></li><li><a href="71-application-parsing-detection-validation.html"><span class="num">16</span><span>응용 필드와 탐지 결과 검증하기</span></a></li><li><a href="72-target-aware-inspection.html"><span class="num">17</span><span>종단에 맞춰 패킷 재조립 검증하기</span></a></li><li><a href="73-zeek-investigation-capstone.html"><span class="num">18</span><span>Zeek 로그 상관분석 종합 실습</span></a></li></ol></details></div></details></aside><main class="note" id="content"><p class="breadcrumb"><a href="../index.html#courses">네트워크 트래픽 분석과 위협 탐지</a> / 기초</p><header class="note-header"><div class="eyebrow">DAY 04 / LESSON 06</div><h1>넷째 날 6강 · Zeek의 이벤트와 클러스터 구조 이해하기</h1><p class="description">PCAP에서 Zeek 이벤트와 로그까지 따라가고 클러스터 손실 지점을 찾습니다.</p><div class="meta"><span>넷째 날 6강</span><span>약 105분</span><span>업데이트 2026-12-03</span></div></header><nav class="toc" aria-label="이 노트의 목차"><strong>이 노트에서 배우는 내용</strong><ul class="toc-list" role="list"><li><a href="#start">1. 패킷을 전부 저장하는 것과 질문할 수 있는 기록을 만드는 것은 다릅니다</a></li><li><a href="#flow">2. 패킷에서 이벤트와 로그가 나오는 처리 순서를 따라갑니다</a></li><li><a href="#event">3. 시그니처는 정적 조건을, 이벤트는 상태와 데이터의 도착을 표현합니다</a></li><li><a href="#roles">4. 클러스터는 역할을 나눠 처리량과 공통 시야를 확보합니다</a></li><li><a href="#balance">5. 패킷별 분산보다 흐름 단위 일관성이 먼저입니다</a></li><li><a href="#correlation">6. 여러 이벤트를 묶을 때 같은 주체라는 증거가 필요합니다</a></li><li><a href="#case-study">같은 캡처로 패킷·이벤트·로그의 단위를 확인합니다</a></li><li><a href="#practice">워커에서 멈춘 흐름과 로거로 못 간 레코드를 가려냅니다</a></li><li><a href="#advanced-practice">센서 현황에서 손실의 위치를 찾아봅니다</a></li><li><a href="#practice-4">파서와 검색 결과의 차이를 원래 패킷까지 좁힙니다</a></li><li><a href="#detailed-lab">DNS 한 건이 패킷과 이벤트, 로그가 되는 순서를 따라갑니다</a></li><li><a href="#detailed-lab-2">같은 입력을 두 워커에 배정했을 때 발생하는 일을 예측합니다</a></li><li><a href="#detailed-lab-3">워커가 만든 기록과 중앙 검색 결과를 구분합니다</a></li><li><a href="#review">복습과 해설</a></li><li><a href="#sources">공식 자료와 확인일</a></li></ul></nav><div class="callout"><span class="label">학습 범위</span><p>넷째 날 6강에서는 Zeek이 패킷을 연결·프로토콜·이벤트와 로그로 바꾸는 흐름, 시그니처와 이벤트의 차이, 단일 프로세스와 클러스터의 역할 분담, 여러 센서의 행동 상관관계를 배웁니다. 예시는 정상 합성 기록이며 실제 운영 센서를 실행한 결과가 아닙니다.</p></div>
 <section id="start"><h2>1. 패킷을 전부 저장하는 것과 질문할 수 있는 기록을 만드는 것은 다릅니다</h2>
 <p>하루치 패킷에서 “어떤 내부 호스트가 새 외부 서비스와 연결했나?”를 매번 원시 바이트부터 찾는다면 시간이 많이 듭니다. Zeek은 네트워크 트래픽을 해석해 연결·DNS·HTTP·TLS 같은 활동을 구조화된 로그와 이벤트로 바꿉니다. 이벤트는 패킷 처리 과정에서 의미 있는 상태나 데이터가 생겼다는 신호이고, 로그는 그 결과를 나중에 검색할 수 있도록 남긴 기록입니다.</p>
 <p>도서관에서 책의 모든 글자를 사진으로 보관하는 것과 제목·저자·대출 기록을 색인으로 만드는 차이를 떠올려 보세요. 색인은 질문을 빠르게 답하게 하지만 원문을 대신하지는 않습니다. Zeek 로그도 관측 지점과 분석기가 해석한 범위만 담고, 암호화된 응용 내용·누락 패킷·지원하지 않는 프로토콜은 제한됩니다. 중요한 사건에서는 원시 패킷, 방화벽·단말·서버 로그와 함께 봅니다.</p>
@@ -147,6 +147,213 @@ tshark -n -r ../dns-client.pcap -Y dns -T fields -e frame.number \
 </code></pre>
 <p>이 캡처에서 41~46번은 TCP 53의 해당 대화입니다. 44·45번에 DNS 메시지가 있고, 다른 프레임은 연결과 ACK입니다. 반대로 40번의 DNS 응답에는 UDP의 TC 비트가 관측됩니다. Zeek에서 두 교환의 UID를 비교하면 UDP에서 잘린 메시지와 그 뒤 TCP로 시작한 연결을 하나의 UID로 단정할 수 없음을 설명할 수 있습니다. 같은 단말, 리졸버, 질문 이름, 발생 순서가 상관 근거입니다.</p>
 <p><strong>추가 문제.</strong> 로거 두 대가 같은 파일 이름으로 저장 중이고 각각 행이 500개입니다. 합계 1,000을 보고하기 전에 로그 배분 방식과 같은 레코드가 복제되는지 확인하세요. 워커 ID, UID, 시각과 원본 수집 구간이 같은 행을 대조하면 저장 복제와 서로 다른 배치를 분리할 수 있습니다. 로그에 한 카운터를 추가할 때도 어느 장비의 어느 역할이 낸 값인지 이름으로 명시하세요.</p>
+</section>
+
+<section id="detailed-lab"><h2>DNS 한 건이 패킷과 이벤트, 로그가 되는 순서를 따라갑니다</h2>
+<p>Zeek를 처음 돌린 분석가가 “PCAP에서 DNS가 수십 줄 나오는데 로그는 다른 숫자”라고 말했습니다. 패킷과 로그의 모양을 연결하려면 하나의 정상 질의부터 따라가세요. 패킷은 관측 지점의 바이트를 담습니다. DNS 분석기는 질의와 응답의 헤더, 이름·응답을 해석해 발견한 정보를 이벤트로 넘깁니다. 스크립트는 필요한 항목을 선택해 연결이나 교환을 기록할 수 있습니다. 질의와 응답에 두 개의 패킷이 있어도 로그의 교환은 하나의 레코드일 수 있고, TCP 3-way handshake에는 DNS 데이터가 없을 수 있습니다.</p>
+<p><a href="../assets/network-security/lab05/dns-client.pcap">정상 DNS PCAP 다운로드</a></p>
+<p>앞부분의 네 프레임에서 두 쌍이 시간에 겹친 상황을 봅니다. 출발 단말 둘이 같은 DNS 트랜잭션 ID 0x1001을 썼지만 질문 이름과 소켓 포트가 다릅니다. ID는 짧은 값이고 메시지가 도착한 상대와 용도도 다를 수 있으므로 ID만으로 사건을 조인하면 틀릴 수 있습니다.</p>
+<pre tabindex="0"><code class="language-sh">tshark -n -r dns-client.pcap -Y 'frame.number &lt;= 4 &amp;&amp; dns' -T fields \
+  -e frame.number -e ip.src -e udp.srcport -e ip.dst -e udp.dstport \
+  -e dns.id -e dns.flags.response -e dns.qry.name
+</code></pre>
+<div class="table-wrap" tabindex="0" role="region" aria-label="사례 비교"><table>
+<thead>
+<tr>
+<th>순서</th>
+<th>내용</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>.25:53001 → .53:53, portal.example.com A</td>
+<td>응답 후보는 4번</td>
+</tr>
+<tr>
+<td>2</td>
+<td>.26:53002 → .53:53, files.example.net AAAA</td>
+<td>응답 후보는 3번</td>
+</tr>
+<tr>
+<td>3</td>
+<td>.53:53 → .26:53002, files.example.net의 답</td>
+<td>2번과 같은 교환</td>
+</tr>
+<tr>
+<td>4</td>
+<td>.53:53 → .25:53001, portal.example.com의 답</td>
+<td>1번과 같은 교환</td>
+</tr>
+</tbody>
+</table></div>
+<p>Zeek 설치 환경에서 같은 PCAP을 읽고 연결 로그와 DNS 로그를 따로 엽니다. 명령을 새 경로에서 실행하면 이전 로그가 남아 이번 결과와 섞이는 것을 피할 수 있습니다. <code>-r</code> 뒤에는 캡처 파일이 들어가고, 디렉터리를 따로 지정하지 않은 일반 오프라인 호출은 그 작업 경로에 로그를 만들 수 있습니다. 로깅 방식이 JSON이면 jq로 확인하고, Zeek TSV라면 zeek-cut을 사용합니다.</p>
+<pre tabindex="0"><code class="language-sh">mkdir -p dns-comparison
+cd dns-comparison
+zeek --version
+zeek -r ../dns-client.pcap
+head -n 10 dns.log
+zeek-cut uid id.orig_h id.orig_p trans_id query answers &lt; dns.log
+</code></pre>
+<p>앞 두 교환에서 trans_id가 같아도 출발 주소와 포트, 이름이 다릅니다. 한 종류 로그 안에서 먼저 행의 기준을 이해한 뒤, 나중에 uid를 사용해 같은 연결의 다른 자료를 찾습니다. tcpdump가 보여 준 프레임 수와 Zeek가 만든 행 수의 차이를 손실량으로 바로 보고하지 않습니다. 이 예제의 TShark·Zeek 절차는 설치 환경에서 대조할 수 있도록 제공하며, 프레임과 튜플의 실제 값은 기존 합성 파일을 별도로 읽어 확인했습니다.</p>
+</section>
+
+<section id="detailed-lab-2"><h2>같은 입력을 두 워커에 배정했을 때 발생하는 일을 예측합니다</h2>
+<p>하나의 5튜플을 순서대로 (출발지 주소, 출발지 포트, 목적지 주소, 목적지 포트, 전송 프로토콜)로 써 보세요. 역방향의 IP와 포트는 서로 자리를 바꿉니다. 대칭 흐름 분산은 방향이 바뀌어도 같은 연결이 한 워커로 가도록 설계합니다. 단순 분배를 하는 환경에서 역방향이 서로 다른 분석기로 갈 수 있습니다. 응용 파서가 필요로 하는 핸드셰이크나 답이 한쪽에만 있으면, 같은 실제 업무가 불완전한 두 관측으로 남을 수 있습니다.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="사례 비교"><table>
+<thead>
+<tr>
+<th>시나리오</th>
+<th>워커 A 입력</th>
+<th>워커 B 입력</th>
+<th>조사자의 첫 확인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>단방향 분리</td>
+<td>TCP SYN과 클라이언트 데이터</td>
+<td>SYN-ACK와 서버 응답</td>
+<td>양방향이 왜 다른 워커로 갔나</td>
+</tr>
+<tr>
+<td>올바른 배정</td>
+<td>해당 연결의 양방향</td>
+<td>관련 없는 다른 연결</td>
+<td>동일 UID와 정상 상태인지</td>
+</tr>
+<tr>
+<td>중복 미러 공급</td>
+<td>해당 연결 양방향</td>
+<td>같은 연결 사본도 양방향</td>
+<td>독립 관측인지 복제 사본인지</td>
+</tr>
+<tr>
+<td>브로커 출력 드롭</td>
+<td>일부 구간 누락</td>
+<td>정상</td>
+<td>포트·큐 통계와 원래 흐름</td>
+</tr>
+<tr>
+<td>로거 지연</td>
+<td>패킷 분석 진행 중</td>
+<td>패킷 분석 진행 중</td>
+<td>워커 출력과 중앙 파일 도착의 차이</td>
+</tr>
+</tbody>
+</table></div>
+<p>두 워커가 같은 파일을 복제해 모두 읽으면 개별 워커에서는 정상 TCP 상태가 나올 수 있습니다. 중앙은 두 행 때문에 실제 연결 수가 두 배라고 오인할 수 있습니다. 반대로 반쪽씩 읽으면 기록 수가 늘거나 줄고, 같은 실제 연결에서 애플리케이션 상태를 계산할 충분한 바이트가 사라질 수 있습니다. 이 두 경우의 중복 제거와 분산 정책 수정은 다른 조치입니다. 먼저 정상 양방향 표본을 하나 고르고 어떤 워커에 들어왔는지 확인합니다.</p>
+<h3>스크립트의 담당 지점과 운영 지표를 따로 둡니다</h3>
+<p>연결을 분석하는 워커의 이벤트와, 중앙 파일로 보낸 결과는 아예 다른 출처입니다. 워커가 같은 시각 정상 처리했다고 해도, 로거가 디스크 지연으로 중앙 로그를 늦게 쓸 수 있습니다. 로그가 없는 경우 센서가 죽었다고 곧 결론 내리지 않고 원천 프레임, 워커 이벤트, 로거 파일, 수집 목적지의 검색 결과를 차례대로 추적합니다. 워커가 재시작했다고 해서 설정이 유지됐는지, 새 운영 구성에서 프로토콜 해석이 활성인지 확인하는 절차도 남깁니다.</p>
+<p><strong>검증 문제.</strong> 같은 DNS 응답을 캡처에서 볼 수 있는데 로거에 DNS 행이 없습니다. TCP 53 연결은 connection 로그에 남았습니다.<br />
+<strong>해설.</strong> 전송 계층에서 포트·방향이 보인다는 사실로 앱 해석을 보증할 수 없습니다. 응용 데이터가 연속한지, DNS 분석기가 인식했는지, 워커가 애플리케이션 이벤트를 내보냈는지 확인합니다. 현상과 무관한 기본 로그가 계속 생겨도 특정 스트림 전달과 수집은 실패했을 수 있습니다.</p>
+<p><strong>검증 문제.</strong> 로컬 파일에는 행이 있고 중앙 조회에서만 빠졌습니다.<br />
+<strong>해설.</strong> 워커의 부하를 진단하기 전에 로그 전달 지연, 로거 파일 회전, 중앙 색인, 검색 범위를 비교합니다. UID와 원본 시각, 중앙 수집 시각을 둘 다 보존하면 검색 창이 늦게 들어온 레코드를 놓친 것인지 상세하게 설명할 수 있습니다.</p>
+</section>
+
+<section id="detailed-lab-3"><h2>워커가 만든 기록과 중앙 검색 결과를 구분합니다</h2>
+<p>Zeek의 중앙 기록도 자체 분석, 파일 기록, 전달, 인덱싱이라는 여러 구간을 통과합니다. 다음 감사·수집 학습 사례를 이번 DNS 대화에 대입해, 어느 역할에서 원래 레코드가 빠졌는지 비교하세요.</p>
+<h3>기록은 여러 구간을 지나 검색됩니다</h3>
+<p><strong>로그 수집기</strong>는 여러 원천에서 선택한 이벤트를 받고 전달합니다. <strong>SIEM</strong>은 Security Information and Event Management의 약자로, 모인 보안 이벤트를 보관하고 검색과 경보에 쓰는 체계입니다. 소스에서 이벤트가 생겼어도 수집기가 해당 채널을 대상으로 삼아야 하고, 전송이 도착한 뒤에는 필드가 제대로 해석되고 검색이 가능한 기간에 보존돼야 합니다.</p>
+<p><img src="../assets/network-security/day03-17-log-path.svg" alt="그림 1 · 원천에서 중앙 검색까지 기록이 아래 방향으로 이동합니다. 어느 단계에서 증거가 빠질 수 있는지 따라가 보세요." /></p>
+<p>Windows Event Forwarding, 줄여서 <strong>WEF</strong>는 Windows 이벤트의 선택 및 전달 기능입니다. 2026-12-03 확인한 Microsoft의 지침에서는 WEF가 비활성 채널을 켜거나 감사 정책을 바꾸지 않는다고 설명합니다. 전달 구독을 만들 때 수집할 채널, 그 채널의 상태와 접근 권한, 실제 구독 상태를 함께 검증해야 합니다. <a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/use-windows-event-forwarding-to-assist-in-intrusion-detection">Windows 이벤트 전달 지침</a></p>
+<h3>중앙에 사본을 두는 이유</h3>
+<p>단말의 로컬 기록은 저장 한도에 도달해 덮일 수 있고, 장애나 침해로 접근이 어려워질 수도 있습니다. 사고 전에 독립적인 중앙 저장소에 이미 전달된 사본은 로컬 채널의 상태가 바뀐 뒤에도 남을 수 있습니다. 단말을 기준으로 조사하더라도 중앙 사본과 다른 원천을 확보하는 이유입니다.</p>
+<p>중앙 저장소의 관리자 권한도 분리하고, 변경과 삭제를 제한하며, 보존 기간과 접근 이력을 확인합니다. 전달 중이던 이벤트가 누락되거나 중앙 저장소가 손상될 수도 있으므로 수집기 상태, 전달 지연, 원천 식별자와 복구 가능한 사본도 살펴야 합니다. 2026-12-03 확인한 CISA의 공동 권고는 별도의 중앙 위치에 로그를 모으고 보호된 사본을 보관하는 방법을 제시합니다. <a href="https://www.cisa.gov/sites/default/files/2025-08/joint-advisory-cisa-identifies-areas-for-cyber-hygiene-improvement-after-conducting-proactive-threat-hunt-508c.pdf#page=13">CISA 공동 권고</a></p>
+<h3>발생 시각과 수집 시각을 비교합니다</h3>
+<p>가상의 서버는 10시 02분에 요청이 성공했다고 기록했고 중앙 수집기는 10시 07분에 받았습니다. 같은 시간대이고 두 시계가 맞았다는 전제에서는 수집 지연이 5분입니다. 10시 05분에 조사했을 때 중앙에서 바로 찾을 수 없었던 이유를 설명할 단서입니다.</p>
+<p>서버의 시계가 2분 빠르면 단순히 5분을 실제 전송 지연으로 써서는 안 됩니다. UTC, 즉 협정 세계시로 환산하고 원래 시간대와 각 시스템의 시계 상태를 남깁니다. 사건 발생, 소스 기록, 중앙 수신의 뜻이 제품별로 다른지도 확인하세요. 이후 비슷한 조사에서 전송 장애와 시각 차이를 분리하는 데 도움이 됩니다.</p>
+<p><img src="../assets/network-security/day03-17-delay.svg" alt="그림 2 · 가상 요청이 기록된 시각과 중앙에 도착한 시각을 분 단위로 비교합니다. 화살표는 증거가 전달된 방향입니다." /></p>
+<h4>원천·수집기·검색의 시각을 분리해 읽습니다</h4>
+<p>아래는 가상 서버 <code>files.example.com</code>의 레코드 801에 대한 예시입니다. 시각은 모두 UTC이며 원천 시계가 맞는지 확인해야 아래 차이를 경과 시간으로 사용할 수 있습니다.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="사례 비교"><table>
+<thead>
+<tr>
+<th>관측 지점</th>
+<th>기록 시각</th>
+<th>연결 근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>파일 서버 Security</td>
+<td>03:20:10</td>
+<td>원본 채널·서버·레코드 801</td>
+</tr>
+<tr>
+<td>중앙 전달 수집기</td>
+<td>03:20:52</td>
+<td>원본 식별자 801과 전달 구독</td>
+</tr>
+<tr>
+<td>검색 색인</td>
+<td>03:21:05</td>
+<td>입력 원천의 레코드 801</td>
+</tr>
+<tr>
+<td>업무 앱 응답</td>
+<td>03:20:11</td>
+<td>요청 A801에 대한 앱 처리 결과</td>
+</tr>
+</tbody>
+</table></div>
+<p>원천과 수집기는 42초, 수집기와 색인은 13초 차이입니다. 두 차이를 더하면 중앙에서 검색 가능해지기까지 관측한 간격이 55초입니다. 정시마다 자료를 잡는 검색이 03:21:00에 실행됐다면 그때 결과가 없을 수 있어요. 다음 검색에서 보이는지는 조회 창을 원천 시각 기준으로 설정했는지, 늦은 입력을 어떻게 다시 읽는지에 달려 있습니다. 검색 화면의 시간 선택과 실제 쿼리의 시각 필드가 같은지도 확인합니다.</p>
+<p>이제 원천 호스트 시계가 실제보다 20초 느렸다는 근거가 있다고 해 봅시다. 원천 시각을 03:20:30으로 교정하면 수집 관측까지 22초, 검색까지 35초입니다. 기준 시계의 오차가 확인되지 않았다면 55초는 ‘두 기록 시각의 차이’로 표기하세요. 앱의 처리 완료와 파일 접근이 같은 동작인지도 시각만으로 확정하지 않습니다. 앱 요청 A801과 파일 객체·계정·프로세스의 연결 자료가 있어야 합니다.</p>
+<h3>여러 방어가 같은 조건에 기대고 있지는 않을까요?</h3>
+<p>가령 단말 DLP와 EDR의 경보가 같은 단말 연결과 수집기에 의존한다고 합시다. 단말이 오프라인이면 둘 다 늦을 수 있습니다. 두 경보가 비었다는 이유로 안전하다고 쓰기 전에 서버 감사, 인증 기록, 서비스가 받은 요청처럼 관측 지점이 다른 자료를 확인합니다. 어떤 통제가 정상적으로 동작했으며 바로 다음 확인 지점이 어디인지 기록하세요.</p>
+<p>수집을 넓히면 조사 가능성이 늘지만 불필요한 개인정보, 저장 비용과 검토량도 증가할 수 있습니다. 중요한 행위와 자산을 먼저 정해 기록의 범위, 보존, 열람 권한을 맞춥니다. 예를 들어 분당 150건이고 레코드당 2 KiB라면 1시간의 원본 크기 예상은 150 × 60 × 2 = 18,000 KiB입니다. KiB는 1,024바이트입니다. 압축과 전송 포장, 인덱스 저장은 이 단순 계산과 별개입니다.</p>
+<h4>두 통제가 한 수집기에 의존할 때</h4>
+<p>가상 단말의 방화벽과 실행 통제 이벤트가 모두 같은 Windows 이벤트 전달 수집기를 거칩니다. 중앙에서는 두 제품 모두 5분간 조용했고, 서버 앱은 업무 요청이 계속 들어왔다고 합니다. 중앙 전달 수집기의 입력 오류가 두 통제의 화면에 동시에 영향을 줬을 가능성이 있습니다. 이때는 로컬 두 채널과 전달 구독의 상태를 먼저 비교하고, 별개의 서버 앱과 망 경계 기록으로 그 기간을 보강합니다.</p>
+<p>반대로 로컬에도 기록이 없고, 전달 수집기에는 다른 서버 기록이 들어 있었다고 해 볼까요? 중앙 수집기가 정상이라는 근거는 생겼지만 해당 단말의 기록 생성까지 보장되지는 않습니다. 해당 단말의 정책 적용 결과, 채널 상태, 이벤트가 생성될 때의 대상 조건과 앱 성공 기록을 대조합니다. 중앙에 이미 보낸 사본이 남아 있다면 로컬 순환 뒤에도 검색할 수 있는 반면, 보존 만료나 색인 오류가 겹치면 양쪽에서 비는 경우가 있습니다. <a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/use-windows-event-forwarding-to-assist-in-intrusion-detection">Windows Event Forwarding 운영과 가시성</a></p>
+<p>방어가 여러 겹이라는 말은 근거를 여러 번 복제했다는 뜻으로 쓰지 않습니다. 서로 다른 판단을 내린 원천이 어떤 질문에 답하는지 정리하세요. 단말 실행 통제가 파일 실행을 감사했다는 사실, 방화벽 정책이 연결을 허용했다는 사실, 목적지 앱이 요청을 처리했다는 사실은 각각 별개입니다. 패킷에서 요청 내용을 볼 수 없는 조건에서도 앱·단말 기록이 대응하면 판단 근거를 넓힐 수 있습니다.</p>
+<h4>감사가 모두 정상일 때에도 예측한 기록이 맞는지 시험합니다</h4>
+<p>가상 운영팀이 분석 연습을 위해 읽기 허용, 읽기 거절, 쓰기 허용을 가상 업무 상태로 만들었다고 합시다. 상위 감사 정책의 성공과 실패가 각각 켜져 있어도 대상 객체에서 실제로 선택한 작업 유형을 함께 확인합니다. 앱의 테스트 영역에서 거절 여부를 보고한 요청, OS의 보안 기록, 중앙의 수집 사본을 같은 시간으로 비교합니다. 테스트에 들어 있는 데이터는 합성 예시이고 실제 접근을 수행한 결과는 아닙니다. 어떤 행위가 일어날 때 어떤 채널·필드가 남을지 적고, 관측한 원천을 그 표에 채워가는 연습입니다.</p>
+<p>첫 번째 조건에서는 읽기 요청이 앱 권한에서 거절됐고 OS에는 해당 파일의 읽기 실패가 생성되지 않습니다. 두 번째 조건에서는 앱은 요청을 OS에 전달했지만 파일 열기가 OS 권한 검사에서 거절됐다고 가정합니다. 이 경우에도 실패 감사가 기록되려면 해당 접근 실패를 보고할 상위 정책·객체 기준이 맞아야 합니다. 거절 행 하나가 두 경계 중 어디에서 생겼는지 확인하면 왜 중앙에 특정 유형이 없는지 정확히 설명할 수 있어요.</p>
+<p>감사 범위를 넓혔을 때의 보존 기간도 확인합니다. 가상 보존 용량이 900 MiB이고 관측 로그가 시간당 30 MiB로 일정하면, 여유나 외부 보관을 빼면 약 30시간분입니다. 사건 조사 중 범위를 넓혀 시간당 75 MiB가 된다면 약 12시간분으로 줄어듭니다. 이 산수는 같은 단위와 일정한 입력을 가정하며 실제 순환 시점은 파일 제한, 용량 여유, 버스트 입력, 다른 채널과의 자원 공유에 따라 달라집니다. <strong>버스트</strong>는 짧은 시간 동안 기록이 몰리는 현상입니다. 과거 자료에 손댈 필요가 있다면 먼저 보존본과 관련 설정을 확보하고, 기간별로 이미 수집한 범위와 새 범위를 구별합니다.</p>
+<p>조사에서 원천이 누락됐을 때 어떤 질문을 대신 답할 수 있는지도 정해 두세요. 서버 앱은 사용자 요청이 권한에서 거절됐는지 설명할 수 있지만 단말에서 어떤 프로세스가 실행됐는지는 별도 원천이 필요합니다. 중앙 폴더에 파일이 생긴 상태만 확인했다면 그 파일에 필요한 필드가 실제 들어 있는지 읽어봅니다. 가상 집계에서 보존 기간과 감사 적용 범위를 다 바꾸었다면 원천과 중앙을 각각 조회한 결과로 검증하세요. 같은 질문에 답하지 않는 기록을 합치지 않으면 공백을 과장하거나 축소하는 일을 줄일 수 있습니다.</p>
+<h3>0건을 좁혀 가는 조사 순서</h3>
+<p>먼저 요청이 실제 어느 서버에 도착했는지 계정·업무 기록과 비교합니다. 그 서버의 사건 시점 감사 정책과 대상 설정, 채널의 가장 오래된 이벤트, 전송 구독 조건, 중앙 검색 기간을 차례로 확인합니다. 로컬에 기록이 있고 중앙에서만 비어 있다면 전달·수집·파싱·보존의 타임라인을 대조할 수 있습니다. 둘 다 비어 있다면 원천 생성 조건과 시간대부터 점검합니다.</p>
+<p>가상 클라이언트 <code>192.0.2.21</code>에서 서버 <code>198.51.100.40</code>으로 연결이 보였다는 방화벽 기록은 경로를 확인하는 근거입니다. 캡처 지점과 방향, 암호화, 재조립·필터 설정에 따라 패킷에서 문서 경로나 성공 여부를 확인하지 못할 수 있습니다. 리졸버 조회, 서버 감사 및 단말 실행의 시각을 맞춰 실제 요청과 결과를 확인합니다. 로그 공백의 원인이 밝혀지기 전에는 ‘확인한 데이터에서 0건’이라는 범위를 보고에 남기세요.</p>
+<h4>부분적으로 복구된 로그를 압축해서 말하지 않습니다</h4>
+<p>가상 상황에서 10:00~10:10 UTC의 서버 접근을 조사합니다. 수집기 구독은 서버 두 대를 대상으로 하고 있습니다. <code>files.example.com</code>의 중앙 사본은 10:04까지, <code>report.example.net</code>의 중앙 사본은 10:10까지 확인됐습니다. 첫 서버는 로컬 채널의 오래된 구간이 순환된 상태이고 앱 서버의 업무 기록은 두 장비 모두 10:10까지 남아 있습니다. ‘10분간 중앙 로그가 정상’이라고 적으면 첫 서버의 빈 구간이 보이지 않죠. 우선 컴퓨터와 채널별로 확인 가능한 범위를 정리합니다.</p>
+<p>조건을 바꿔 첫 서버의 로컬 백업을 읽었더니 10:05~10:08 기록이 돌아왔다고 합시다. 이미 중앙에서 봤던 자료와 동일한 원본인지 확인하고, 추가 관측이 어느 구간을 복구했는지 기록합니다. 중앙과 백업의 마지막 시각까지 각기 점검하고 10:08 이후는 계속 미확인으로 둡니다. 서버 앱은 10:09에 R809를 처리했다고 보고했습니다. 이 사건에서 앱의 성공 관측은 남지만, 해당 접근의 OS 권한과 사용 프로세스에 대한 질문은 남습니다.</p>
+<p>원래 설정이 기록의 범위를 제한했는지와 기록이 있었지만 보관에서 유실됐는지를 구별해 확인하세요. 사건 당일로부터 시간이 지난 뒤라면 현재 로컬 로그가 존재해도 보존 기간 밖은 들어 있지 않을 수 있습니다. 감사 정책의 백업, 구독의 변경 로그, 중앙 측 파서 배포 시각을 같은 시간축에 추가하면 누락 원인 가설을 좁힐 수 있습니다. 트래픽 자료는 목적지로 어떤 흐름이 들어왔는지 보완하되, 방향과 세션의 암호화 상태를 기록합니다.</p>
+<p>인수인계 문장은 원천마다 있는 것과 없는 것을 구체적으로 말합니다. ‘첫 서버 중앙 10:00~10:04, 검증한 로컬 사본 10:05~10:08, 앱의 10:09 요청 확인. 10:08 이후의 OS 객체 감사와 해당 대상의 적용 정책은 미확인’이라고 씁니다. A801 시간 차이처럼 비교할 수 있는 값이 있으면 먼저 원천 식별자가 실제로 같았는지 적고, 시계가 불명확할 때는 순서 단정을 피합니다. 집계용 0과 증거가 없는 부분을 구분해 다른 분석가가 누락 원인과 업무 활동을 따로 조사할 수 있도록 합니다.</p>
+<h3>복습과 해설</h3>
+<h4>질문 1. 감사 정책에서 성공을 켰는데 모든 파일 읽기가 남을까요?</h4>
+<p><strong>해설:</strong> Windows 파일 시스템 감사에서는 실제 접근의 주체, 동작, 결과가 대상 SACL과 맞는지 확인합니다. 기록할 파일과 활동의 범위부터 점검하세요.</p>
+<h4>질문 2. 수집 구독에 Security 채널을 넣으면 감사도 활성화되나요?</h4>
+<p><strong>해설:</strong> 구독은 이미 생성된 이벤트의 전달 범위를 정합니다. 감사 정책 및 이벤트가 생성되는 채널의 상태와 권한은 별도로 확인합니다.</p>
+<h4>질문 3. A2처럼 로컬에 있고 중앙에서 비면 무엇부터 확인할까요?</h4>
+<p><strong>해설:</strong> 전달 선택 조건, 큐, 수신 시각, 필드 변환과 검색 범위를 순서대로 확인합니다. 지연된 사본이 도착하는 시각도 비교합니다.</p>
+<h4>질문 4. 로컬 로그가 오래된 기록을 덮어썼습니다. 복구 근거는요?</h4>
+<p><strong>해설:</strong> 덮기 전에 전달된 중앙 사본이나 보호된 백업을 확인합니다. 요청을 받은 앱·서버와 인증·망 장비의 기록도 같은 기간에 맞춰 찾습니다.</p>
+<h4>질문 5. 두 단말 제품에서 경보가 없는데 서버에는 읽기가 있습니다. 어떤 가설이 있나요?</h4>
+<p><strong>해설:</strong> 단말의 연결 상태, 정책 범위, 전송 지연처럼 두 도구가 공유하는 조건을 점검합니다. 서버에서 읽기가 관측된 사실과 그 읽기가 승인됐는지는 각기 확인합니다.</p>
+<h4>질문 6. 중앙 시각이 소스 시각보다 5분 늦습니다. 바로 지연이라고 보고할까요?</h4>
+<p><strong>해설:</strong> 이벤트 시각의 정의, 시간대, 시계 오차를 확인합니다. 두 시계가 맞고 같은 요청을 비교할 때 5분이라는 차이를 지연 판단에 쓸 수 있습니다.</p>
+<h4>질문 7. 파일 접근 거절이 앱에만 보입니다. OS 감사는 왜 조용할까요?</h4>
+<p><strong>해설</strong> 앱의 권한 검사에서 멈췄다면 OS 객체 접근이 발생하지 않았을 수 있습니다. 요청 번호와 서비스 감사로 도달한 위치를 확인하고, 파일 시스템 정책과 실패 범위도 대조합니다.</p>
+<h4>질문 8. 객체 감사 규칙을 바꾼 뒤 이전 시각의 접근도 검색되나요?</h4>
+<p><strong>해설</strong> 정책 변경은 그 이후 기록을 만드는 조건에 영향을 줍니다. 과거에는 당시 규칙이 맞았는지와 이미 생성·보존된 원천을 확인합니다. 변경 전 시각의 기록 여부를 새 화면 설정만으로 판단하지 않습니다.</p>
+<h4>질문 9. 42초와 13초를 더한 값은 무엇인가요?</h4>
+<p><strong>해설</strong> 같은 레코드·동기화된 시계라는 조건에서는 원천부터 검색까지 55초입니다. 앞뒤 원천의 역할이 다르므로 전송과 색인 사이 어느 구간에 대응하는지도 함께 적습니다.</p>
+<h4>질문 10. 원천 시계가 20초 느렸다면 55초에서 무엇을 할까요?</h4>
+<p><strong>해설</strong> 보정된 원천 기록 시각을 20초 앞으로 옮겨 검색까지 35초로 해석합니다. 보정의 근거가 남아야 하고 오차를 모르면 기록 시각 차이로 표시합니다.</p>
+<h4>질문 11. 수집기가 다른 서버 로그를 계속 받았습니다. 해당 서버 누락은 해결됐나요?</h4>
+<p><strong>해설</strong> 다른 출발지의 입력이 확인된 것입니다. 해당 서버의 구독·채널·권한과 각 전달 단계가 실제로 동작했는지는 원천별로 검증합니다.</p>
+<h4>질문 12. 로컬과 중앙의 레코드 번호가 같은 801입니다. 열을 한 행으로 합칠까요?</h4>
+<p><strong>해설</strong> 어느 시스템이 번호를 부여했는지 비교합니다. 로컬 원천의 호스트·채널·시각과 전달 보존 필드가 일치할 때 후보로 묶고, 중앙 엔진이 새로 붙인 번호는 별도로 기록합니다.</p>
+<h4>질문 13. 방화벽 허용인데 서버 앱은 거절로 적었습니다. 어느 쪽이 맞나요?</h4>
+<p><strong>해설</strong> 두 기록이 같은 요청이라면 전송 허용과 앱 권한 거절이 모두 성립할 수 있습니다. 방화벽의 방향과 앱 요청 결과를 맞추어 어떤 경계까지 도달했는지 보고합니다.</p>
+<h4>질문 14. 중앙 검색 결과가 0건이고 센서 장애도 확인했습니다. 사건을 닫을 수 있나요?</h4>
+<p><strong>해설</strong> 수집 공백을 확인한 상태입니다. 서버 앱·망·단말의 보존 사본에서 답할 수 있는 질문을 구분하고, 남은 증거 없이 닫는다면 그 한계와 판단 근거를 기록합니다.</p>
+<h4>질문 15. 공통 수집기가 꺼지면 탐지를 몇 겹 잃었나요?</h4>
+<p><strong>해설</strong> 중앙에서 그 수집기에 의존한 보기들이 영향을 받습니다. 단말의 통제 동작이나 로컬 기록, 독립된 서버와 망 기록까지 동시에 사라졌는지는 각각 확인합니다.</p>
+<h4>질문 16. 검색이 03:21:00에 돌았습니다. 03:21:05에 들어온 이벤트를 다음 검색이 반드시 찾나요?</h4>
+<p><strong>해설</strong> 재조회 창이 원천의 03:20:10을 계속 포함하는지 확인합니다. 뒤늦은 입력을 포함하도록 범위를 겹쳐 실행하면 중복 제거의 키와 확인 범위도 정해야 합니다.</p>
+<p><a href="../courses/network-security/day-03-17-audit-central-logging.html">관련 강의 전체 보기</a></p>
 </section>
 
 <section id="review"><h2>복습과 해설</h2><dl class="glossary">
