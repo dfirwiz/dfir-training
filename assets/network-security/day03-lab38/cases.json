@@ -1,0 +1,128 @@
+[
+  {
+    "id": "K38-A",
+    "event": 4769,
+    "time": "2026-12-04T08:40:00Z",
+    "guid": "b60418ca-06dd-4a59-8438-f30a18129011",
+    "account": "U38@example.com",
+    "target": "files-38.example.com",
+    "status": "0x0"
+  },
+  {
+    "id": "S38-A",
+    "event": 4624,
+    "time": "2026-12-04T08:40:04Z",
+    "guid": "{B60418CA-06DD-4A59-8438-F30A18129011}",
+    "account": "U38@example.com",
+    "target": "files-38.example.com",
+    "package": "Kerberos"
+  },
+  {
+    "id": "S38-OTHER",
+    "event": 4624,
+    "time": "2026-12-04T08:40:03Z",
+    "guid": "b60418ca-06dd-4a59-8438-f30a18129011",
+    "account": "U38@example.com",
+    "target": "other.example.net",
+    "package": "Kerberos"
+  },
+  {
+    "id": "S38-NTLM",
+    "event": 4624,
+    "time": "2026-12-04T08:40:03Z",
+    "guid": "b60418ca-06dd-4a59-8438-f30a18129011",
+    "account": "U38@example.com",
+    "target": "files-38.example.com",
+    "package": "NTLM"
+  },
+  {
+    "id": "S38-EARLY",
+    "event": 4624,
+    "time": "2026-12-04T08:39:59Z",
+    "guid": "b60418ca-06dd-4a59-8438-f30a18129011",
+    "account": "U38@example.com",
+    "target": "files-38.example.com",
+    "package": "Kerberos"
+  },
+  {
+    "id": "K38-B",
+    "event": 4769,
+    "time": "2026-12-04T08:42:00Z",
+    "guid": null,
+    "account": "U38@example.com",
+    "target": "files-38.example.com",
+    "status": "0x0"
+  },
+  {
+    "id": "S38-B1",
+    "event": 4624,
+    "time": "2026-12-04T08:42:02Z",
+    "guid": "00000000-0000-0000-0000-000000000000",
+    "account": "U38@example.com",
+    "target": "files-38.example.com",
+    "package": "Kerberos"
+  },
+  {
+    "id": "S38-B2",
+    "event": 4624,
+    "time": "2026-12-04T08:42:06Z",
+    "guid": "7ca114d9-02ac-4c43-a200-97861a7f5c40",
+    "account": "U38@example.com",
+    "target": "files-38.example.com",
+    "package": "Negotiate"
+  },
+  {
+    "id": "K38-C",
+    "event": 4769,
+    "time": "2026-12-04T08:44:00Z",
+    "guid": "911e4fa9-5de0-4a45-b5fa-675b8ff326e5",
+    "account": "U38@example.com",
+    "target": "files-38.example.com",
+    "status": "0x0"
+  },
+  {
+    "id": "S38-C",
+    "event": 4624,
+    "time": "2026-12-04T08:44:01Z",
+    "guid": "7ca114d9-02ac-4c43-a200-97861a7f5c40",
+    "account": "U38@example.com",
+    "target": "files-38.example.com",
+    "package": "Kerberos"
+  },
+  {
+    "id": "K38-D",
+    "event": 4769,
+    "time": "2026-12-04T08:46:00Z",
+    "guid": "b60418ca-06dd-4a59-8438-f30a18129011",
+    "account": "U38@example.com",
+    "target": "files-38.example.com",
+    "status": "0x0"
+  },
+  {
+    "id": "S38-D",
+    "event": 4624,
+    "time": "2026-12-04T08:46:02Z",
+    "guid": "not-a-guid",
+    "account": "U38@example.com",
+    "target": "files-38.example.com",
+    "package": "Kerberos"
+  },
+  {
+    "id": "K38-E",
+    "event": 4769,
+    "time": "2026-12-04T08:48:00Z",
+    "guid": null,
+    "account": "U38@example.com",
+    "target": "files-38.example.com",
+    "status": "0x20"
+  },
+  {
+    "id": "R38",
+    "event": 4770,
+    "time": "2026-12-04T08:49:00Z",
+    "guid": "b60418ca-06dd-4a59-8438-f30a18129011",
+    "account": "U38@example.com",
+    "target": "files-38.example.com",
+    "status": "0x0"
+  }
+]

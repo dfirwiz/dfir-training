@@ -238,3 +238,8 @@ Actuallyreopened37–42/PDF39–44;completeonly37–40/41–42read-ahead;37–39
 ## 2026-12-04 셋째 날 35·36강
 
 3권 인쇄 99쪽 PowerShell 로깅과 100~102쪽 Kerberos의 세 교환을 읽었다. 스크립트 조각과 실행·결과, TGT와 서비스 발급·서버 인증·업무 결과를 각각 나눠 대조한다. 인쇄 103쪽 Kerberos 감사 이벤트부터 이어간다. 검토는 .learning/reviews/blue-team-day03-batch18-20261204.md.
+
+
+## 2026-12-04 셋째 날 37·38강
+
+3권 인쇄 103~104쪽의 초도 Kerberos 감사, 105~108쪽의 서비스 티켓 감사와 대상 인증 대응을 읽었다. 관측 지점과 식별자, 버전, 업무 결과를 분리했다. 다음은 인쇄 109쪽의 Windows 로그 해석 실습이다. 검토는 .learning/reviews/blue-team-day03-batch19-20261204.md.

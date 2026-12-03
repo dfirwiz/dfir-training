@@ -1,0 +1,72 @@
+[
+  {
+    "id": "A37-1",
+    "event": 4771,
+    "time": "2026-12-04T07:00:10Z",
+    "source": "192.0.2.37",
+    "status": "0x18",
+    "account": "fin-review",
+    "realm": "EXAMPLE.COM",
+    "dc": "id-dc1.example.com"
+  },
+  {
+    "id": "A37-2",
+    "event": 4771,
+    "time": "2026-12-04T07:00:22Z",
+    "source": "::ffff:192.0.2.37",
+    "status": "0x18",
+    "account": "fin-review",
+    "realm": "EXAMPLE.COM",
+    "dc": "id-dc2.example.com"
+  },
+  {
+    "id": "A37-3",
+    "event": 4768,
+    "time": "2026-12-04T07:00:27Z",
+    "source": "192.0.2.38",
+    "status": "0x0",
+    "account": "fin-review",
+    "realm": "EXAMPLE.COM",
+    "dc": "id-dc2.example.com"
+  },
+  {
+    "id": "A37-4",
+    "event": 4768,
+    "time": "2026-12-04T07:01:00Z",
+    "source": "192.0.2.37",
+    "status": "0x0000",
+    "account": "fin-review",
+    "realm": "OTHER.EXAMPLE.NET",
+    "dc": "id-dc1.example.com"
+  },
+  {
+    "id": "A37-5",
+    "event": 4768,
+    "time": "2026-12-04T07:01:15Z",
+    "source": "2001:db8::37",
+    "status": null,
+    "account": "fin-review",
+    "realm": "EXAMPLE.COM",
+    "dc": "id-dc1.example.com"
+  },
+  {
+    "id": "A37-6",
+    "event": 4771,
+    "time": "2026-12-04T07:01:16Z",
+    "source": "2001:db8::37",
+    "status": "bad",
+    "account": "fin-review",
+    "realm": "EXAMPLE.COM",
+    "dc": "id-dc1.example.com"
+  },
+  {
+    "id": "A37-7",
+    "event": 4769,
+    "time": "2026-12-04T07:01:17Z",
+    "source": "192.0.2.37",
+    "status": "0x0",
+    "account": "fin-review",
+    "realm": "EXAMPLE.COM",
+    "dc": "id-dc1.example.com"
+  }
+]
