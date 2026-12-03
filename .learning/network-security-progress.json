@@ -30,39 +30,41 @@
   "source_scope": {
     "volume": 3,
     "printed_pages": [
-      99,
-      102
+      103,
+      108
     ],
     "pdf_pages": [
-      101,
-      104
+      105,
+      110
     ],
     "actually_read_printed": [
-      99,
-      100,
-      101,
-      102
+      103,
+      104,
+      105,
+      106,
+      107,
+      108
     ],
     "read_ahead_printed": [
-      103,
-      104
+      109,
+      109
     ],
-    "workbook_vm_scope": "인쇄 99~102쪽 집필, 인쇄 103~104쪽 다음 주제 확인. 지정 교재 폴더와 검토 기록의 확인 범위에서 이 회차 별도 워크북·EVTX·원본 로그·VM·PCAP을 찾지 못했다. 자체 합성 JSON으로 검증했다."
+    "workbook_vm_scope": "인쇄 103~108쪽을 읽고 109쪽의 실습 지시를 확인했다. 지정 교재 폴더와 관련 기록에서 별도 워크북·위키와 원본 EVTX·PCAP·VM을 확인하지 못했다. 합성 JSON을 검증했다."
   },
   "next_scope": {
     "day": 3,
-    "lesson": 37,
-    "lesson_id": "d3-05o",
-    "topic": "Windows Kerberos 감사 이벤트와 결과 판독",
+    "lesson": 39,
+    "lesson_id": "d3-06",
+    "topic": "Windows 로그 해석 실습",
     "volume": 3,
-    "printed_start": 103,
-    "pdf_start": 105,
+    "printed_start": 109,
+    "pdf_start": 111,
     "status": "planned_requires_source_read",
     "batch_lessons": [
-      37,
-      38
+      39,
+      40
     ],
-    "numbering_note": "인쇄 103쪽 Kerberos 감사 이벤트부터 읽고 4768·4769와 기타 Kerberos 감사, 기존 Windows 로그 해석 실습을 교재 순서대로 이어간다."
+    "numbering_note": "인쇄 109쪽 Windows 로그 해석 실습부터 확인한다. 다음은 로그 수집·파싱·정규화다."
   },
   "workflow": "User authorized direct website authoring and publication without a chat draft from lesson 3 onward. Preserve detailed explanations, examples, diagrams, tables, immediate review explanations and current primary-source supplements. Do not expose third-party course identifiers in public content. User requested menu reorganization first and sequential authoring from day one on 2026-11-03. Do not continue day-two lesson seven before day-one lessons. Hourly heartbeat automation-2 is active: continue the next two lessons per run, resuming unfinished work and preserving depth.",
   "build": "python scripts/build_network_security.py",
@@ -158,64 +160,42 @@
       33,
       34,
       35,
-      36
+      36,
+      37,
+      38
     ]
   },
   "menu_reorganized": true,
   "completed_lessons_note": "Legacy numeric IDs are day-two original IDs, not display numbers after splits. New subdivisions use string IDs. Use completed_by_day for displayed numbers.",
-  "active_batch": {
-    "lesson_ids": [
-      "d3-05o",
-      "d3-05p"
-    ],
+  "active_batch": null,
+  "automation_id": "automation-2",
+  "last_publication": {
+    "commit": "d3bb5e594316ccc85d3d3d798f900ad1d7b09a2d",
     "day": 3,
     "lessons": [
       37,
       38
     ],
-    "status": "publication_pending",
-    "volume": 3,
-    "printed_pages": [
-      103,
-      108
-    ],
-    "pdf_pages": [
-      105,
-      110
-    ]
-  },
-  "automation_id": "automation-2",
-  "last_publication": {
-    "commit": "2cd91c68e2e0ebdc60b5aa0ac78db0e99b2be3c8",
-    "day": 3,
-    "lessons": [
-      35,
-      36
-    ],
     "lesson_ids": [
-      "d3-05m",
-      "d3-05n"
+      "d3-05o",
+      "d3-05p"
     ],
     "deployment": "success",
-    "actions_run": 47121417158,
-    "public_files_checked": 102,
+    "actions_run": 47229287025,
+    "public_files_checked": 104,
     "public_content_match": true,
     "new_figures": 6,
     "new_review_questions": 32,
     "download_files": 4,
-    "html_pages_checked": 88,
-    "previous_bodies_preserved": 84,
-    "new_sections": 19,
-    "new_paragraphs": 107,
-    "prose_characters": [
-      8388,
-      8384
-    ],
+    "html_pages_checked": 90,
+    "previous_bodies_preserved": 86,
+    "new_sections": 20,
+    "new_paragraphs": 101,
     "new_tables": 4,
-    "browser_visual_qa": "로컬 Chrome 320·390·1440px에서 목차 이동·그림 로딩·표 및 코드 내부 스크롤·페이지 폭과 390px 첫 그림을 검증했다.",
-    "synthetic_calculations": "합성 CLI 13회. 4104 조각 순서·누락·중복·충돌·채널과 실행 문맥. Kerberos의 계정·서비스·인증 패키지·시간창·UTC 변환과 시간 간격·비율 검산. 입력 해시 4개 유지.",
-    "official_sources_checked": "2026-12-04 Microsoft PowerShell 5.1·7.5 감사·7.5.0 스키마·전사·프로세스 감사, RFC 4120, Windows Server Kerberos 및 AS·TGS·서버 교환·Negotiate·4768·4769·4624.",
-    "product_execution": "가상 JSON 사용. 실제 Windows 대상 명령, Kerberos 도메인 접속과 원본 EVTX·PCAP·워크북 VM은 미수행.",
+    "browser_visual_qa": "로컬 Chrome 320·390·1440px에서 목차·SVG·표 및 코드 블록의 내부 스크롤과 폭을 확인했다. 첫 그림 두 개의 390px 표시를 눈으로 대조했다.",
+    "synthetic_calculations": "합성 CLI 13회. 계정·영역·정규 주소·코드, 서비스·대상·패키지·GUID·시간창·UTC 변환과 시간 간격·집계 비율. 입력 해시 4개 유지.",
+    "official_sources_checked": "2026-12-04 Microsoft 4768·4771·4769·4770·4624와 감사 범주·Negotiate, RFC 4120.",
+    "product_execution": "합성 JSON으로 검증. 실제 Windows/Kerberos 도메인 접속, 티켓 사용, 원본 EVTX·VM·PCAP은 미수행.",
     "execution_environment": "local"
   },
   "completed_lesson_ids_day1": [
@@ -481,6 +461,8 @@
     "d3-05k",
     "d3-05l",
     "d3-05m",
-    "d3-05n"
+    "d3-05n",
+    "d3-05o",
+    "d3-05p"
   ]
 }
