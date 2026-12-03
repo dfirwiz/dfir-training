@@ -26,3 +26,7 @@ RFC 4120과 Microsoft의 Windows Server Kerberos 개요·AS·TGS·클라이언�
 ## 이어갈 범위
 
 37강 d3-05o는 인쇄 103쪽(PDF 105)의 Windows Kerberos 감사 이벤트부터 확인한다. 기존 미게시 Windows 로그 해석 실습은 교재 순서에 맞춰 이어간다.
+
+## 배포 확인
+
+콘텐츠 커밋 2cd91c68e2e0ebdc60b5aa0ac78db0e99b2be3c8의 GitHub Pages 실행 47121417158 성공. 88개 HTML과 CSS·과정 JSON·도식·실습을 포함한 공개 리소스 102개가 HTTP 200으로 응답했고 빌드본과 일치했다. 이 결과를 확인한 뒤 35·36강을 완료로 반영했다.
