@@ -1,7 +1,7 @@
 {
   "title": "블루팀 필수 지식: 보안 운영과 분석",
   "slug": "network-security",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "lessons": [
     {
       "id": "d1-01",
@@ -734,75 +734,90 @@
       "day": 3,
       "number": 17,
       "title": "감사 정책·중앙 로그와 심층 방어",
-      "status": "planned"
+      "short_title": "감사 정책과 중앙 로그",
+      "slug": "day-03-17-audit-central-logging",
+      "description": "셋째 날 17강. 감사 조건과 전달·보존의 공백을 좁히고 여러 방어의 증거를 연결합니다.",
+      "status": "published",
+      "updated": "2026-12-03"
     },
     {
       "id": "d3-03",
       "day": 3,
       "number": 18,
-      "title": "Windows 로그가 만들어지는 과정",
+      "title": "Windows 이벤트는 어디서 만들어질까요?",
+      "short_title": "Windows 이벤트의 생성과 조회",
+      "slug": "day-03-18-windows-event-log",
+      "description": "셋째 날 18강. 공급자·채널·EVTX와 이벤트의 유형을 구별하고 조회 범위와 결과를 읽습니다.",
+      "status": "published",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "d3-03b",
+      "day": 3,
+      "number": 19,
+      "title": "Windows 이벤트의 XML과 메시지 구조",
       "status": "planned"
     },
     {
       "id": "d3-04",
       "day": 3,
-      "number": 19,
+      "number": 20,
       "title": "Linux 로그가 만들어지는 과정",
       "status": "planned"
     },
     {
       "id": "d3-05",
       "day": 3,
-      "number": 20,
+      "number": 21,
       "title": "중요 이벤트를 맥락과 함께 읽기",
       "status": "planned"
     },
     {
       "id": "d3-06",
       "day": 3,
-      "number": 21,
+      "number": 22,
       "title": "Windows 로그 해석 실습",
       "status": "planned"
     },
     {
       "id": "d3-07",
       "day": 3,
-      "number": 22,
+      "number": 23,
       "title": "로그 수집·파싱·정규화",
       "status": "planned"
     },
     {
       "id": "d3-08",
       "day": 3,
-      "number": 23,
+      "number": 24,
       "title": "로그 보강과 시각화 실습",
       "status": "planned"
     },
     {
       "id": "d3-09",
       "day": 3,
-      "number": 24,
+      "number": 25,
       "title": "파일의 내용과 형식 식별",
       "status": "planned"
     },
     {
       "id": "d3-10",
       "day": 3,
-      "number": 25,
+      "number": 26,
       "title": "의심스러운 파일의 식별과 취급",
       "status": "planned"
     },
     {
       "id": "d3-11",
       "day": 3,
-      "number": 26,
+      "number": 27,
       "title": "셋째 날 종합 복습",
       "status": "planned"
     },
     {
       "id": "d3-12",
       "day": 3,
-      "number": 27,
+      "number": 28,
       "title": "파일 식별 실습",
       "status": "planned"
     },
@@ -1074,6 +1089,7 @@
         "d3-02j",
         "d3-02k",
         "d3-03",
+        "d3-03b",
         "d3-04",
         "d3-05",
         "d3-06",
@@ -1135,6 +1151,6 @@
       ]
     }
   ],
-  "next_lesson": "d3-02k",
-  "planning_note": "3권 인쇄 49쪽은 셋째 날 15강, 50쪽은 16강으로 구성. 51~52쪽은 17강부터 편성하고 Windows 로그는 18강부터 예정. 기존 공개 강의의 번호와 주소를 유지."
+  "next_lesson": "d3-03b",
+  "planning_note": "3권 인쇄 51~52쪽 17강, 53~58쪽 18강. 59~66쪽 Windows 이벤트 XML·메시지·채널은 19강부터 편성하고 Linux는 그 뒤에 진행."
 }

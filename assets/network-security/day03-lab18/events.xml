@@ -1,0 +1,32 @@
+<DemoEvents>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Example.Inventory" />
+      <EventID>100</EventID>
+      <Version>0</Version>
+      <Channel>Application</Channel>
+      <EventRecordID>11</EventRecordID>
+      <Computer>desk-21.example.com</Computer>
+    </System>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Example.Payroll" />
+      <EventID>100</EventID>
+      <Version>0</Version>
+      <Channel>Application</Channel>
+      <EventRecordID>12</EventRecordID>
+      <Computer>desk-21.example.com</Computer>
+    </System>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Example.Payroll" />
+      <EventID>100</EventID>
+      <Version>1</Version>
+      <Channel>Application</Channel>
+      <EventRecordID>13</EventRecordID>
+      <Computer>desk-21.example.com</Computer>
+    </System>
+  </Event>
+</DemoEvents>

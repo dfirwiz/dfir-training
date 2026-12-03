@@ -1,0 +1,27 @@
+[
+  {
+    "id": "A1",
+    "local": true,
+    "central": true
+  },
+  {
+    "id": "A2",
+    "local": true,
+    "central": false
+  },
+  {
+    "id": "A3",
+    "local": false,
+    "central": false
+  },
+  {
+    "id": "A4",
+    "local": false,
+    "central": true
+  },
+  {
+    "id": "A5",
+    "local": null,
+    "central": false
+  }
+]
