@@ -716,7 +716,7 @@
       "slug": "day-03-15-data-loss-prevention",
       "description": "셋째 날 15강. 분류와 관측 범위, 정책 일치와 조치 결과를 살펴보고 가상 파일 이동 기록을 분석합니다.",
       "status": "published",
-      "updated": "2026-12-02"
+      "updated": "2026-12-03"
     },
     {
       "id": "d3-02j",
@@ -727,7 +727,7 @@
       "slug": "day-03-16-behavior-analytics",
       "description": "셋째 날 16강. 개인과 동료군 기준선, 집계와 점수의 의미를 비교하고 이상 행동을 원본 기록으로 조사합니다.",
       "status": "published",
-      "updated": "2026-12-02"
+      "updated": "2026-12-03"
     },
     {
       "id": "d3-02k",
