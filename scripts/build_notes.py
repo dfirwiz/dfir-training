@@ -69,20 +69,29 @@ for item in published:
         page = page.replace('</header><nav class="toc"', '</header>' + notice + '<nav class="toc"', 1)
     (ROOT / f'notes/{item["slug"]}.html').write_text(page, encoding='utf-8')
 
-cards = []
-last_day = None
+cards_by_day = {}
 for item in lessons:
     day = item.get('day', 1)
-    if day != last_day:
-        cards.append(f'<h3 class="catalog-group">{escape(day_title(day))}</h3>')
-        last_day = day
+    cards = cards_by_day.setdefault(day, [])
     title=escape(item['title']); desc=escape(item['description'])
     if item['status']=='published':
         editorial_label = '축약 초안 · 상세 개정 대기' if item.get('editorial_status') == 'revision_pending' else '공개'
         cards.append(f'<a class="note-card live" href="notes/{item["slug"]}.html"><span class="number">{escape(lesson_label(item))} / {editorial_label}</span><h3>{title}</h3><p>{desc}</p><span class="read">약 {item["minutes"]}분 · 노트 읽기 ↗</span></a>')
     else:
         cards.append(f'<div class="note-card planned"><span class="number">{escape(lesson_label(item))} / 예정</span><h3>{title}</h3><p>{desc}</p></div>')
-catalog = f'''<section class="section" id="lesson"><div class="shell"><div class="eyebrow">03 / FIELD NOTES</div><h2>순서대로 읽는 학습 노트</h2><p class="intro">기초 네트워크 분석부터 차근차근. 쉬운 해설, 최신 보충, 표와 구조도를 함께 읽고 조사에 적용합니다.</p><div class="catalog-progress"><span>기초 과정 {len(published)} / {len(lessons)}강 공개</span><progress value="{len(published)}" max="{len(lessons)}" aria-label="기초 과정 공개 진행률">{len(published)} / {len(lessons)}</progress><span>최근 업데이트 {course['updated']}</span></div><div class="catalog-grid">{''.join(cards)}</div></div></section>'''
+day_groups = []
+for day, cards in cards_by_day.items():
+    count = sum(item.get('day', 1) == day and item['status'] == 'published' for item in lessons)
+    day_groups.append(
+        f'<details class="catalog-day"><summary>{escape(day_title(day))}'
+        f'<span class="day-count">{count}강 공개</span></summary>'
+        f'<div class="catalog-grid">{"".join(cards)}</div></details>'
+    )
+
+catalog = f'''<section class="section" id="lesson"><div class="shell"><h2>날짜별 학습 노트</h2>
+<p class="intro">네트워크 트래픽 분석과 위협 탐지 과정의 노트입니다. 날짜를 펼쳐서 강의를 선택하세요.</p>
+<div class="catalog-progress"><span>{len(published)} / {len(lessons)}강 공개</span><progress value="{len(published)}" max="{len(lessons)}" aria-label="학습 노트 공개 진행률">{len(published)} / {len(lessons)}</progress><span>최근 업데이트 {course['updated']}</span></div>
+{"".join(day_groups)}</div></section>'''
 p=ROOT/'index.html'; text=p.read_text(encoding='utf-8')
 text=re.sub(r'<!-- NOTES:START -->.*?<!-- NOTES:END -->','<!-- NOTES:START -->\n'+catalog+'\n<!-- NOTES:END -->',text,flags=re.S)
 p.write_text(text, encoding='utf-8')
