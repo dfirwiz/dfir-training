@@ -218,3 +218,8 @@ Actuallyreopened37–42/PDF39–44;completeonly37–40/41–42read-ahead;37–39
 ## 2026-12-03 셋째 날 27·28강
 
 3권 인쇄 90쪽은 Windows 방화벽 텍스트·WFP 기록, 91쪽은 Linux Netfilter 인터페이스·길이·선택 필드로 세분화했다. 단말과 망·서버·리졸버 비교, 조건 변형, 가상 실습과 복습을 추가했다. 인쇄 92쪽부터 객체 접근을 이어간다. 검토는 .learning/reviews/blue-team-day03-batch14-20261203.md.
+
+
+## 2026-12-04 셋째 날 29·30강
+
+3권 인쇄 92쪽 Windows 객체 접근과 93쪽 서비스 등록을 읽었다. 감사 조건·삭제·값 변경, 서비스 등록·구성·기동을 각각 여러 원천과 대조한다. 인쇄 94쪽부터 예약 작업 등 주요 이벤트를 이어간다. 검토는 .learning/reviews/blue-team-day03-batch15-20261204.md.

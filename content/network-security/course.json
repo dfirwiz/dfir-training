@@ -1,7 +1,7 @@
 {
   "title": "블루팀 필수 지식: 보안 운영과 분석",
   "slug": "network-security",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "lessons": [
     {
       "id": "d1-01",
@@ -865,55 +865,77 @@
       "id": "d3-05g",
       "day": 3,
       "number": 29,
-      "title": "Windows 객체 접근과 구성 변경의 기록",
+      "title": "Windows 객체 접근과 레지스트리 값 변경 조사",
+      "short_title": "Windows 객체 접근과 값 변경",
+      "slug": "day-03-29-windows-object-access",
+      "description": "셋째 날 29강. 객체 감사 조건, 4656·4663·4660과 4657을 파일·앱·망 기록과 대조합니다.",
+      "status": "published",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "d3-05h",
+      "day": 3,
+      "number": 30,
+      "title": "Windows 서비스 등록과 실행 흔적 대조",
+      "short_title": "Windows 서비스 등록과 실행",
+      "slug": "day-03-30-windows-service-registration",
+      "description": "셋째 날 30강. 7045와 4697, 서비스 이름·경로·계정 및 실제 기동과 앱 결과를 조사합니다.",
+      "status": "published",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "d3-05i",
+      "day": 3,
+      "number": 31,
+      "title": "Windows 예약 작업의 등록과 실행 기록",
       "status": "planned"
     },
     {
       "id": "d3-06",
       "day": 3,
-      "number": 30,
+      "number": 32,
       "title": "Windows 로그 해석 실습",
       "status": "planned"
     },
     {
       "id": "d3-07",
       "day": 3,
-      "number": 31,
+      "number": 33,
       "title": "로그 수집·파싱·정규화",
       "status": "planned"
     },
     {
       "id": "d3-08",
       "day": 3,
-      "number": 32,
+      "number": 34,
       "title": "로그 보강과 시각화 실습",
       "status": "planned"
     },
     {
       "id": "d3-09",
       "day": 3,
-      "number": 33,
+      "number": 35,
       "title": "파일의 내용과 형식 식별",
       "status": "planned"
     },
     {
       "id": "d3-10",
       "day": 3,
-      "number": 34,
+      "number": 36,
       "title": "의심스러운 파일의 식별과 취급",
       "status": "planned"
     },
     {
       "id": "d3-11",
       "day": 3,
-      "number": 35,
+      "number": 37,
       "title": "셋째 날 종합 복습",
       "status": "planned"
     },
     {
       "id": "d3-12",
       "day": 3,
-      "number": 36,
+      "number": 38,
       "title": "파일 식별 실습",
       "status": "planned"
     },
@@ -1196,6 +1218,8 @@
         "d3-05e",
         "d3-05f",
         "d3-05g",
+        "d3-05h",
+        "d3-05i",
         "d3-06",
         "d3-07",
         "d3-08",
@@ -1255,6 +1279,6 @@
       ]
     }
   ],
-  "next_lesson": "d3-05g",
-  "planning_note": "3권 인쇄 90쪽은 27강 Windows 방화벽, 91쪽은 28강 Linux 방화벽 로그. 인쇄 92쪽부터 객체 접근 등 중요 이벤트를 이어서 읽는다."
+  "next_lesson": "d3-05i",
+  "planning_note": "3권 인쇄 92쪽은 29강 Windows 객체 액세스, 93쪽은 30강 Windows 서비스 등록. 인쇄 94쪽부터 예약 작업 등 중요 이벤트를 이어서 읽는다."
 }

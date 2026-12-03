@@ -1,0 +1,117 @@
+[
+  {
+    "host": "ledger-29.example.com",
+    "boot": "boot-a",
+    "pid": 4320,
+    "logon": "0x221",
+    "handle": "0x94",
+    "event": 4656,
+    "id": "Q1",
+    "time": "2026-12-03T09:04:02Z",
+    "object": "daily.csv",
+    "access": "DELETE"
+  },
+  {
+    "host": "ledger-29.example.com",
+    "boot": "boot-a",
+    "pid": 4320,
+    "logon": "0x221",
+    "handle": "0x94",
+    "event": 4663,
+    "id": "R1",
+    "time": "2026-12-03T09:04:03Z",
+    "object": "daily.csv",
+    "access": "DELETE"
+  },
+  {
+    "host": "ledger-29.example.com",
+    "boot": "boot-a",
+    "pid": 4320,
+    "logon": "0x221",
+    "handle": "0x94",
+    "event": 4660,
+    "id": "D1",
+    "time": "2026-12-03T09:04:04Z"
+  },
+  {
+    "host": "ledger-29.example.com",
+    "boot": "boot-a",
+    "pid": 4320,
+    "logon": "0x221",
+    "handle": "0x95",
+    "event": 4663,
+    "id": "R2",
+    "time": "2026-12-03T09:04:08Z",
+    "object": "review.tmp",
+    "access": "DELETE"
+  },
+  {
+    "host": "ledger-29.example.com",
+    "boot": "boot-a",
+    "pid": 4320,
+    "logon": "0x221",
+    "handle": "0x95",
+    "event": 4663,
+    "id": "R3",
+    "time": "2026-12-03T09:04:09Z",
+    "object": "draft.csv",
+    "access": "DELETE"
+  },
+  {
+    "host": "another.example.net",
+    "boot": "boot-a",
+    "pid": 4320,
+    "logon": "0x221",
+    "handle": "0x95",
+    "event": 4663,
+    "id": "R4",
+    "time": "2026-12-03T09:04:09Z",
+    "object": "other.csv",
+    "access": "DELETE"
+  },
+  {
+    "host": "ledger-29.example.com",
+    "boot": "boot-b",
+    "pid": 4320,
+    "logon": "0x221",
+    "handle": "0x95",
+    "event": 4663,
+    "id": "R5",
+    "time": "2026-12-03T09:04:09Z",
+    "object": "old.csv",
+    "access": "DELETE"
+  },
+  {
+    "host": "ledger-29.example.com",
+    "boot": "boot-a",
+    "pid": 4320,
+    "logon": "0x221",
+    "handle": "0x95",
+    "event": 4660,
+    "id": "D2",
+    "time": "2026-12-03T09:04:10Z"
+  },
+  {
+    "host": "ledger-29.example.com",
+    "boot": "boot-a",
+    "pid": 4320,
+    "logon": "0x221",
+    "handle": "0x0",
+    "event": 4660,
+    "id": "D3",
+    "time": "2026-12-03T09:04:11Z"
+  },
+  {
+    "host": "ledger-29.example.com",
+    "boot": "boot-a",
+    "pid": 4320,
+    "logon": "0x221",
+    "handle": "0x94",
+    "event": 4657,
+    "id": "V1",
+    "time": "2026-12-03T09:04:11Z",
+    "object": "DisplayMode",
+    "old": "summary",
+    "new": "detail"
+  }
+]
