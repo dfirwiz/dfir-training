@@ -1,6 +1,6 @@
 {
   "course": "network-security",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "completed_lessons": [
     1,
     2,
@@ -30,41 +30,41 @@
   "source_scope": {
     "volume": 3,
     "printed_pages": [
-      49,
-      50
+      51,
+      58
     ],
     "pdf_pages": [
-      51,
-      52
+      53,
+      60
     ],
     "actually_read_printed": [
-      49,
-      52
+      51,
+      60
     ],
     "read_ahead_printed": [
-      51,
-      52
+      59,
+      60
     ],
-    "workbook_vm_scope": "지정 3권 인쇄 49~52쪽을 다시 읽었고 49~50쪽 도판을 비공개로 확인했다. 이번 완료 범위는 49~50쪽이다. 별도 원본 워크북과 제품 기록은 확인한 폴더와 기존 기록에서 확보하지 못했다. 가상 자료만 실행했다."
+    "workbook_vm_scope": "인쇄 51~58쪽 집필, 59~60쪽 선행 검토. 별도 원본 워크북 및 EVTX는 확인한 위치에서 확보되지 않아 자체 자료의 실습으로 진행."
   },
   "next_scope": {
     "day": 3,
-    "lesson": 17,
-    "lesson_id": "d3-02k",
-    "topic": "감사 정책·중앙 로그와 심층 방어",
+    "lesson": 19,
+    "lesson_id": "d3-03b",
+    "topic": "Windows 이벤트 XML과 표시 메시지, 채널",
     "volume": 3,
-    "printed_start": 51,
-    "pdf_start": 53,
+    "printed_start": 59,
+    "pdf_start": 61,
     "status": "planned_requires_source_read",
     "batch_lessons": [
-      17,
-      18
+      19,
+      20
     ],
     "provisional_printed_range": [
-      51,
-      52
+      59,
+      66
     ],
-    "numbering_note": "셋째 날 1~16강 게시 완료. 17강에서 인쇄 51~52쪽(PDF 53~54쪽)을 실제 재독한다. Windows 로그는 18강부터 예정이며 원문 범위와 분량에 따라 미게시 회차만 조정한다."
+    "numbering_note": "59~66쪽 재독 후 Windows 범위를 이어 작성한다. Linux는 20강부터 예정이며 분량에 따라 미게시 번호만 조정."
   },
   "workflow": "User authorized direct website authoring and publication without a chat draft from lesson 3 onward. Preserve detailed explanations, examples, diagrams, tables, immediate review explanations and current primary-source supplements. Do not expose third-party course identifiers in public content. User requested menu reorganization first and sequential authoring from day one on 2026-11-03. Do not continue day-two lesson seven before day-one lessons. Hourly heartbeat automation-2 is active: continue the next two lessons per run, resuming unfinished work and preserving depth.",
   "build": "python scripts/build_network_security.py",
@@ -140,61 +140,43 @@
       13,
       14,
       15,
-      16
+      16,
+      17,
+      18
     ]
   },
   "menu_reorganized": true,
   "completed_lessons_note": "Legacy numeric IDs are day-two original IDs, not display numbers after splits. New subdivisions use string IDs. Use completed_by_day for displayed numbers.",
-  "active_batch": {
-    "lesson_ids": [
-      "d3-02k",
-      "d3-03"
-    ],
+  "active_batch": null,
+  "automation_id": "automation-2",
+  "last_publication": {
+    "commit": "b65d8f7cc30e69a8656227a4cb3587899c4711e8",
     "day": 3,
     "lessons": [
       17,
       18
     ],
-    "status": "publication_pending",
-    "volume": 3,
-    "printed_pages": [
-      51,
-      58
-    ],
-    "pdf_pages": [
-      53,
-      60
-    ]
-  },
-  "automation_id": "automation-2",
-  "last_publication": {
-    "commit": "d8bc649698162ef889435455573233085c06dbac",
-    "day": 3,
-    "lessons": [
-      15,
-      16
-    ],
     "lesson_ids": [
-      "d3-02i",
-      "d3-02j"
+      "d3-02k",
+      "d3-03"
     ],
     "deployment": "success",
-    "actions_run": 46884914091,
+    "actions_run": 47033640786,
     "public_files_checked": 82,
     "public_content_match": true,
     "new_figures": 6,
-    "new_review_questions": 16,
-    "download_files": 6,
-    "html_pages_checked": 68,
-    "previous_bodies_preserved": 64,
+    "new_review_questions": 12,
+    "download_files": 4,
+    "html_pages_checked": 70,
+    "previous_bodies_preserved": 66,
     "new_sections": 21,
-    "new_paragraphs": 64,
-    "new_tables": 3,
-    "browser_visual_qa": "SVG 이미지와 글자 경계, CSS 및 스크롤 구조 정적 검사. 브라우저 화면 검증 미수행.",
-    "synthetic_calculations": "Python 3.12.16 실행 10회. DLP 조건 27가지. UEBA 경계·월말·표본 부족·0 기준·누락 비교. 가상 입력 6개 해시 동일.",
-    "official_sources_checked": "2026-12-02 Microsoft Purview DLP, Endpoint DLP, JIT, Microsoft Sentinel UEBA 설정·점수·스키마.",
-    "product_execution": "가상 JSON 비교만 수행. 실제 DLP·UEBA·워크북 VM·패킷·서비스는 미실행.",
-    "execution_environment": "local; cloud migration incomplete"
+    "new_paragraphs": 53,
+    "new_tables": 2,
+    "browser_visual_qa": "브라우저 초기화 Windows 오류 1920. 정적 도식·CSS 검사.",
+    "synthetic_calculations": "Python 자체 실습 7회. 감사 조합 9개·공급자·ID·버전 필터·18,000 KiB·입력 4개 해시 확인.",
+    "official_sources_checked": "2026-12-03 Microsoft Windows 감사·WEF·이벤트 스키마·Sysmon·PowerShell 7.6 및 CISA 중앙 로그.",
+    "product_execution": "가상 JSON·XML만 읽음. 실제 Windows 채널·EVTX·제품 설정·워크북 미실행.",
+    "execution_environment": "local"
   },
   "completed_lesson_ids_day1": [
     "d1-01",
@@ -439,6 +421,8 @@
     "d3-02g",
     "d3-02h",
     "d3-02i",
-    "d3-02j"
+    "d3-02j",
+    "d3-02k",
+    "d3-03"
   ]
 }
