@@ -910,54 +910,76 @@
       "day": 3,
       "number": 33,
       "title": "Windows 계정 생성과 그룹 구성원 변경 조사",
+      "short_title": "Windows 계정과 그룹 변경",
+      "slug": "day-03-33-windows-account-group-changes",
+      "description": "셋째 날 33강. 4720·4732·4728을 계정과 그룹 범위, 로그인 및 업무 기록과 대조합니다.",
+      "status": "published",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "d3-05l",
+      "day": 3,
+      "number": 34,
+      "title": "Microsoft Defender 탐지·조치와 단말 로그 대조",
+      "short_title": "Microsoft Defender 탐지와 조치",
+      "slug": "day-03-34-windows-defender-detection-response",
+      "description": "셋째 날 34강. Defender의 1006·1116과 조치·실패, 단말·서버 흔적을 시간순으로 비교합니다.",
+      "status": "published",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "d3-05m",
+      "day": 3,
+      "number": 35,
+      "title": "PowerShell 스크립트 블록 감사와 실행 맥락",
       "status": "planned"
     },
     {
       "id": "d3-06",
       "day": 3,
-      "number": 34,
+      "number": 36,
       "title": "Windows 로그 해석 실습",
       "status": "planned"
     },
     {
       "id": "d3-07",
       "day": 3,
-      "number": 35,
+      "number": 37,
       "title": "로그 수집·파싱·정규화",
       "status": "planned"
     },
     {
       "id": "d3-08",
       "day": 3,
-      "number": 36,
+      "number": 38,
       "title": "로그 보강과 시각화 실습",
       "status": "planned"
     },
     {
       "id": "d3-09",
       "day": 3,
-      "number": 37,
+      "number": 39,
       "title": "파일의 내용과 형식 식별",
       "status": "planned"
     },
     {
       "id": "d3-10",
       "day": 3,
-      "number": 38,
+      "number": 40,
       "title": "의심스러운 파일의 식별과 취급",
       "status": "planned"
     },
     {
       "id": "d3-11",
       "day": 3,
-      "number": 39,
+      "number": 41,
       "title": "셋째 날 종합 복습",
       "status": "planned"
     },
     {
       "id": "d3-12",
       "day": 3,
-      "number": 40,
+      "number": 42,
       "title": "파일 식별 실습",
       "status": "planned"
     },
@@ -1244,6 +1266,8 @@
         "d3-05i",
         "d3-05j",
         "d3-05k",
+        "d3-05l",
+        "d3-05m",
         "d3-06",
         "d3-07",
         "d3-08",
@@ -1303,6 +1327,6 @@
       ]
     }
   ],
-  "next_lesson": "d3-05k",
-  "planning_note": "3권 인쇄 94쪽은 31강 Windows 예약 작업, 95~96쪽은 32강 USB·PnP 장치 감사. 인쇄 97쪽 계정 생성과 그룹 관리부터 이어서 읽는다."
+  "next_lesson": "d3-05m",
+  "planning_note": "3권 인쇄 97쪽은 33강 Windows 계정과 그룹 감사, 98쪽은 34강 Defender 탐지·조치. 인쇄 99쪽 PowerShell 로그부터 이어서 읽는다."
 }

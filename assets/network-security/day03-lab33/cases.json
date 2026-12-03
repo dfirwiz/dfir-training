@@ -1,0 +1,113 @@
+[
+  {
+    "event": 4720,
+    "id": "C33-A",
+    "time": "2026-12-04T03:00:00Z",
+    "host": "id-dc1.example.com",
+    "authority": "domain:example.com",
+    "account_name": "LedgerTemp",
+    "target_sid": "U33-1"
+  },
+  {
+    "event": 4728,
+    "id": "G33-A",
+    "time": "2026-12-04T03:02:00Z",
+    "host": "id-dc2.example.com",
+    "authority": "domain:example.com",
+    "account_name": "LedgerTemp",
+    "member_sid": "U33-1",
+    "group": "LedgerReaders"
+  },
+  {
+    "event": 4720,
+    "id": "C33-X",
+    "time": "2026-12-04T03:01:59Z",
+    "host": "id-dc1.example.com",
+    "authority": "domain:example.com",
+    "account_name": "LedgerTemp",
+    "target_sid": "U33-9"
+  },
+  {
+    "event": 4720,
+    "id": "C33-Y",
+    "time": "2026-12-04T03:01:58Z",
+    "host": "id-dc1.example.com",
+    "authority": "local:app-33.example.net",
+    "account_name": "LedgerTemp",
+    "target_sid": "U33-1"
+  },
+  {
+    "event": 4732,
+    "id": "G33-B",
+    "time": "2026-12-04T03:02:00Z",
+    "host": "app-33.example.net",
+    "authority": "local:app-33.example.net",
+    "account_name": "LedgerTemp",
+    "member_sid": "U33-2",
+    "group": "LocalReportUsers"
+  },
+  {
+    "event": 4720,
+    "id": "C33-FUTURE",
+    "time": "2026-12-04T03:02:01Z",
+    "host": "id-dc1.example.com",
+    "authority": "domain:example.com",
+    "account_name": "LedgerTemp",
+    "target_sid": "U33-1"
+  },
+  {
+    "event": 4720,
+    "id": "C33-C1",
+    "time": "2026-12-04T03:06:00Z",
+    "host": "id-dc1.example.com",
+    "authority": "domain:example.com",
+    "account_name": "LedgerTemp",
+    "target_sid": "U33-3"
+  },
+  {
+    "event": 4720,
+    "id": "C33-C2",
+    "time": "2026-12-04T03:06:00Z",
+    "host": "id-dc1.example.com",
+    "authority": "domain:example.com",
+    "account_name": "LedgerTemp",
+    "target_sid": "U33-3"
+  },
+  {
+    "event": 4756,
+    "id": "G33-C",
+    "time": "2026-12-04T03:07:00Z",
+    "host": "id-dc1.example.com",
+    "authority": "domain:example.com",
+    "account_name": "LedgerTemp",
+    "member_sid": "U33-3",
+    "group": "LedgerAudit"
+  },
+  {
+    "event": 4733,
+    "id": "R33",
+    "time": "2026-12-04T03:08:00Z",
+    "host": "id-dc1.example.com",
+    "authority": "domain:example.com",
+    "account_name": "LedgerTemp",
+    "member_sid": "U33-3"
+  },
+  {
+    "event": 4732,
+    "id": "G33-NO-SCOPE",
+    "time": "2026-12-04T03:07:01Z",
+    "host": "id-dc1.example.com",
+    "authority": null,
+    "account_name": "LedgerTemp",
+    "member_sid": "U33-1"
+  },
+  {
+    "event": 4728,
+    "id": "G33-NO-SID",
+    "time": "2026-12-04T03:07:05Z",
+    "host": "id-dc1.example.com",
+    "authority": "domain:example.com",
+    "account_name": "LedgerTemp",
+    "member_sid": null
+  }
+]

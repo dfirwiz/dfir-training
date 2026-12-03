@@ -1,0 +1,101 @@
+[
+  {
+    "event": 1116,
+    "id": "D34-A",
+    "time": "2026-12-04T04:10:10Z",
+    "host": "ledger-34.example.com",
+    "threat_id": "T34",
+    "detection_id": "detect-a",
+    "path": "download-review.bin"
+  },
+  {
+    "event": 1117,
+    "id": "Q34-A",
+    "time": "2026-12-04T04:10:18Z",
+    "host": "ledger-34.example.com",
+    "threat_id": "T34",
+    "detection_id": "detect-a",
+    "result": "quarantine"
+  },
+  {
+    "event": 1118,
+    "id": "BEFORE-A",
+    "time": "2026-12-04T04:10:09Z",
+    "host": "ledger-34.example.com",
+    "threat_id": "T34",
+    "detection_id": "detect-a",
+    "result": "error"
+  },
+  {
+    "event": 1117,
+    "id": "OTHER-HOST",
+    "time": "2026-12-04T04:10:12Z",
+    "host": "other.example.net",
+    "threat_id": "T34",
+    "detection_id": "detect-a",
+    "result": "allow"
+  },
+  {
+    "event": 1116,
+    "id": "D34-B",
+    "time": "2026-12-04T04:11:00Z",
+    "host": "ledger-34.example.com",
+    "threat_id": "T34",
+    "detection_id": "detect-b",
+    "path": "draft-review.bin"
+  },
+  {
+    "event": 1118,
+    "id": "E34-B",
+    "time": "2026-12-04T04:11:05Z",
+    "host": "ledger-34.example.com",
+    "threat_id": "T34",
+    "detection_id": "detect-b",
+    "result": "error"
+  },
+  {
+    "event": 1117,
+    "id": "Q34-B",
+    "time": "2026-12-04T04:11:50Z",
+    "host": "ledger-34.example.com",
+    "threat_id": "T34",
+    "detection_id": "detect-b",
+    "result": "quarantine"
+  },
+  {
+    "event": 1006,
+    "id": "D34-C",
+    "time": "2026-12-04T04:12:00Z",
+    "host": "ledger-34.example.com",
+    "threat_id": "T34",
+    "detection_id": "detect-c",
+    "path": "check-review.bin"
+  },
+  {
+    "event": 1007,
+    "id": "OTHER-DETECTION",
+    "time": "2026-12-04T04:12:12Z",
+    "host": "ledger-34.example.com",
+    "threat_id": "T34",
+    "detection_id": "detect-different",
+    "result": "allow"
+  },
+  {
+    "event": 1116,
+    "id": "D34-UNKNOWN",
+    "time": "2026-12-04T04:13:00Z",
+    "host": "ledger-34.example.com",
+    "threat_id": "T34",
+    "detection_id": null,
+    "path": "offline-review.bin"
+  },
+  {
+    "event": 1117,
+    "id": "U34-UNKNOWN",
+    "time": "2026-12-04T04:13:05Z",
+    "host": "ledger-34.example.com",
+    "threat_id": "T34",
+    "detection_id": null,
+    "result": "allow"
+  }
+]
