@@ -1,0 +1,73 @@
+[
+  {
+    "host": "files.example.com",
+    "domain": "EXAMPLE",
+    "user": "jiyun",
+    "source_ip": "192.0.2.21",
+    "logon_type": 3,
+    "record": "W1",
+    "time": "2026-12-03T09:10:00+11:00",
+    "event_id": 4625,
+    "status": "0xC000006D",
+    "substatus": "0xC000006A"
+  },
+  {
+    "host": "files.example.com",
+    "domain": "EXAMPLE",
+    "user": "jiyun",
+    "source_ip": "192.0.2.21",
+    "logon_type": 3,
+    "record": "W2",
+    "time": "2026-12-02T22:10:15Z",
+    "event_id": 4624
+  },
+  {
+    "host": "files.example.com",
+    "domain": "FILES",
+    "user": "jiyun",
+    "source_ip": "192.0.2.21",
+    "logon_type": 3,
+    "record": "W3",
+    "time": "2026-12-02T22:10:16Z",
+    "event_id": 4624
+  },
+  {
+    "host": "files.example.com",
+    "domain": "EXAMPLE",
+    "user": "jiyun",
+    "source_ip": null,
+    "logon_type": 3,
+    "record": "W4",
+    "time": "2026-12-02T22:10:17Z",
+    "event_id": 4624
+  },
+  {
+    "host": "files.example.com",
+    "domain": "EXAMPLE",
+    "user": "jiyun",
+    "source_ip": "192.0.2.21",
+    "logon_type": 10,
+    "record": "W5",
+    "time": "2026-12-02T22:10:18Z",
+    "event_id": 4624
+  },
+  {
+    "host": "print.example.com",
+    "domain": "EXAMPLE",
+    "user": "jiyun",
+    "source_ip": "192.0.2.21",
+    "logon_type": 3,
+    "record": "W6",
+    "time": "2026-12-02T22:10:19Z",
+    "event_id": 4624
+  },
+  {
+    "record": "W7",
+    "time": "2026-12-02T22:10:02Z",
+    "event_id": 4648,
+    "host": "desk.example.com",
+    "target": "files.example.com",
+    "subject": "jiyun",
+    "user": "svc-ledger"
+  }
+]

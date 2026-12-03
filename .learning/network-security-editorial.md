@@ -193,3 +193,8 @@ Actuallyreopened37–42/PDF39–44;completeonly37–40/41–42read-ahead;37–39
 ## 2026-12-03 셋째 날 21·22강
 
 3권 인쇄 67~73쪽은 21강 Syslog 형식과 전송, 74~78쪽은 22강 Linux 저널과 감사로 구성했다. 인쇄 79쪽 로드맵과 80쪽 Windows 인증 이벤트를 선행 확인했다. 미게시 중요 이벤트 해석은 23강 d3-05로 이어간다. 검토는 .learning/reviews/blue-team-day03-batch11-20261203.md.
+
+
+## 2026-12-03 셋째 날 23·24강
+
+3권 인쇄 79~82쪽은 Windows 로그온, 83~84쪽은 Linux SSH와 PAM 인증으로 구성했다. 인쇄 85쪽부터 다른 중요 이벤트를 이어서 확인한다. 검토는 .learning/reviews/blue-team-day03-batch12-20261203.md.

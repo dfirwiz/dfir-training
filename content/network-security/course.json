@@ -799,55 +799,77 @@
       "id": "d3-05",
       "day": 3,
       "number": 23,
-      "title": "중요 이벤트를 맥락과 함께 읽기",
+      "title": "Windows 로그온의 성공·실패·명시적 자격 증명",
+      "short_title": "Windows 로그온과 자격 증명",
+      "slug": "day-03-23-windows-logon-evidence",
+      "description": "셋째 날 23강. 4624·4625·4648의 기록 위치, 로그온 유형, 상태 코드와 계정 문맥을 비교합니다.",
+      "status": "published",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "d3-05b",
+      "day": 3,
+      "number": 24,
+      "title": "Linux SSH와 PAM 로그인 기록의 대조",
+      "short_title": "Linux SSH·PAM 로그인 대조",
+      "slug": "day-03-24-linux-ssh-pam-logons",
+      "description": "셋째 날 24강. 연결·인증·세션, SSH와 그래픽 로그인 실패를 사건 문맥과 대조합니다.",
+      "status": "published",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "d3-05c",
+      "day": 3,
+      "number": 25,
+      "title": "프로세스·방화벽·객체 접근의 중요 이벤트",
       "status": "planned"
     },
     {
       "id": "d3-06",
       "day": 3,
-      "number": 24,
+      "number": 26,
       "title": "Windows 로그 해석 실습",
       "status": "planned"
     },
     {
       "id": "d3-07",
       "day": 3,
-      "number": 25,
+      "number": 27,
       "title": "로그 수집·파싱·정규화",
       "status": "planned"
     },
     {
       "id": "d3-08",
       "day": 3,
-      "number": 26,
+      "number": 28,
       "title": "로그 보강과 시각화 실습",
       "status": "planned"
     },
     {
       "id": "d3-09",
       "day": 3,
-      "number": 27,
+      "number": 29,
       "title": "파일의 내용과 형식 식별",
       "status": "planned"
     },
     {
       "id": "d3-10",
       "day": 3,
-      "number": 28,
+      "number": 30,
       "title": "의심스러운 파일의 식별과 취급",
       "status": "planned"
     },
     {
       "id": "d3-11",
       "day": 3,
-      "number": 29,
+      "number": 31,
       "title": "셋째 날 종합 복습",
       "status": "planned"
     },
     {
       "id": "d3-12",
       "day": 3,
-      "number": 30,
+      "number": 32,
       "title": "파일 식별 실습",
       "status": "planned"
     },
@@ -1124,6 +1146,8 @@
         "d3-04",
         "d3-04b",
         "d3-05",
+        "d3-05b",
+        "d3-05c",
         "d3-06",
         "d3-07",
         "d3-08",
@@ -1183,6 +1207,6 @@
       ]
     }
   ],
-  "next_lesson": "d3-05",
-  "planning_note": "3권 인쇄 67~73쪽은 21강 Syslog 형식과 전송, 74~78쪽은 22강 Linux 저널·감사. 인쇄 79쪽 로드맵부터 중요 이벤트 해석으로 이어간다."
+  "next_lesson": "d3-05c",
+  "planning_note": "3권 인쇄 79~82쪽은 23강 Windows 로그온, 83~84쪽은 24강 Linux SSH와 PAM. 인쇄 85쪽부터 프로세스 생성 및 다른 중요 이벤트로 이어간다."
 }

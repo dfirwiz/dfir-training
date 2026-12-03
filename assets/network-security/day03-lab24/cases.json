@@ -1,0 +1,103 @@
+[
+  {
+    "host": "ops.example.com",
+    "boot": "boot-a",
+    "connection": "demo-01",
+    "pid": 3142,
+    "source_ip": "192.0.2.21",
+    "port": 54410,
+    "user": "hana",
+    "service": "sshd",
+    "record": "L1",
+    "time": "2026-12-02T22:10:00Z",
+    "stage": "connection_observed"
+  },
+  {
+    "host": "ops.example.com",
+    "boot": "boot-a",
+    "connection": "demo-01",
+    "pid": 3142,
+    "source_ip": "192.0.2.21",
+    "port": 54410,
+    "user": "hana",
+    "service": "sshd",
+    "record": "L2",
+    "time": "2026-12-02T22:10:01Z",
+    "stage": "auth_in_progress"
+  },
+  {
+    "host": "ops.example.com",
+    "boot": "boot-a",
+    "connection": "demo-01",
+    "pid": 3142,
+    "source_ip": "192.0.2.21",
+    "port": 54410,
+    "user": "hana",
+    "service": "sshd",
+    "record": "L3",
+    "time": "2026-12-02T22:10:02Z",
+    "stage": "auth_accepted"
+  },
+  {
+    "host": "ops.example.com",
+    "boot": "boot-a",
+    "connection": "demo-01",
+    "pid": 3142,
+    "source_ip": null,
+    "port": null,
+    "user": "hana",
+    "service": "pam_unix",
+    "record": "L4",
+    "time": "2026-12-02T22:10:02Z",
+    "stage": "session_open"
+  },
+  {
+    "host": "ops.example.com",
+    "boot": "boot-a",
+    "connection": "demo-02",
+    "pid": 3191,
+    "source_ip": "192.0.2.21",
+    "port": 54411,
+    "user": "hana",
+    "service": "sshd",
+    "record": "L5",
+    "time": "2026-12-02T22:10:01Z",
+    "stage": "auth_failed"
+  },
+  {
+    "record": "L6",
+    "time": "2026-12-02T22:10:02Z",
+    "stage": "auth_failed",
+    "host": "ops.example.com",
+    "boot": "boot-a",
+    "pid": 842,
+    "source_ip": null,
+    "service": "lightdm"
+  },
+  {
+    "host": "ops.example.com",
+    "boot": "boot-b",
+    "connection": "demo-01",
+    "pid": 3142,
+    "source_ip": "192.0.2.21",
+    "port": 54410,
+    "user": "hana",
+    "service": "sshd",
+    "record": "L7",
+    "time": "2026-12-02T22:20:02Z",
+    "stage": "auth_accepted"
+  },
+  {
+    "host": "other.example.com",
+    "boot": "boot-a",
+    "connection": "demo-01",
+    "pid": 3142,
+    "source_ip": "192.0.2.21",
+    "port": 54410,
+    "user": "hana",
+    "service": "sshd",
+    "record": "L8",
+    "time": "2026-12-02T22:10:02Z",
+    "stage": "auth_failed"
+  }
+]
