@@ -1,0 +1,62 @@
+{
+  "journal": [
+    {
+      "_HOSTNAME": "edge.example.com",
+      "_BOOT_ID": "boot-a",
+      "_SYSTEMD_UNIT": "ledger.service",
+      "_PID": "42",
+      "MESSAGE": "정책 읽기 완료",
+      "__REALTIME_TIMESTAMP": "1796249400440000"
+    },
+    {
+      "_HOSTNAME": "edge.example.com",
+      "_BOOT_ID": "boot-b",
+      "_SYSTEMD_UNIT": "ledger.service",
+      "_PID": "42",
+      "MESSAGE": "서비스 준비 완료",
+      "__REALTIME_TIMESTAMP": "1796249700000000"
+    },
+    {
+      "_HOSTNAME": "edge.example.com",
+      "_BOOT_ID": "boot-a",
+      "_SYSTEMD_UNIT": "worker.service",
+      "_PID": "43",
+      "MESSAGE": "작업 대기",
+      "__REALTIME_TIMESTAMP": "1796249400500000"
+    },
+    {
+      "_HOSTNAME": "relay.example.net",
+      "_BOOT_ID": "boot-c",
+      "_SYSTEMD_UNIT": "ledger.service",
+      "_PID": "42",
+      "MESSAGE": "정책 점검",
+      "__REALTIME_TIMESTAMP": "1796249400440000"
+    }
+  ],
+  "audit": [
+    {
+      "host": "edge.example.com",
+      "stamp": "1796249400.420",
+      "serial": 27,
+      "type": "SYSCALL",
+      "success": "yes",
+      "pid": 42
+    },
+    {
+      "host": "edge.example.com",
+      "stamp": "1796249400.420",
+      "serial": 27,
+      "type": "PATH",
+      "item": 0,
+      "name": "/etc/ledger/policy.conf"
+    },
+    {
+      "host": "relay.example.net",
+      "stamp": "1796249400.420",
+      "serial": 27,
+      "type": "PATH",
+      "item": 0,
+      "name": "/etc/ledger/relay.conf"
+    }
+  ]
+}

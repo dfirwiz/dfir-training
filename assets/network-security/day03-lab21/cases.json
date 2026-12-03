@@ -1,0 +1,8 @@
+{
+  "messages": [
+    "<38>Dec  3 09:10:00 edge ledgerd[42]: 점검 완료",
+    "<38>1 2026-12-03T09:10:00+11:00 edge.example.com ledgerd 42 - - 점검 완료",
+    "<191>1 2026-12-03T09:10:00+11:00 edge.example.com ledgerd 42 - - 점검 완료"
+  ],
+  "framing_example": "승인"
+}

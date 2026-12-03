@@ -188,3 +188,8 @@ Actuallyreopened37–42/PDF39–44;completeonly37–40/41–42read-ahead;37–39
 ## 2026-12-03 셋째 날 19·20강
 
 3권 인쇄 59~63쪽을 Windows 이벤트 XML·표시 메시지, 64~66쪽을 Windows 보안 채널과 수집 범위로 구성했다. Linux는 21강 d3-04로 이동했다. 다음 회차는 인쇄 67쪽 로드맵과 68쪽에 시작하는 Linux 로그를 이어 확인한다. 검토는 .learning/reviews/blue-team-day03-batch10-20261203.md.
+
+
+## 2026-12-03 셋째 날 21·22강
+
+3권 인쇄 67~73쪽은 21강 Syslog 형식과 전송, 74~78쪽은 22강 Linux 저널과 감사로 구성했다. 인쇄 79쪽 로드맵과 80쪽 Windows 인증 이벤트를 선행 확인했다. 미게시 중요 이벤트 해석은 23강 d3-05로 이어간다. 검토는 .learning/reviews/blue-team-day03-batch11-20261203.md.
