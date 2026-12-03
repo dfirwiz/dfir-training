@@ -1,0 +1,132 @@
+[
+  {
+    "kind": "recognized",
+    "id": "P32-A",
+    "time": "2026-12-04T02:20:01Z",
+    "host": "ledger-32.example.com",
+    "boot": "boot-a",
+    "device": "AUD-32-A"
+  },
+  {
+    "kind": "recognized",
+    "id": "P32-B",
+    "time": "2026-12-04T02:22:53Z",
+    "host": "ledger-32.example.com",
+    "boot": "boot-a",
+    "device": "AUD-32-B"
+  },
+  {
+    "kind": "recognized",
+    "id": "OTHER",
+    "time": "2026-12-04T02:24:04Z",
+    "host": "other.example.net",
+    "boot": "boot-a",
+    "device": "AUD-32-B"
+  },
+  {
+    "kind": "recognized",
+    "id": "REBOOT",
+    "time": "2026-12-04T02:24:04Z",
+    "host": "ledger-32.example.com",
+    "boot": "boot-b",
+    "device": "AUD-32-B"
+  },
+  {
+    "kind": "mount",
+    "id": "M32-A",
+    "time": "2026-12-04T02:20:06Z",
+    "host": "ledger-32.example.com",
+    "boot": "boot-a",
+    "end_time": "2026-12-04T02:23:00Z",
+    "device": "AUD-32-A",
+    "volume": "V32-A",
+    "drive": "E:"
+  },
+  {
+    "kind": "mount",
+    "id": "M32-B",
+    "time": "2026-12-04T02:24:08Z",
+    "host": "ledger-32.example.com",
+    "boot": "boot-a",
+    "end_time": "2026-12-04T02:27:00Z",
+    "device": "AUD-32-B",
+    "volume": "V32-B",
+    "drive": "E:"
+  },
+  {
+    "kind": "mount",
+    "id": "M32-C",
+    "time": "2026-12-04T02:25:00Z",
+    "host": "ledger-32.example.com",
+    "boot": "boot-a",
+    "end_time": "2026-12-04T02:27:00Z",
+    "device": "AUD-32-C",
+    "volume": "V32-C",
+    "drive": "F:"
+  },
+  {
+    "kind": "mount",
+    "id": "M32-D",
+    "time": "2026-12-04T02:25:08Z",
+    "host": "ledger-32.example.com",
+    "boot": "boot-a",
+    "end_time": "2026-12-04T02:27:00Z",
+    "device": "AUD-32-D",
+    "volume": "V32-D",
+    "drive": "F:"
+  },
+  {
+    "kind": "file",
+    "id": "F32-A",
+    "time": "2026-12-04T02:21:10Z",
+    "host": "ledger-32.example.com",
+    "boot": "boot-a",
+    "drive": "E:",
+    "access": "WriteData"
+  },
+  {
+    "kind": "file",
+    "id": "F32-B",
+    "time": "2026-12-04T02:24:10Z",
+    "host": "ledger-32.example.com",
+    "boot": "boot-a",
+    "drive": "E:",
+    "access": "WriteData"
+  },
+  {
+    "kind": "file",
+    "id": "F32-C",
+    "time": "2026-12-04T02:23:30Z",
+    "host": "ledger-32.example.com",
+    "boot": "boot-a",
+    "drive": "E:",
+    "access": "WriteData"
+  },
+  {
+    "kind": "file",
+    "id": "F32-D",
+    "time": "2026-12-04T02:25:20Z",
+    "host": "ledger-32.example.com",
+    "boot": "boot-a",
+    "drive": "F:",
+    "access": "WriteData"
+  },
+  {
+    "kind": "file",
+    "id": "F32-END",
+    "time": "2026-12-04T02:23:00Z",
+    "host": "ledger-32.example.com",
+    "boot": "boot-a",
+    "drive": "E:",
+    "access": "WriteData"
+  },
+  {
+    "kind": "file",
+    "id": "F32-OTHER",
+    "time": "2026-12-04T02:21:10Z",
+    "host": "other.example.net",
+    "boot": "boot-a",
+    "drive": "E:",
+    "access": "WriteData"
+  }
+]

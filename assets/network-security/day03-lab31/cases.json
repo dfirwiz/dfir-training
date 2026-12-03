@@ -1,0 +1,82 @@
+[
+  {
+    "kind": "create",
+    "id": "C31",
+    "time": "2026-12-04T01:10:05Z",
+    "host": "audit-31.example.com",
+    "boot": "boot-a",
+    "task": "\\Ledger\\DailySummary"
+  },
+  {
+    "kind": "update",
+    "id": "U31",
+    "time": "2026-12-04T01:13:00Z",
+    "host": "audit-31.example.com",
+    "boot": "boot-a",
+    "task": "\\Ledger\\DailySummary"
+  },
+  {
+    "kind": "run",
+    "id": "R31-A",
+    "time": "2026-12-04T01:15:02Z",
+    "host": "audit-31.example.com",
+    "boot": "boot-a",
+    "task": "\\Ledger\\DailySummary"
+  },
+  {
+    "kind": "create",
+    "id": "OTHER",
+    "time": "2026-12-04T01:14:50Z",
+    "host": "ops-copy.example.net",
+    "boot": "boot-a",
+    "task": "\\Ledger\\DailySummary"
+  },
+  {
+    "kind": "create",
+    "id": "OLD",
+    "time": "2026-12-04T01:14:51Z",
+    "host": "audit-31.example.com",
+    "boot": "boot-z",
+    "task": "\\Ledger\\DailySummary"
+  },
+  {
+    "kind": "update",
+    "id": "FUTURE",
+    "time": "2026-12-04T01:15:03Z",
+    "host": "audit-31.example.com",
+    "boot": "boot-a",
+    "task": "\\Ledger\\DailySummary"
+  },
+  {
+    "kind": "run",
+    "id": "R31-B",
+    "time": "2026-12-04T01:15:02Z",
+    "host": "audit-31.example.com",
+    "boot": "boot-a",
+    "task": "\\Test\\DailySummary"
+  },
+  {
+    "kind": "create",
+    "id": "C32",
+    "time": "2026-12-04T01:19:00Z",
+    "host": "audit-31.example.com",
+    "boot": "boot-a",
+    "task": "\\Ledger\\Export"
+  },
+  {
+    "kind": "update",
+    "id": "U32",
+    "time": "2026-12-04T01:19:00Z",
+    "host": "audit-31.example.com",
+    "boot": "boot-a",
+    "task": "\\Ledger\\Export"
+  },
+  {
+    "kind": "run",
+    "id": "R31-C",
+    "time": "2026-12-04T01:20:00Z",
+    "host": "audit-31.example.com",
+    "boot": "boot-a",
+    "task": "\\Ledger\\Export"
+  }
+]

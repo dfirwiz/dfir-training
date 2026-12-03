@@ -888,54 +888,76 @@
       "day": 3,
       "number": 31,
       "title": "Windows 예약 작업의 등록과 실행 기록",
+      "short_title": "Windows 예약 작업과 실행",
+      "slug": "day-03-31-windows-scheduled-tasks",
+      "description": "셋째 날 31강. 4698·4702의 작업 정의, 실행 인스턴스와 업무 결과를 시간순으로 대조합니다.",
+      "status": "published",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "d3-05j",
+      "day": 3,
+      "number": 32,
+      "title": "Windows USB·Plug and Play 장치 감사와 사용 흔적",
+      "short_title": "Windows USB 장치와 사용 흔적",
+      "slug": "day-03-32-windows-usb-pnp",
+      "description": "셋째 날 32강. 6416의 장치 인식과 볼륨 매핑, 파일 사용을 여러 기록으로 구분합니다.",
+      "status": "published",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "d3-05k",
+      "day": 3,
+      "number": 33,
+      "title": "Windows 계정 생성과 그룹 구성원 변경 조사",
       "status": "planned"
     },
     {
       "id": "d3-06",
       "day": 3,
-      "number": 32,
+      "number": 34,
       "title": "Windows 로그 해석 실습",
       "status": "planned"
     },
     {
       "id": "d3-07",
       "day": 3,
-      "number": 33,
+      "number": 35,
       "title": "로그 수집·파싱·정규화",
       "status": "planned"
     },
     {
       "id": "d3-08",
       "day": 3,
-      "number": 34,
+      "number": 36,
       "title": "로그 보강과 시각화 실습",
       "status": "planned"
     },
     {
       "id": "d3-09",
       "day": 3,
-      "number": 35,
+      "number": 37,
       "title": "파일의 내용과 형식 식별",
       "status": "planned"
     },
     {
       "id": "d3-10",
       "day": 3,
-      "number": 36,
+      "number": 38,
       "title": "의심스러운 파일의 식별과 취급",
       "status": "planned"
     },
     {
       "id": "d3-11",
       "day": 3,
-      "number": 37,
+      "number": 39,
       "title": "셋째 날 종합 복습",
       "status": "planned"
     },
     {
       "id": "d3-12",
       "day": 3,
-      "number": 38,
+      "number": 40,
       "title": "파일 식별 실습",
       "status": "planned"
     },
@@ -1220,6 +1242,8 @@
         "d3-05g",
         "d3-05h",
         "d3-05i",
+        "d3-05j",
+        "d3-05k",
         "d3-06",
         "d3-07",
         "d3-08",
@@ -1279,6 +1303,6 @@
       ]
     }
   ],
-  "next_lesson": "d3-05i",
-  "planning_note": "3권 인쇄 92쪽은 29강 Windows 객체 액세스, 93쪽은 30강 Windows 서비스 등록. 인쇄 94쪽부터 예약 작업 등 중요 이벤트를 이어서 읽는다."
+  "next_lesson": "d3-05k",
+  "planning_note": "3권 인쇄 94쪽은 31강 Windows 예약 작업, 95~96쪽은 32강 USB·PnP 장치 감사. 인쇄 97쪽 계정 생성과 그룹 관리부터 이어서 읽는다."
 }
