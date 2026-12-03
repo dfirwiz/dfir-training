@@ -116,5 +116,40 @@
     ],
     "review": ".learning/reviews/day-four-detailed-revision-20261203.md",
     "practice_data": "assets/packet-analysis/day04-analysis/zeek-practice.zip"
+  },
+  "depth_review": {
+    "baseline": "Day 2 per-lesson median was 18,916 normalized text characters. Count excluding navigation and embedded SVG text.",
+    "date": "2026-12-03",
+    "revised_day_lessons": {
+      "1": {
+        "prior_chars": 9857,
+        "revised_chars": 19942
+      },
+      "2": {
+        "prior_chars": 9840,
+        "revised_chars": 18202
+      },
+      "3": {
+        "prior_chars": 8319,
+        "revised_chars": 18316
+      }
+    },
+    "remaining_day_lessons": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
   }
 }
