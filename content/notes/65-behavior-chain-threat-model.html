@@ -210,7 +210,7 @@ jq -r '[.ts,.asset,.sport,.dst,.process,.task] | @tsv' endpoint.jsonl
 <p><a href="../assets/network-security/day02-lab24/message-a.eml">message-a.eml</a>, <a href="../assets/network-security/day02-lab24/message-b.eml">message-b.eml</a>, <a href="../assets/network-security/day02-lab24/context.json">context.json</a>, <a href="../assets/network-security/day02-lab24/inspect_email.py">검사 프로그램</a>, <a href="../assets/network-security/day02-lab24/README.txt">설명 파일</a>을 제공합니다. 파일 속 주소·사용자·조직·시각·본문 링크는 모두 자체 예시입니다. 링크를 열거나 메일을 전송하지 않습니다.</p>
 <p>원문 바이트를 보존하고 사본으로 읽으세요. <strong>해시</strong>는 바이트 내용에서 계산하는 요약 값이며, 이 실습은 SHA-256으로 각 EML과 그 문맥 항목을 연결합니다. 줄바꿈을 바꾸는 편집도 해시를 바꿀 수 있습니다. 두 EML은 CRLF 줄바꿈을 사용하는 서로 다른 파일입니다. CR은 복귀, LF는 줄바꿈을 나타내는 제어 문자이며 여기서는 두 바이트의 순서입니다.</p>
 <p>해시가 같다는 것은 그 비교 대상 바이트가 같다는 근거입니다. 그 파일이 수신자에게서 왔고 내용이 진실이라는 인증은 아닙니다. 파일 자체의 보존과 출처의 신뢰성을 다른 질문으로 남깁니다.</p>
-<p><img src="../assets/network-security/day02-24-inputs.svg" alt="그림 1 · 원문 보존과 수집 문맥의 연결. 아래는 조사 순서이며 해시 일치가 수신 경로의 신뢰를 인증하지는 않습니다." /></p>
+<p><img loading="lazy" style="display:block;max-width:100%;height:auto" src="../assets/network-security/day02-24-inputs.svg" alt="그림 1 · 원문 보존과 수집 문맥의 연결. 아래는 조사 순서이며 해시 일치가 수신 경로의 신뢰를 인증하지는 않습니다." /></p>
 <h3>먼저 눈에 보이는 From과 전송 신원을 나눕니다</h3>
 <p>A의 From은 교육용 도움 담당자, B의 From은 교육용 임원 이름을 표시하지만 두 주소의 도메인은 모두 <code>example.org</code>입니다. 도메인은 <code>@</code> 뒤의 이름입니다. 표시 사람 이름이나 사서함 앞부분까지 같아야 도메인이 같아지는 것은 아닙니다. 반대로 같은 도메인이라고 같은 실제 사용자인 것도 아닙니다.</p>
 <p>두 파일의 Return-Path와 선택한 SPF 보고는 <code>bounce@mailer.example.net</code>이라는 다른 봉투 신원을 가리킵니다. Return-Path 헤더를 원래 사람이 직접 작성한 주소의 인증으로 보지 않습니다. 실제 봉투는 당시 SMTP·수신 기록과 대조해야 합니다. From·To·Date 같은 메시지 필드의 역할은 2026-11-07 <a href="https://www.rfc-editor.org/rfc/rfc5322.html">RFC5322</a>에서 확인했습니다.</p>
@@ -232,7 +232,7 @@ jq -r '[.ts,.asset,.sport,.dst,.process,.task] | @tsv' endpoint.jsonl
 <p>실제 사건에서는 원문 바이트 변경·서명한 필드·본문 범위·사용 키·정책·중계 수정 등을 확인해야 합니다. 서명이 유효해도 특정 사람이 직접 보냈거나 본문이 업무상 안전하다는 뜻은 아닙니다. 정상 계정·서비스의 오용과 내용 위험은 별도 질문입니다.</p>
 <h3>SMTP 수락은 받은편지함·읽기·실행이 아닙니다</h3>
 <p>문맥 파일의 <code>smtp_data_accepted_claim</code>은 SMTP 데이터 뒤 성공 보고가 있었다는 별도의 가상 주장입니다. 실제 SMTP 대화나 PCAP를 읽어 확인한 값이 아닙니다. SMTP의 데이터 전송 뒤 성공 응답은 서버가 전달·중계 책임을 받는 단계이며, 받은편지함 표시·사용자 열람·링크 접속·첨부 실행은 더 확인해야 합니다. 기본 책임 관계는 2026-11-07 <a href="https://www.rfc-editor.org/rfc/rfc5321.html">RFC5321</a>에서 확인했습니다.</p>
-<p><img src="../assets/network-security/day02-24-outcomes.svg" alt="그림 3 · 수신 책임에서 실제 사용자 행동까지의 조사 질문. 아래는 추가 증거를 연결하는 순서이며 이번에 실제 메일을 보냈거나 사용자가 열었다는 뜻은 아닙니다." /></p>
+<p><img loading="lazy" style="display:block;max-width:100%;height:auto" src="../assets/network-security/day02-24-outcomes.svg" alt="그림 3 · 수신 책임에서 실제 사용자 행동까지의 조사 질문. 아래는 추가 증거를 연결하는 순서이며 이번에 실제 메일을 보냈거나 사용자가 열었다는 뜻은 아닙니다." /></p>
 <p>실제 자료가 있다면 큐 식별자로 수신·격리·배달·반송을 연결하고, 사용자 행동은 메일 클라이언트·웹 요청·단말·계정 기록과 맞춥니다. 헤더 Date나 Message-ID 하나를 서버 로그의 인과 증명으로 취급하지 않습니다. 장비 시각·이름·식별자 재사용·수집 보존도 확인해야 합니다.</p>
 <h3>최종 조사 메모를 세 문장으로 써봅니다</h3>
 <p>“자체 A·B 원문에서 From과 두 인증 보고, Received 시각 주장을 읽었고 선택한 보고의 SPF·DKIM 도메인을 분리했다.” 이것이 직접 수행한 로컬 해석입니다. “A는 수신자 생성 문맥 가정 아래 엄격 정렬 비교가 true, B는 그 가정이 없어 null이었다.” 이것이 조건 계산입니다. “실제 DNS·서명·수집 출처·전송·사용자 행동·침해 성공은 검증하지 않았다.” 이것이 남은 한계입니다.</p>
@@ -276,7 +276,7 @@ jq -r '[.ts,.asset,.sport,.dst,.process,.task] | @tsv' endpoint.jsonl
 <p>네트워크 관측은 주로 시스템 사이의 상호작용을 보여 줍니다. 단말 관측은 그 컴퓨터에서 실행한 프로그램·계정·파일·설정의 맥락을 보여 줍니다. <strong>애플리케이션 기록</strong>은 주문 변경이나 문서 공유처럼 업무 기능 안에서 일어난 일을 설명할 수 있습니다.</p>
 <p>이 구분은 자료를 빠뜨리지 않기 위한 관점이지 엄격한 경계가 아닙니다. PC에서 수집한 연결 기록도 네트워크 활동을 설명합니다. DNS 서버가 남긴 기록은 네트워크의 이름 조회이면서 서버 애플리케이션의 기록이기도 합니다.</p>
 <p>네트워크 자료를 ‘움직이는 데이터’, 단말 자료를 ‘저장된 데이터’라고만 나누면 오해가 생깁니다. 프로세스 생성과 로그인도 시간에 따라 발생하는 활동입니다. <strong>프로세스</strong>는 실행 중인 프로그램의 한 인스턴스입니다. 파일이 디스크에 있다는 사실과 그 파일이 실제로 실행됐다는 사실은 서로 다른 관측입니다.</p>
-<p><img src="../assets/network-security/day01-05-evidence.svg" alt="그림 1. 같은 활동을 서로 다른 위치에서 관측하기 — 아래 방향은 근거를 결합하는 흐름" /></p>
+<p><img loading="lazy" style="display:block;max-width:100%;height:auto" src="../assets/network-security/day01-05-evidence.svg" alt="그림 1. 같은 활동을 서로 다른 위치에서 관측하기 — 아래 방향은 근거를 결합하는 흐름" /></p>
 <p>그림에서 각 자료가 답하는 질문을 비교해 보세요. 단말·네트워크·애플리케이션의 관측이 맞물리면 설명이 구체화됩니다. 같은 시각에 보였다는 이유만으로 모두 하나의 원인이라고 단정하지는 않습니다.</p>
 <h3>연결 요약에서 요청 내용까지 깊이가 다릅니다</h3>
 <p>네트워크 자료에도 수준이 있습니다. <strong>플로</strong>는 주소·포트·프로토콜·시간·양 같은 조건으로 통신을 묶어 요약한 기록입니다. <strong>포트</strong>는 한 시스템 안에서 통신의 서비스를 구분하는 번호이고, <strong>프로토콜</strong>은 통신의 형식과 동작 규칙입니다. 플로는 어느 쪽과 얼마나 통신했는지 파악하는 데 도움이 됩니다.</p>
@@ -316,7 +316,7 @@ jq -r '[.ts,.asset,.sport,.dst,.process,.task] | @tsv' endpoint.jsonl
 <h3>센서가 있는 곳과 통신이 지나는 곳을 맞추기</h3>
 <p><strong>센서</strong>는 통신이나 상태를 관측하는 구성 요소입니다. <strong>TAP</strong>은 링크의 트래픽을 분석용으로 복사하는 장치이고, <strong>미러링</strong>은 스위치 등에서 지정한 트래픽을 다른 포트로 복사하는 기능입니다. 복사한 범위와 방향이 실제 조사 질문을 포함하는지 확인해야 합니다.</p>
 <p>인터넷 출구를 보면 외부 연결을 관측할 수 있지만 내부 서버끼리의 경로는 지나지 않을 수 있습니다. 직원 구역·서버 구역·외부 공개 서비스 구역이 서로 어떤 경로로 연결되는지도 살펴야 합니다. <strong>보안 구역</strong>은 비슷한 보호 요구의 자산을 묶어 접근을 관리하는 구분입니다.</p>
-<p><img src="../assets/network-security/day01-05-paths.svg" alt="그림 2. 인터넷·내부·원격 경로의 관측 범위 — 아래 방향의 세 경로는 별도 확인 대상" /></p>
+<p><img loading="lazy" style="display:block;max-width:100%;height:auto" src="../assets/network-security/day01-05-paths.svg" alt="그림 2. 인터넷·내부·원격 경로의 관측 범위 — 아래 방향의 세 경로는 별도 확인 대상" /></p>
 <p>그림은 모든 회사의 실제 배선을 뜻하지 않습니다. 출구 관측, 내부 구역 관측, 회사 밖의 단말·서비스 관측은 각각 다른 경로를 확인합니다. “방화벽을 보고 있다”는 말 대신 어느 경로와 기록을 보고 있는지 적어야 합니다.</p>
 <h3>암호화된 통신에서도 보이는 것과 안 보이는 것</h3>
 <p><strong>TLS</strong>는 통신 상대의 인증과 전송 내용 보호 등에 쓰이는 프로토콜입니다. HTTPS는 HTTP를 TLS 등으로 보호해 사용하는 웹 통신 방식입니다. 관측 지점과 버전에 따라 주소·시간·통신량 같은 정보는 보이지만 웹 요청의 경로나 내용은 보이지 않을 수 있습니다.</p>

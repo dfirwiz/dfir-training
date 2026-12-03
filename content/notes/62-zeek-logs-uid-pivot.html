@@ -375,7 +375,7 @@ print(&quot;join-expanded bytes&quot;, expanded_total)
 <h3>사건 시각·처음 읽은 시각·중앙 도착 시각</h3>
 <p>기록의 시각은 하나가 아닙니다. 사건이 발생했다고 기록된 시각, 수집기가 처음 읽은 시각, 중앙 저장소에 도착한 시각이 다를 수 있습니다. ECS에서 <code>@timestamp</code>는 출처의 사건 시각을 표현하며, 원래 시각이 없을 때는 수신 시각 등으로 대체될 수 있습니다. 필드 이름만 보고 원시 사건 시간이 정확히 보존됐다고 가정하지 않습니다. <a href="https://www.elastic.co/docs/reference/ecs/ecs-base">공식 기본 필드</a>, 확인일 2026-11-05를 참고했습니다.</p>
 <p><code>event.created</code>는 에이전트·파이프라인 등이 사건을 처음 읽은 시각, <code>event.ingested</code>는 중앙 저장소에 도착한 시각을 표현합니다. 가상 사건이 09:04:00에 기록되고 09:04:02에 읽혀 09:12:00에 도착했다면 전체 차이는 8분입니다. 처음 읽기까지 2초, 그 뒤 도착까지 7분 58초로 나눌 수 있습니다. 계산은 직접 검산했습니다.</p>
-<p><img src="../assets/network-security/day01-15-times.svg" alt="그림 2. 같은 사건의 서로 다른 시각 · 같은 날짜 UTC 기준이며 화살표는 시간 진행입니다. 단위는 초·분입니다." /></p>
+<p><img loading="lazy" style="display:block;max-width:100%;height:auto" src="../assets/network-security/day01-15-times.svg" alt="그림 2. 같은 사건의 서로 다른 시각 · 같은 날짜 UTC 기준이며 화살표는 시간 진행입니다. 단위는 초·분입니다." /></p>
 <p>그림은 공격 단계의 순서가 아니라 기록이 처리되는 시각의 차이를 보여 줍니다. 실제 시스템의 시계 오차나 시간대 해석 오류 때문에 순서가 뒤집혀 보일 수도 있습니다. 음수 지연을 즉시 공격자가 시간을 조작했다는 증거로 단정하지 마세요. <a href="https://www.elastic.co/docs/reference/ecs/ecs-event">ECS 이벤트 필드</a>, 확인일 2026-11-05를 기준으로 설명합니다.</p>
 <h3>필터링은 저장 전 삭제와 화면 좁히기를 구별합니다</h3>
 <p><strong>필터링</strong>, filtering은 조건에 맞춰 자료를 고르거나 제외하는 일입니다. 수집 단계에서 행을 버리는 것과, 저장한 뒤 검색 화면에서 보이지 않게 하는 것은 되돌릴 수 있는 범위가 다릅니다. 검색 조건은 바꿀 수 있지만 수집 전에 버린 원기록은 남아 있지 않을 수 있습니다.</p>
@@ -395,7 +395,7 @@ print(&quot;join-expanded bytes&quot;, expanded_total)
 <p>원기록·파싱 결과·보강 결과를 구별해 보존하면 오류를 발견했을 때 다시 처리할 수 있습니다. 다만 저장소 안의 원문 필드가 원수집 매체와 완전히 동일한 증거 사본이라는 뜻은 아닙니다. 수집 방법·변환·접근 이력·무결성 확인의 범위를 기록하세요. 해시는 바이트 비교를 돕지만 내용의 진실성을 보증하지 않습니다.</p>
 <h3>결과가 비어 있으면 어디부터 볼까요?</h3>
 <p>검색에 결과가 없을 때 바로 “그 행위는 없었다”고 결론 내리지 않습니다. 로그 생성·수집·처리·저장·권한·검색 조건 중 어느 구간을 실제로 확인했는지 나눠 보세요. 가설이 틀렸을 수도 있지만 관측하지 못했을 수도 있습니다.</p>
-<p><img src="../assets/network-security/day01-15-zero-results.svg" alt="그림 3. 검색 결과가 없을 때 좁혀 갈 질문 · 아래 방향은 생성·수집·검색·추가 대조의 확인 순서입니다." /></p>
+<p><img loading="lazy" style="display:block;max-width:100%;height:auto" src="../assets/network-security/day01-15-zero-results.svg" alt="그림 3. 검색 결과가 없을 때 좁혀 갈 질문 · 아래 방향은 생성·수집·검색·추가 대조의 확인 순서입니다." /></p>
 <p>그림 위쪽에서 원기록의 생성과 수집을 확인하고, 다음에 검색의 시간·필드·권한을 확인합니다. 마지막 단계는 다른 출처와의 대조입니다. 같은 검색만 반복하는 대신 어느 단계에서 관측이 끊겼는지 찾아가는 흐름으로 읽어주세요.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="사례 비교"><table>
 <thead>

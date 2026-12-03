@@ -129,6 +129,272 @@
 <p><strong>조건 변경.</strong> 승인이 필요한 운영 억제를 테스트 환경에서 재현합니다. 먼저 규칙이 단독으로 내는 로그를 저장하고 같은 파일로 억제가 적용된 로그를 얻습니다. 사건 수 자체가 달라졌다고 기록하지 말고, 어떤 기록 정책이 어떤 이벤트를 표시하지 않았는지 수치와 함께 남깁니다. 입력 손실과 큐 제한을 동시에 변경하면 구분할 수 없으므로 한 번에는 한 조건만 바꿉니다.</p>
 </section>
 
+<section id="detailed-lab"><h2>네 가지 출력 수를 읽고 병목을 좁힙니다</h2>
+<p>센서 출력과 중앙 시스템의 차이를 조사하러 왔습니다. PCAP에 바이트가 보였더라도 엔진이 그 데이터를 평가할 수 있었는지는 검증해야 합니다. 먼저 입력 프레임, 엔진이 만든 연결 상태, 규칙의 일치 이벤트, 최종 중앙 기록을 다른 자료에서 찾습니다. 한 레코드가 여러 규칙에 매치하거나, 반복 입력이 하나의 이벤트로 제한될 수도 있습니다. 경보 개수를 공통 분모로 쓰기 전에 각 단계의 단위를 적으세요.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="사례 비교"><table>
+<thead>
+<tr>
+<th>시각 구간</th>
+<th style="text-align:right">검사 가능 연결 후보</th>
+<th style="text-align:right">규칙 일치 후보</th>
+<th style="text-align:right">로컬 이벤트</th>
+<th style="text-align:right">중앙 행</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11:00:00–11:00:09</td>
+<td style="text-align:right">120</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr>
+<td>11:01:00–11:01:09</td>
+<td style="text-align:right">120</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">9</td>
+</tr>
+<tr>
+<td>11:02:00–11:02:09</td>
+<td style="text-align:right">80</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>11:03:00–11:03:09</td>
+<td style="text-align:right">120</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">10</td>
+</tr>
+</tbody>
+</table></div>
+<p>두 번째 행에서 중앙과 로컬의 차이는 6이며, 1번째와 로컬의 결과는 같습니다. 줄어든 중앙 알림의 원인은 전달·조회 쪽이 먼저입니다. 세 번째 행은 후보가 줄었으므로 트래픽량 및 입출력 누락, 처리 범위 변경을 비교합니다. 네 번째는 입력 후보가 같고 일치 후보가 조금 늘었으나 로컬이 줄었습니다. 출력 자체의 제한·큐·정책 영향을 검토할 만합니다. 서로 다른 범위의 숫자를 비교하면 조건마다 서로 다른 진단이 필요하다는 점을 놓칩니다.</p>
+<h3>규칙 상태가 바뀌었는지 정상 파일로 대조합니다</h3>
+<p>기존 정상 TCP 표본을 두 방식으로 조회합니다. 첫 번째는 온전한 파일로 상태의 양방향을 봅니다. 두 번째는 원본 파일에서 프레임 32~43의 흐름을 나누어, 최초 SYN과 반대 방향 ACK가 그 범위 안에 있는지 비교합니다. 파일을 만드는 목적으로 네트워크 패킷을 전송할 필요 없이 현재 주어진 오프라인 파일로 실행합니다.</p>
+<p><a href="../assets/packet-analysis/day03-rule-lab/tcp-session-review.pcap">합성 TCP 상태 검증용 PCAP 다운로드</a></p>
+<pre tabindex="0"><code class="language-sh">tshark -n -r tcp-session-review.pcap -Y 'frame.number &gt;= 32 &amp;&amp; frame.number &lt;= 43' \
+  -T fields -e frame.number -e tcp.stream -e tcp.flags.syn \
+  -e tcp.flags.ack -e tcp.seq_raw -e tcp.ack_raw -e tcp.len
+</code></pre>
+<p>순서에서 32번은 SYN, 33번은 상대 방향 SYN-ACK, 34번은 ACK 역할을 합니다. 이후 35번과 38번은 같은 방향에서 나뉜 데이터입니다. 규칙이 상태를 요구하는 환경이라면 입력 범위에 앞부분이 있는지 적고, 앱 분석기 버퍼에서 문자열이 어느 경계로 제공되는지도 확인합니다. 세션 상태, 패킷에 있는 플래그, 스트림 재조립 상태는 서로 다른 의미입니다.</p>
+<h3>실무 문제 · 협상 데이터가 앞쪽에 있으면 어느 줄이 바뀝니까?</h3>
+<p>TCP Fast Open을 지원하는 연결에서도 실제 협상 및 데이터 조건이 맞았는지 확인합니다. SYN 플래그만 근거로 그 세그먼트의 데이터 길이를 일반 TCP 예처럼 항상 0으로 가정하지 않습니다. 기존 데이터에 TFO가 보인다면 그 시점에 데이터가 실제로 있었는지, 반대쪽의 응답과 후속 번호 진행, 앱 기록으로 처리 범위를 비교합니다. 규칙이 어느 시점의 연결 상태를 전제로 하는지와 센서가 받은 입력 범위도 따로 적습니다.</p>
+<p><strong>해설.</strong> 첫 SYN에 데이터가 없던 일반 대화와 데이터가 관측된 대화는 기대 시험표에서 다른 행으로 둡니다. 상태를 엄격히 요구하는 규칙과 논리적으로 다른 조건의 결과를 동일 입력에서 비교합니다. 예제는 상태를 판독하는 방어적 검증이며, 처리 결과를 추정할 때는 실제 앱 로그가 필요합니다.</p>
+</section>
+
+<section id="detailed-lab-2"><h2>같은 신호라도 관측 지역과 제품의 이름을 설정 표에 붙입니다</h2>
+<p>예시 룰의 SID와 rev가 같더라도 센서마다 입력 조건, 스트림 설정, 체크섬 처리, 큐가 다를 수 있습니다. 오프라인 사본으로 대조할 때 파일 이름뿐 아니라 해시, 사용한 설정과 규칙 버전, 로컬 결과, 중앙 결과에 연결되는 시간을 기록합니다. 규칙이 매치했는데 로그가 빠졌다면 이벤트 큐의 평가 후보와 실제로 로거가 남긴 수에서 처음 다른 값을 찾습니다. 감시 정책이 차단 판단에 어떤 영향이 있는지는 적용 모드와 정상 대조군을 별개로 확인합니다.</p>
+<p><strong>추가 문제.</strong> 중앙 로그 두 곳의 메시지와 시각이 같고 SID도 같습니다. 같은 경보로 집계할까요?<br />
+<strong>해설.</strong> 센서 이름, 흐름, 세부 레코드의 GID·SID·rev와 출처 ID를 비교합니다. 하나의 센서에서 수집이 복제됐을 수도 있고, 프록시 양쪽의 센서가 비슷한 조건을 관측했을 수도 있습니다. 그 차이는 경보 중복 제거의 키와 실제 조사 범위를 다르게 만듭니다.</p>
+</section>
+
+<section id="guided-reading-1"><h2>TCP 옵션과 상태의 시간 순서를 패킷에서 확인합니다</h2><p>상태를 요구하는 규칙이 보지 못한 조건을 구분하려면 전송 계층의 시간과 데이터 소비량을 계산해야 합니다. 정상 옵션 및 흐름의 설명을 앞의 분석 장부와 대응합니다.</p>
+<h3>모르는 옵션도 길이 검사를 생략할 이유는 아닙니다</h3>
+
+
+<p>헤더 끝이40인데 오프셋37의 옵션이 Length=8이라고 주장하면45까지 필요하므로 경계와 맞지 않습니다. EOL·NOP가 아닌데 Length가0이나1인 경우도 일반 Kind-Length 형식에 맞지 않아요. 저장이 잘려서 뒤 바이트가 없는 것인지, Data Offset을 잘못 읽었는지, 원본 값 자체가 모순인지 구분합니다.</p>
+
+<p>새로운 Kind라서 의미를 지원하지 못해도 형식이 유효하면 Length를 사용해 다음 항목을 찾는 것이 기본적인 해석 방향입니다. 모르는 항목을 한 바이트만 건너뛰고 이어 읽으면 값 바이트를 다음 Kind로 오인할 수 있습니다. 실제 종단과 센서의 옵션 처리 차이가 분석 불일치를 만들 수 있으므로 “내 도구가 표시하지 않았다”와 “송신자가 보내지 않았다”도 다릅니다.</p>
+
+<p>이상한 길이·중복 옵션은 조사할 단서지만 의도적인 회피 성공의 증명은 아닙니다. 원본 바이트·캡처 길이·분석기 버전·수집 위치를 먼저 보존하고, 필요하면 재현 가능한 별도 시험 환경에서 종단과 센서의 동작을 비교합니다. 본문은 그 실제 수용 시험을 했다고 주장하지 않습니다.</p>
+
+
+<h3>TSval과 TSecr는 어느 쪽 시계의 값인가요?</h3>
+
+
+<p>Timestamp 옵션은 Kind8·Length10, TSval4바이트와 TSecr4바이트입니다. TSval은 이번 송신자가 붙인 시계 값이고, TSecr는 상대에게서 받은 Timestamp를 정해진 규칙으로 되돌려주는 echo 값입니다. 두 필드가 같은 호스트의 현재 시각 두 개가 아니에요. 최초 SYN의 TSecr0도 상대의 부팅 시간이0초라는 뜻이 아닙니다.</p>
+
+<p>예를 들어 A가 자기 tick123450을 붙여 데이터를 보냈고, B가 그 값을 TSecr로 되돌렸다고 합시다. A가 응답을 받을 때 자신의 시계가123470이면 차이는20tick입니다. tick은 시계가 한 칸 증가하는 단위입니다. A의 한 tick이10ms라는 조건을 알고 있으면20×10=200ms라는 경과 시간을 얻습니다. 다른 호스트 B의 TSval을 A의123450에서 빼면 시계의 기준과 속도가 달라 계산이 성립하지 않습니다.</p>
+
+<p>분석자는 종종 호스트의 내부 시계 속도를 모릅니다. 같은 센서의 패킷 시각10.100초에 요청이 보이고10.160초에 대응하는 응답이 보였다면 관측 간격은0.060초=60ms입니다. 이것도 요청·응답 대응, 캡처 위치·방향·시간 정밀도, ACK 지연과 재전송 여부를 확인한 뒤 써야 합니다. TS echo 하나를 골라 모든 패킷이 독립적인 정확 RTT 표본이라고 하지 않습니다.</p>
+
+<p>Timestamp는 TCP의 RTT 측정과 재전송 타이머 조정에 도움을 주고 PAWS에도 사용됩니다. 버퍼 자동 조정이 연관될 수 있어도 Timestamp 자체가 “수신 버퍼 크기”를 담는 옵션은 아닙니다. 숫자의 용도를 혼동하지 않으면 윈도 문제와 시간 측정 문제를 분리할 수 있습니다.</p>
+
+
+<h3>오래된 세그먼트 구별과 부팅 시간 추정은 다릅니다</h3>
+
+
+<p>PAWS는 Protection Against Wrapped Sequences, 순서 번호 순환으로 오래된 세그먼트가 섞이는 상황을 줄이는 보호 방식입니다. TCP 데이터 번호는32비트라 계속 바이트를 보내면 한 바퀴 돌아 같은 값이 다시 나올 수 있어요. 오직 번호와 윈도만 보고 오래된 것을 새것으로 오인하는 위험에 Timestamp의 시간 순서 정보를 보탭니다.</p>
+
+<p>고유 TCP 데이터를 매초1000000000비트씩 보낸다는 단순 가정에서 번호 공간2의32승 바이트를 소비하는 시간은4294967296×8÷1000000000=34.359738368초입니다. 링크 헤더·정체를 무시한 예제이지만, 빠른 연결에서는 “32비트라 충분히 커서 절대 안 돈다”가 틀린 이유를 보여 줍니다. 실제 보호에는 연결 상태·Timestamp 최근값·유휴 시간·순환 비교 규칙도 함께 들어갑니다.</p>
+
+<p>Timestamp 값 역시32비트라1ms tick 조건이면4294967296ms, 즉 약49.71일에 한 바퀴 돕니다. 그래서 단순히 새 정수 값이 이전보다 작으면 무조건 위조라고 비교하지 않습니다. 같은 값이 여러 패킷에 반복될 수도 있고, 순환과 구현 조건이 있습니다. PAWS는 암호학적 인증이나 모든 재생 공격의 해결책이 아닙니다.</p>
+
+<p>RFC7323은 RTT 측정과 PAWS의 요구를 함께 고려해 tick당1ms~1초의 시계 범위를 설명합니다. 이것을 관측한 모든 숫자의 고정 단위라고 가정할 수는 없습니다. 또1ms 시계의 전체32비트 순환 약49.71일과, 순환 비교에서 부호 비트가 돌아오는 절반 기간 약24.86일은 다릅니다. 오래 유휴한 연결에서는 저장한 최근값의 노후화 조건도 필요하므로 숫자 크기 비교 하나로 PAWS 수용 여부를 재현하지 않습니다.</p>
+
+<p>교재의 “부팅 후 tick” 설명은 일부 구현을 이해하는 역사적 단서입니다. 현재 RFC7323은 연결마다 무작위 오프셋을 더하는 방식을 권고하며, 호스트별 tick 속도·가상화·중간 종단도 다를 수 있습니다. TSval을1000으로 나누어 정확한 가동 시간이라고 쓰지 마세요. 부팅 시각이나 OS를 확인하려면 자산·단말 기록이 필요합니다.</p>
+
+
+<h3>Fast Open은 시작 교환을 지우는 기능이 아닙니다</h3>
+
+
+<p>TFO(TCP Fast Open)는 연결 초기에 데이터를 처리하기 위해 기다리는 시간을 줄이려는 확장입니다. 일반 TCP의 세 단계 연결 시작을 없앤다는 뜻이 아닙니다. 조건이 맞으면 후속 연결의 SYN에 데이터와 쿠키를 넣고, 수신 측이 시작 교환 완료 전에 그 데이터를 처리할 수 있게 합니다. 줄일 수 있는 것은 최대 한 번의 왕복 대기이며 전체 패킷 수가 항상 정해진 만큼 줄어드는 보장은 아닙니다.</p>
+
+<p>보통 첫 연결에서 클라이언트가 쿠키를 요청하고 서버가 되돌린 값을 저장합니다. 다음 연결에서는 그 값을 제시하며 SYN에 데이터를 실을 수 있습니다. 쿠키는 서버가 검증할 불투명한 값입니다. 사용자 로그인 토큰이나 TLS 인증서가 아니며, 서버와 응용이 초기 데이터를 수용했다는 사실까지 쿠키 관측 하나로 증명하지 않습니다.</p>
+
+<figure class="diagram filter-wide"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 780 580" role="img" aria-labelledby="guided-1-fastopen-flow-tfo-svg-title guided-1-fastopen-flow-tfo-svg-desc"><title id="guided-1-fastopen-flow-tfo-svg-title">쿠키 요청 연결과후속FastOpen연결</title><desc id="guided-1-fastopen-flow-tfo-svg-desc">위첫연결은SYN쿠키요청,SYNACK쿠키응답,ACK이다. 아래후속연결은SYN쿠키및24바이트데이터,SYNACK가7025까지확인,마지막ACK이다. 시간은아래로진행하며주소는문서용이다.</desc><defs><marker id="guided-1-fastopen-flow-tfo-arrow" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#6de1c4"></path></marker></defs><text x="24" y="28">가상 예제 · 시간은 아래로 · 쿠키 수용 조건을 가정</text><text x="80" y="64">클라이언트 A</text><text x="555" y="64">서버 B</text><text class="svg-label" x="45" y="86">192.0.2.20</text><text class="svg-label" x="555" y="86">198.51.100.30</text><line x1="145" y1="105" x2="145" y2="525" stroke="#557b8e"></line><line x1="635" y1="105" x2="635" y2="525" stroke="#557b8e"></line><text class="svg-label" x="24" y="113">접속1</text><line x1="145" y1="145" x2="630" y2="145" stroke="#6de1c4" stroke-width="2" marker-end="url(#guided-1-fastopen-flow-tfo-arrow)"></line><text x="205" y="134">SYN · 포트54000→443 · 쿠키 요청</text><line x1="635" y1="205" x2="150" y2="205" stroke="#6de1c4" stroke-width="2" marker-end="url(#guided-1-fastopen-flow-tfo-arrow)"></line><text x="255" y="194">SYN/ACK · 쿠키8바이트</text><line x1="145" y1="265" x2="630" y2="265" stroke="#6de1c4" stroke-width="2" marker-end="url(#guided-1-fastopen-flow-tfo-arrow)"></line><text x="315" y="254">ACK · 시작 교환 완료</text><line x1="25" y1="300" x2="750" y2="300" stroke="#557b8e" stroke-dasharray="5 5"></line><text class="svg-label" x="24" y="327">접속2</text><line x1="145" y1="365" x2="630" y2="365" stroke="#6de1c4" stroke-width="2" marker-end="url(#guided-1-fastopen-flow-tfo-arrow)"></line><text x="180" y="351">SYN · 포트54001→443 · 쿠키+데이터24</text><text class="svg-label" x="240" y="386">SEQ7000 · 수용하면 끝다음7025</text><line x1="635" y1="435" x2="150" y2="435" stroke="#6de1c4" stroke-width="2" marker-end="url(#guided-1-fastopen-flow-tfo-arrow)"></line><text x="265" y="423">SYN/ACK · ACK7025</text><line x1="145" y1="495" x2="630" y2="495" stroke="#6de1c4" stroke-width="2" marker-end="url(#guided-1-fastopen-flow-tfo-arrow)"></line><text x="335" y="483">ACK</text><text class="svg-label" x="24" y="548">범례: 선=메시지 방향. 데이터 길이 단위=바이트. 두 연결의포트/SEQ를별도로추적합니다.</text><text class="svg-label" x="24" y="570">재전송·응답 데이터·종료는생략했습니다. 전체트래픽의고정패킷수를뜻하지않습니다.</text></svg><figcaption>상단과 하단은 서로 다른 연결입니다. 후속 SYN 데이터가 수용되는 조건을 설명하는 자체 흐름도이며, 실습 파일을 캡처한 그림이 아닙니다.</figcaption></figure>
+
+<p>일반 연결에서도 세 번째 ACK에 TLS ClientHello 같은 데이터를 함께 실을 수 있습니다. 따라서 “ACK와 데이터가 한 패킷”이라는 관측만으로 TFO라고 이름 붙이면 안 됩니다. SYN의 옵션·데이터, 쿠키 요청과 반환, 후속 ACK의 수용 범위를 같이 보세요. TCP의 TFO와 TLS의0-RTT 응용 데이터도 계층과 조건이 다른 기능입니다.</p>
+
+
+<h3>빈 쿠키 요청과8바이트 쿠키의 길이를 구분합니다</h3>
+
+
+<pre><code>쿠키 요청: 22 02
+Kind 0x22 = 34, Length 2 = Kind와Length만있음
+
+합성 쿠키 반환: 22 0a 11 22 33 44 55 66 77 88
+Length 0x0a = 10바이트 = 앞머리2 + 쿠키8
+합성 쿠키 값: 11 22 33 44 55 66 77 88</code></pre>
+
+<p>요청의 Length2는 “두 바이트짜리 쿠키”가 아닙니다. 옵션 앞머리만 있다는 뜻입니다. 반환 예제의 쿠키 바이트는 일반 숫자처럼 의미를 해독하는 필드가 아니라 서버가 나중에 확인할 값입니다. 이 예제는 단순한 설명용 상수이며 실제 보안 쿠키 생성 알고리즘이나 유효 토큰이 아닙니다.</p>
+
+<p>같은 값을 가진 후속 SYN을 보려면 흐름 식별도 분리합니다. 출발지·목적지 주소와 포트, 프로토콜의 조합인5튜플과 시작 시각·SYN·SEQ를 함께 추적하세요. 예제의54000→443과54001→443은 별도 연결로 설정했습니다. 실제 분석에서는 포트 재사용·NAT·프록시 때문에 포트 하나만 바뀌거나 같다는 사실로 전체 세션 문맥을 생략하지 않습니다.</p>
+
+<p>서버가 쿠키를 반환하지 않거나 나중에 유효하지 않다고 판단할 수도 있습니다. 쿠키 길이가 맞아도 서버의 내부 검증이 통과했다는 증거는 아니지요. 옵션 지원 여부, 후속 ACK, 응용/서버 로그를 단계별로 맞춥니다. 특정 날짜의 구현 지원을 모든 운영체제·서버에 일반화하지 않습니다.</p>
+
+
+<h3>SYN의1과 데이터24를 따로 더합니다</h3>
+
+
+<p>자체 후속 연결에서 A의 SYN SEQ를7000, SYN에 실은 TCP 데이터를24바이트로 정했습니다. SYN은 번호1을 소비하고 데이터도24를 소비하므로, 모두 수용한 B의 누적 ACK는7000+1+24=7025입니다. 데이터 구간은[7001,7025)입니다. TCP 옵션은 헤더에 있으므로 쿠키8바이트를 이 데이터 구간에 다시 더하지 않습니다.</p>
+
+<p>반대로 B가 SYN만 확인하고 초기 데이터를 수용하지 않았다면 ACK7001이 돌아올 수 있습니다. A는 정상 연결 시작을 마친 뒤 확인되지 않은 데이터를7001부터 다시 전송하는 흐름을 검토합니다. 이것을 무조건 새 공격이나 “서버가24바이트를 잃었다”고 부르지 마세요. 실제 수용 범위와 재시도·캡처 누락을 구분해야 합니다.</p>
+
+<p>서버의 SYN/ACK도 자기 쪽 SYN과 데이터가 있으면 독립적인 번호 공간을 사용합니다. A의24바이트를 B의 SEQ에도 똑같이 더하지 않습니다. Wireshark의 상대 번호와 저장된 실제 번호를 섞으면7001/7025가1/25처럼 보이는 차이를 설명할 수 없게 됩니다. 원시 필드와 도구 표시 방식을 먼저 맞추세요.</p>
+
+
+<h3>빠르게 시작했다는 것과 안전하게 한 번 처리했다는 것은 다릅니다</h3>
+
+
+<p>TFO는 재생·중복 수신 가능성을 응용이 감당할 수 있는지 검토해야 합니다. 어떤 요청이 올 때마다 서버 카운터를1씩 증가시키는 응용이라면, 같은 초기 요청이 예외 상황에서 다시 처리되는 것이 문제일 수 있어요. 쿠키가 있다는 이유만으로 “정확히한번” 의미가 생기지 않습니다. 실제 서비스에서는 응용의 중복 처리 방지와 프로토콜 적합성을 따로 설계해야 합니다.</p>
+
+<p>RFC7413은 실험적 규격이며 초기 데이터 재생을 허용할 수 없는 응용의 사용에 조건을 둡니다. 쿠키 수용·중간 장비 호환성·재전송·일반 TCP로의 폴백에 따라 이점이 달라집니다. “SYN 데이터를 보냈다”→“상대가 조기 수용했다”→“응용이 처리했다”→“처리가 성공했다”는 서로 다른 증거 단계입니다.</p>
+
+<p>현대의 웹이 언제나 객체마다 새 TCP 연결을 만든다고 가정하지도 마세요. 연결 재사용과 상위 프로토콜의 동작에 따라 초기 연결 최적화의 비중이 달라집니다. 여기서는 TCP에서 관측할 수 있는 조건을 다루며, 과거의 패킷 절약 예시를 오늘 모든 서비스의 고정 성능 결과로 옮기지 않습니다.</p>
+
+
+<p><a href="31-tcp-options.html">관련 강의 전체 보기</a></p></section>
+<section id="guided-reading-2"><h2>규칙 로드에서 경보 기록까지 정상 표본으로 비교합니다</h2><p>앞의 사례에서 어느 단계가 처음 달랐는지 확인하기 위해 셋째 날에 검산한 정상 UDP와 Snort 오프라인 자료를 사용합니다. 동일한 방식으로 연결 상태를 요구하는 TCP 실습을 검토할 수 있습니다.</p>
+<h3>패킷 입력에서 결과까지 네 단계로 봅니다</h3>
+
+<p><strong>IDS</strong>는 관측한 트래픽에서 조건에 맞는 사건을 찾는 침입 탐지 시스템입니다. 센서에 복제된 트래픽을 읽는 수동 배치에서는 경보와 기록을 남길 수 있습니다. <strong>IPS</strong>는 트래픽을 통과시키는 경로에 배치되고 엔진·입력 모듈·정책이 지원할 때 처리 여부에 관여합니다. 화면의 <code>alert</code> 항목을 차단 기록으로 읽으려면 실제 배치와 동작을 확인해야 합니다.</p>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="센서 입력에서 경보까지"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 720 204" style="display:block;min-width:640px;width:100%;height:auto" role="img" aria-labelledby="guided-2-pipeline-sensor-title guided-2-pipeline-sensor-desc"><title id="guided-2-pipeline-sensor-title">입력에서 경보까지 센서의 확인 순서</title><desc id="guided-2-pipeline-sensor-desc">입력, 헤더와 흐름 해석, 조건 평가, 경보와 패킷 기록을 순서대로 비교한다. 각 단계의 구성과 실패 원인이 다르다.</desc><defs><marker id="guided-2-pipeline-sensor-arrow" markerwidth="8" markerheight="8" refx="7" refy="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6ee7ce"></path></marker></defs><rect x="4" y="4" width="712" height="196" rx="14" fill="#101b2b" stroke="#36516b"></rect><g font-family="Pretendard,sans-serif" fill="#e8f2ff" font-size="15"><text x="24" y="35" font-size="20">무엇을 읽고, 어떻게 해석하고, 무엇을 남겼나요?</text><rect x="24" y="68" width="146" height="67" rx="9" fill="#20334d"></rect><text x="39" y="94">① 입력</text><text x="39" y="117">캡처 파일·센서</text><rect x="201" y="68" width="146" height="67" rx="9" fill="#20334d"></rect><text x="216" y="94">② 해석</text><text x="216" y="117">헤더·흐름·서비스</text><rect x="378" y="68" width="146" height="67" rx="9" fill="#173e3b"></rect><text x="393" y="94">③ 규칙 평가</text><text x="393" y="117">범위·옵션·정책</text><rect x="555" y="68" width="142" height="67" rx="9" fill="#173e3b"></rect><text x="570" y="94">④ 출력</text><text x="570" y="117">경보·진단·캡처</text><text x="24" y="169">화살표는 확인 순서 · 단계에 맞춰 누락이나 설정 차이를 조사</text></g><g stroke="#6ee7ce" stroke-width="2" marker-end="url(#guided-2-pipeline-sensor-arrow)"><path d="M174 101H193"></path><path d="M351 101H370"></path><path d="M528 101H547"></path></g></svg></div>
+
+<p>Snort의 입력 모듈을 설명할 때 <strong>DAQ</strong>라는 이름을 만납니다. DAQ는 엔진에 패킷을 전달하는 인터페이스 계층입니다. 예를 들어 <code>-r</code>로 저장 파일을 읽는 실습과, 운영 인터페이스의 복제 트래픽을 받는 배치는 출발점이 다릅니다. 캡처에 없는 방향이나 프레임 길이를 DAQ와 규칙이 복구할 수는 없습니다.</p>
+
+<p>다음은 링크·IP·전송 헤더를 식별하는 디코더와, 패킷을 연결 단위로 다루는 구성 요소입니다. IP 조각이나 TCP 세그먼트를 이어 읽고 응용 서비스를 식별하면, 검사기(<em>inspector</em>)가 HTTP 경로 등 구조화된 검사 영역을 규칙에 제공할 수 있습니다. 모든 패킷의 모든 응용 데이터를 같은 방법으로 읽는다고 생각하지 마세요. 서비스가 식별됐는지, 필요한 설정이 켜져 있는지, 그 시점의 평문을 볼 수 있는지가 중요합니다.</p>
+
+<h3>구성 파일은 어느 트래픽을 어떻게 볼지 정합니다</h3>
+
+<p>Snort 3의 대표 구성 파일은 <code>snort.lua</code>입니다. Lua는 구성에 쓰이는 언어이며 파일의 실제 경로는 배포 방법과 설치 위치마다 달라집니다. 기본 변수와 모듈 설정이 함께 제공되는 예제에서는 <code>snort_defaults.lua</code>를 불러오고, 자체 규칙과 정책을 별도로 관리할 수 있습니다. 교재의 고정 경로를 운영 환경의 실제 경로로 가정하지 마세요.</p>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="센서 설정 항목"><table><caption>센서 위치에 따라 확인할 구성</caption><thead><tr><th scope="col">항목</th><th scope="col">예시 질문</th><th scope="col">검증 자료</th></tr></thead><tbody>
+<tr><td>네트워크 변수</td><td><code>HOME_NET</code>이 이 센서에서 본 보호 대상 주소를 포함하나요?</td><td>센서 위치와 NAT 전후 주소, 승인된 자산 목록</td></tr>
+<tr><td>디코더·흐름·서비스 검사기</td><td>이 캡처에서 TCP 재조립과 HTTP 해석 조건이 충족되나요?</td><td>활성 구성, 프로토콜 해석 및 캡처 범위</td></tr>
+<tr><td>규칙과 분류</td><td>어느 파일의 어떤 규칙 개정이 로드됐나요?</td><td>설치 버전, 유효 구성, 규칙 목록과 식별자</td></tr>
+<tr><td>출력·이벤트 정책</td><td>일치가 어떤 로거로 가며 억제나 수집 제한은 있나요?</td><td>설정, 실행 진단, 로컬 출력·수집 서버 기록</td></tr>
+</tbody></table></div>
+
+<p>예를 들어 안쪽 센서에서는 <code>192.0.2.10</code>이 보이지만 바깥쪽 센서에서는 주소 변환 이후의 다른 값만 보일 수 있습니다. 두 센서가 같은 규칙 파일을 쓰더라도 입력 주소와 <code>HOME_NET</code>이 달라지면 대상 집합이 달라질 수 있습니다. 정책 변수가 업무 구역 이름과 같아도, 엔진이 실제로 어떤 주소 집합으로 평가하는지 구성을 확인하세요.</p>
+
+<p>설치 구성에 따라 기본값, 규칙 분류와 참조, 로깅, 이벤트 빈도 제어를 별도 파일로 포함할 수 있습니다. 공급 규칙 묶음을 가져온 뒤에도 대표 긍정·부정 샘플을 반복 점검하세요. 공급사 권고나 CVE 기록에서 보호 제품·서비스·공격 관측 범위를 읽고, 방어 규칙이 실제 센서에서 볼 수 있는 단서로 표현됐는지 검토합니다. 여기서 CVE는 공개 취약점에 부여되는 식별자입니다. 경보 제목에 CVE가 있어도 해당 시스템이 취약하거나 공격이 성공했다는 결론은 자산·패치·종단 자료가 필요합니다.</p>
+
+<h3>Snort와 Suricata는 같은 질문을 다른 구성으로 풉니다</h3>
+
+<p>예전 교재에서 Snort 2의 <em>preprocessor</em>라는 표현을 보더라도 Snort 3의 검사기 역할과 일대일로 대응시키지 마세요. Snort 3에서는 흐름과 서비스 식별을 바탕으로 연결에 필요한 검사기를 붙이는 구성이 쓰입니다. <strong>정규화</strong>는 검사 대상의 일정한 표현을 만드는 과정입니다. 예를 들어 구조화된 URI 검사 영역과 수집 파일의 원래 바이트는 서로 다를 수 있습니다. 출력에서 어느 대상을 봤는지 구분해야 규칙이 일치한 이유를 설명할 수 있습니다.</p>
+
+<p>Suricata도 탐지·프로토콜 분석과 구조화된 로그를 제공하는 별도의 엔진입니다. 두 엔진 사이에 비슷해 보이는 헤더와 옵션이 있지만 검사 영역의 이름, 서비스 식별, 구성 방식과 로깅은 버전별로 확인해야 합니다. Suricata의 EVE는 경보와 흐름, DNS·HTTP 등 서로 다른 이벤트를 JSON 레코드로 출력할 수 있습니다. Snort의 <code>alert_json</code>과 필드 이름이나 식별자가 같다고 가정하지 않습니다.</p>
+
+<p>패킷 탐지 규칙은 그 엔진의 지원 필드와 수집 범위에서 판단합니다. 하루 동안 여러 내부 단말이 같은 이름을 찾았는지 확인하려면 기간과 호스트 단위로 DNS·흐름·경보를 묶고, 단말 기록과 연결합니다. Zeek 같은 프로토콜 관측 도구의 로그나 중앙 분석 시스템은 이 작업의 다른 근거를 제공합니다. 규칙 하나에 여러 호스트와 시간대의 결론을 전부 맡기지 않습니다.</p>
+
+<h3>오프라인에서는 구성, 입력, 출력을 따로 확인합니다</h3>
+
+<p><a href="40-first-signature-test.html#build">1강의 정상 UDP 표본</a>과 자체 규칙 파일을 사용할 때의 Snort 3 명령 예시입니다. <code>practice.lua</code>는 설치본과 맞춰 준비한 오프라인 실습 구성이고 <code>local.rules</code>는 같은 폴더의 교육용 규칙 파일입니다. 이름만 입력해서 이 파일들이 자동 생성되지는 않습니다.</p>
+
+<pre tabindex="0"><code>snort -V
+snort -T -c practice.lua -R local.rules
+snort -c practice.lua -R local.rules -r signature-check.pcap -A alert_fast
+snort -c practice.lua -R local.rules -r signature-check.pcap -A alert_json</code></pre>
+
+<p><code>-V</code>는 버전 확인, <code>-T</code>는 설정 확인용 모드, <code>-c</code>는 구성 파일, <code>-R</code>은 추가 규칙 파일입니다. <code>-r</code>은 저장된 패킷 입력이고, <code>-A</code> 뒤에는 경보 출력 방식을 적습니다. <code>alert_fast</code>는 사람이 빠르게 읽을 수 있는 행, <code>alert_json</code>은 설정한 필드를 구조화해 처리하는 출력입니다. 아래 두 명령은 같은 입력을 서로 다른 출력 방식으로 비교하는 개별 실행입니다. 두 실행의 경보를 합해 고유 사건으로 세지 마세요.</p>
+
+<p>현재 제작사 안내에서 두 로거의 표준 출력 방식과 파일 설정을 구분합니다. 예를 들어 JSON을 파일에 남기려면 로거의 파일 설정을 확인합니다. 표준 출력에 실행 진단이 함께 보일 수 있으므로, 전체 콘솔을 곧바로 JSON 데이터로 간주하지 않습니다. 옛 출력 예에 나온 Unified2 같은 형식은 그 도구·버전과 함께 읽고, 현재 설치본이 제공하는 로거와 저장 형식을 확인하세요. 이 페이지의 Snort 명령은 제작사 문법을 대조한 예이며, 이 환경에서는 엔진을 실행하지 않았습니다.</p>
+
+<h3>경보의 식별자와 패킷으로 돌아가는 단서를 읽습니다</h3>
+
+<p>아래는 <code>alert_json</code>에서 쓸 수 있는 일부 필드의 의미를 설명하는 <strong>가상 기록</strong>입니다. 실제 출력의 필드 선택·순서와 시간 표기는 설정과 실행 파일에서 확인합니다.</p>
+
+<pre tabindex="0"><code>{"pkt_num":1,"proto":"UDP","src_ap":"192.0.2.10:53000","dst_ap":"198.51.100.20:5514","rule":"1:1000040:1","action":"allow"}
+{"pkt_num":5,"proto":"UDP","src_ap":"192.0.2.10:53000","dst_ap":"198.51.100.20:5514","rule":"1:1000040:1","action":"allow"}</code></pre>
+
+<p><code>pkt_num</code>은 그 실행에서 패킷을 찾아갈 단서입니다. 다른 파일의 프레임 번호와 자동으로 같다고 판단하지 마세요. <code>src_ap</code>와 <code>dst_ap</code>는 각각 출발·목적 주소와 포트입니다. <code>rule</code>의 세 값은 순서대로 생성기 ID, 규칙 ID, 개정 번호입니다. 위 예는 같은 규칙과 개정이 두 레코드에 걸린 상황을 설명합니다. 분류·우선순위·메시지도 규칙과 구성의 설명이며, 그 값 자체가 감염 확인을 뜻하지 않습니다.</p>
+
+<p>가상 행은 <strong>경보 2건, 고유 규칙 개정 1개, 고유 방향별 주소·포트 쌍 1개</strong>입니다. 이 숫자 어디에도 사용자 한 명이 공격했다거나 애플리케이션이 두 번 손상됐다는 근거는 없습니다. 실제 조사에서는 캡처와 로거의 시각·파일 식별자, 규칙 개정, 관련 패킷, 재조립 범위, 암호화와 수집 누락을 함께 확인합니다. 이어서 단말 프로세스·DNS·방화벽·서버 기록을 대조합니다.</p>
+
+<h3>실습 3.3 · Snort 구성 검사부터 경보 파일까지</h3>
+
+<p><a href="../assets/packet-analysis/day03-rule-lab/content-windows.pcap">UDP 실습 PCAP 다운로드</a></p>
+
+<p>Snort 3에서 아래 한 줄을 lab.rules로 저장합니다. 47030번 UDP 입력 중 MODE=를 포함한 패킷을 찾는 규칙입니다. 다음 명령에서 설정 경로를 설치 환경에 맞춥니다. 설정이 이미 이 파일을 포함한다면 한 번만 로드하세요.</p>
+
+<pre tabindex="0"><code>alert udp any any -&gt; any 47030 (msg:"Classroom mode"; content:"MODE="; sid:1003441; rev:1;)</code></pre>
+
+<pre tabindex="0"><code>SNORT_LUA=/path/to/snort.lua
+snort -V
+snort -c "$SNORT_LUA" -R ./lab.rules -T
+snort -q -c "$SNORT_LUA" -R ./lab.rules -r content-windows.pcap -A alert_fast</code></pre>
+
+<p>먼저 구성 검사의 종료 상태와 로드된 규칙 수를 읽으세요. 설치에 포함된 규칙도 있을 수 있어 전체 규칙 수는 환경마다 다릅니다. 설정 파일의 오타나 잘못된 규칙 경로가 있으면 첫 오류의 파일명과 줄을 찾아 사본에서 한 곳만 고친 뒤 -T를 다시 실행합니다.</p>
+
+<pre tabindex="0"><code>mkdir -p lab-logs
+snort --help-module alert_fast
+snort -q -c "$SNORT_LUA" -R ./lab.rules -r content-windows.pcap -A alert_fast -l ./lab-logs --lua 'alert_fast = { file = true }'</code></pre>
+
+<details><summary>콘솔과 파일에서 무엇을 대조하나요?</summary><p>새 출력 디렉터리의 alert_fast.txt에서 [1:1003441:1]을 찾습니다. 이 규칙의 예상 대상은 프레임 1~7입니다. 8번은 내용이 다르고 9번은 목적지 포트가 다릅니다. GID·SID·rev, 시각, UDP 주소·포트를 대조하고, 기존 파일에 누적된 줄과 다른 규칙의 출력을 분리하세요. -q는 시작 메시지를 줄이고 -l은 출력 위치를 지정합니다.</p></details>
+
+<p>바이너리 출력이 필요한 설치에서는 <code>snort --help-plugins</code>로 unified2 로거 제공 여부를 확인하고 설치된 전용 판독기로 이벤트와 패킷 레코드를 구분하세요. 경보 텍스트에는 전체 패킷이 없을 수 있으므로 원래 PCAP을 보관해 동일 흐름으로 돌아갑니다.</p>
+
+<p><a href="https://docs.snort.org/start/alert_logging">Snort 3 공식 경보 출력 안내</a></p>
+
+<h3>Unified2 이벤트에 들어 있는 패킷을 확인합니다</h3>
+
+<p>설치 환경에 unified2 로거와 u2spewfoo, u2boat가 있는 경우에 사용하는 추가 절차입니다. 빈 디렉터리에 바이너리 로그를 만든 뒤 출력된 실제 파일명을 INPUT에 넣으세요. 이벤트의 SID와 패킷 레코드의 이벤트 ID를 대조하고 추출한 PCAP에서 같은 주소와 문자열을 찾습니다.</p>
+
+<pre tabindex="0"><code>mkdir -p u2-out
+snort -c "$SNORT_LUA" -R ./lab.rules -r content-windows.pcap -A unified2 -l ./u2-out
+INPUT=/path/to/unified2.log.timestamp
+u2spewfoo "$INPUT"
+u2boat -t pcap "$INPUT" events.pcap
+tcpdump -nn -r events.pcap</code></pre>
+
+<p><a href="40-first-signature-test.html#day3-labs">셋째 날 워크북 실습 목차</a></p>
+<h3>복습 · 경보 유무를 어떻게 설명할까요?</h3>
+
+<p><strong>1. 구성 검사만 통과했습니다. 규칙의 탐지도 검증됐나요?</strong></p>
+<p>구성 검사와 대상 입력을 평가하는 실행은 별개입니다. 의도한 파일과 규칙 개정을 쓰고 긍정·부정 표본에서 실제 결과를 확인합니다.</p>
+
+<p><strong>2. 같은 규칙 개정의 두 행이면 고유 사건도 두 개인가요?</strong></p>
+<p>두 경보 행을 봤다는 뜻입니다. 패킷·흐름·대상·시각으로 묶는 기준을 정한 뒤 어떤 단위를 세는지 보고합니다.</p>
+
+<p><strong>3. 센서 위치만 바뀌면 왜 경보가 달라지나요?</strong></p>
+<p>수집 방향, NAT 전후 주소, 캡처 누락, 복호화 가시성이 달라질 수 있습니다. 같은 구성이라도 입력이 달라지면 평가 결과도 달라질 수 있습니다.</p>
+
+<p><strong>4. 출력이 비었습니다. 먼저 무엇을 확인하나요?</strong></p>
+<p>파일과 설정이 로드됐는지, 읽은 패킷 수와 오류가 어떤지, 규칙이 활성인지, 출력·억제 설정이 무엇인지 봅니다. 이후 원래 바이트에서 조건을 대조합니다.</p>
+
+<p><strong>5. 수동 센서의 경보를 차단 성공으로 보고할 수 있나요?</strong></p>
+<p>경보는 해당 규칙의 관측을 기록합니다. 실제 차단을 말하려면 인라인 경로·동작·정책과 처리 기록을 함께 확인합니다.</p>
+
+<p><strong>6. 규칙 제목이 악성 DNS라고 적혀 있습니다. 무엇을 검증하나요?</strong></p>
+<p>실제 규칙이 고른 쿼리나 응답의 필드와 방향을 읽고, 해결자 로그와 단말 행위를 대조합니다. 분류 문자열만으로 활동 목적이나 침해를 결론내리지 않습니다.</p>
+
+<p><a href="44-snort-sensor-alerts.html">관련 강의 전체 보기</a></p></section>
 <section id="review"><h2>복습과 바로 읽는 해설</h2><dl class="glossary">
 <dt>1. 송신 호스트에서 체크섬 오류를 봤습니다. 먼저 무엇을 확인하나요?</dt><dd>수집 위치와 오프로딩 설정을 확인한 뒤 가능하면 같은 흐름의 선로 또는 수신 측 사본과 비교합니다.</dd>
 <dt>2. 지연이 60ms라면 왕복 1회 감소의 이상적 절감은 얼마인가요?</dt><dd>60ms입니다. 서버 처리 시간, 경로, 협상 및 재전송 상태에 따라 총 소요 시간의 변화는 달라집니다.</dd>

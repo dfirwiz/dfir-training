@@ -135,7 +135,7 @@
       },
       "4": {
         "prior_chars": 9246,
-        "revised_chars": 20260
+        "revised_chars": 18675
       },
       "5": {
         "prior_chars": 8135,
@@ -155,7 +155,7 @@
       },
       "9": {
         "prior_chars": 8006,
-        "revised_chars": 18031
+        "revised_chars": 18859
       },
       "10": {
         "prior_chars": 7379,
@@ -168,15 +168,36 @@
       "12": {
         "prior_chars": 7818,
         "revised_chars": 21720
+      },
+      "13": {
+        "prior_chars": 7522,
+        "revised_chars": 19935
+      },
+      "14": {
+        "prior_chars": 7738,
+        "revised_chars": 20449
+      },
+      "15": {
+        "prior_chars": 7776,
+        "revised_chars": 21707
+      },
+      "16": {
+        "prior_chars": 7592,
+        "revised_chars": 24652
+      },
+      "17": {
+        "prior_chars": 7044,
+        "revised_chars": 23128
+      },
+      "18": {
+        "prior_chars": 8407,
+        "revised_chars": 20251
       }
     },
-    "remaining_day_lessons": [
-      13,
-      14,
-      15,
-      16,
-      17,
-      18
-    ]
+    "remaining_day_lessons": [],
+    "review": ".learning/reviews/day-four-depth-pass-20261203.md",
+    "median_chars": 20081,
+    "mean_chars_rounded": 20444,
+    "minimum_chars": 18202
   }
 }

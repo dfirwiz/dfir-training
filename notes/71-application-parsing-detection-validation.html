@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090e18"><meta name="description" content="HTTP 요청과 DHCP 레코드의 필드를 확인하고 대조 표본으로 검사 범위를 검증합니다."><title>넷째 날 16강 응용 필드와 탐지 결과 검증하기 | DFIR Training</title><link rel="canonical" href="https://dfirwiz.github.io/dfir-training/notes/71-application-parsing-detection-validation.html"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/notes.css?v=20261103-toc-all"></head><body><a class="skip" href="#content">본문으로 건너뛰기</a><header class="shell nav"><a class="brand" href="../index.html"><span class="mark">D</span>DFIR TRAINING</a><nav class="navlinks" aria-label="주요 메뉴"><a href="../index.html#courses">교육 과정</a><a href="../index.html#lesson">학습 노트</a></nav><a class="navbtn" href="../index.html#lesson">전체 목차 ↗</a></header><div class="note-layout"><aside class="course-sidebar"><details class="course-menu" open><summary>기초 네트워크 분석 · 전체 목차</summary><div class="course-days"><details class="course-day"><summary>첫째 날 · 기초 네트워크 분석</summary><ol><li><a href="01-why-packets.html"><span class="num">01</span><span>보안 장비가 있는데도 패킷을 공부하는 이유</span></a></li><li><a href="02-alert-triage.html"><span class="num">02</span><span>경고 이름보다 중요한 패킷의 맥락</span></a></li><li><a href="03-network-models.html"><span class="num">03</span><span>TCP/IP 계층과 캡슐화</span></a></li><li><a href="04-bits-and-bytes.html"><span class="num">04</span><span>비트와 바이트를 읽는 방법</span></a></li><li><a href="05-normal-traffic.html"><span class="num">05</span><span>정상 통신을 판단하는 기준</span></a></li><li><a href="06-wireshark-start.html"><span class="num">06</span><span>Wireshark로 패킷 읽기</span></a></li><li><a href="07-wireshark-analysis.html"><span class="num">07</span><span>Wireshark 통계로 조사 범위 정하기</span></a></li><li><a href="08-wireshark-streams.html"><span class="num">08</span><span>TCP 스트림과 HTTP 객체 분석</span></a></li><li><a href="09-link-layer.html"><span class="num">09</span><span>링크 계층과 이더넷</span></a></li><li><a href="10-arp.html"><span class="num">10</span><span>주소 해석과 ARP</span></a></li><li><a href="11-arp-defense.html"><span class="num">11</span><span>ARP 캐시 오염과 방어 검증</span></a></li><li><a href="12-ipv4-header.html"><span class="num">12</span><span>IPv4 헤더 읽기</span></a></li><li><a href="13-ipv4-analysis.html"><span class="num">13</span><span>IPv4 분석과 검증</span></a></li><li><a href="14-fragmentation.html"><span class="num">14</span><span>IPv4 단편화의 원리</span></a></li><li><a href="15-fragmentation-fields.html"><span class="num">15</span><span>단편의 길이와 오프셋 계산</span></a></li><li><a href="16-fragmentation-analysis.html"><span class="num">16</span><span>단편화 트래픽 분석</span></a></li><li><a href="17-vpn-fragmentation.html"><span class="num">17</span><span>VPN과 단편화 문제 해결</span></a></li><li><a href="18-shell-workflow.html"><span class="num">18</span><span>명령줄 분석 워크플로</span></a></li><li><a href="19-packet-streams.html"><span class="num">19</span><span>패킷 스트림과 검색 도구</span></a></li><li><a href="20-regex-review.html"><span class="num">20</span><span>정규표현식의 기초와 일치 범위</span></a></li><li><a href="21-regex-boundaries.html"><span class="num">21</span><span>정규표현식의 경계와 종합 복습</span></a></li><li><a href="22-day-one-practice.html"><span class="num">22</span><span>첫째 날 실습과 IPv6 분석</span></a></li></ol></details><details class="course-day"><summary>둘째 날 · 필터와 전송 프로토콜</summary><ol><li><a href="23-display-filter-basics.html"><span class="num">01</span><span>수많은 패킷 속에서 필요한 것만 찾기</span></a></li><li><a href="24-filter-evidence.html"><span class="num">02</span><span>필터를 만들고 사건의 증거를 묶는 방법</span></a></li><li><a href="25-bpf-offset-mask.html"><span class="num">03</span><span>BPF의 기준점과 비트 마스크</span></a></li><li><a href="26-bpf-three-tests.html"><span class="num">04</span><span>정확히 같음·모두 포함·하나라도 포함</span></a></li><li><a href="27-tcp-sequence-ack.html"><span class="num">05</span><span>TCP의 두 방향과 순서·확인 번호</span></a></li><li><a href="28-tcp-flags-handshake.html"><span class="num">06</span><span>TCP 플래그와 연결 시작을 읽는 순서</span></a></li><li><a href="29-tcp-close-retries.html"><span class="num">07</span><span>TCP 종료·재전송·수신 공백 분석</span></a></li><li><a href="30-tcp-length-window-checksum.html"><span class="num">08</span><span>TCP 길이·윈도·체크섬을 검산하기</span></a></li><li><a href="31-tcp-options.html"><span class="num">09</span><span>TCP 옵션으로 성능과 수신 범위를 이해하기</span></a></li><li><a href="32-tcp-response.html"><span class="num">10</span><span>같은 SYN에 다른 응답이 돌아오는 이유</span></a></li><li><a href="33-udp-traceroute.html"><span class="num">11</span><span>UDP 헤더와 경로 추적을 연결하기</span></a></li><li><a href="34-icmp-echo.html"><span class="num">12</span><span>ICMP Echo에서 요청과 응답을 맞추기</span></a></li><li><a href="35-icmp-errors.html"><span class="num">13</span><span>ICMP 오류 안의 원래 패킷 읽기</span></a></li><li><a href="36-ipv6-header-address.html"><span class="num">14</span><span>IPv6 주소·기본 헤더·확장 헤더 읽기</span></a></li><li><a href="37-ipv6-neighbor-router.html"><span class="num">15</span><span>IPv6 이웃과 라우터는 어떻게 찾을까요?</span></a></li><li><a href="38-day-two-investigation.html"><span class="num">16</span><span>둘째 날 종합: 패킷에서 서비스 지도로</span></a></li><li><a href="39-day-two-workbook.html"><span class="num">17</span><span>둘째 날 워크북: 네 실습의 판단 과정</span></a></li></ol></details><details class="course-day"><summary>셋째 날 · 시그니처 기반 탐지</summary><ol><li><a href="40-first-signature-test.html"><span class="num">01</span><span>탐지 규칙을 믿기 전에 패킷으로 검증하기</span></a></li><li><a href="41-capture-copy-checksums.html"><span class="num">02</span><span>저장된 캡처를 바꾸면 체크섬은 어떻게 달라질까요?</span></a></li><li><a href="42-wireshark-object-extraction.html"><span class="num">03</span><span>Wireshark에서 파일을 꺼내고 원본과 대조하기</span></a></li><li><a href="43-wireshark-incident-timeline.html"><span class="num">04</span><span>Wireshark에서 사건의 시간순서를 재구성하기</span></a></li><li><a href="44-snort-sensor-alerts.html"><span class="num">05</span><span>Snort 센서는 패킷을 어떻게 경보로 바꿀까요?</span></a></li><li><a href="45-snort-rule-anatomy.html"><span class="num">06</span><span>Snort 규칙의 머리말과 검사 조건 읽기</span></a></li><li><a href="46-snort-content-search.html"><span class="num">07</span><span>Snort에서 콘텐츠 검색 범위를 바이트로 읽기</span></a></li><li><a href="47-snort-stream-alert-validation.html"><span class="num">08</span><span>TCP 재조립과 Snort 경보를 검증하기</span></a></li><li><a href="48-http-message-detection.html"><span class="num">09</span><span>HTTP/1.1 요청과 응답에서 탐지 조건 찾기</span></a></li><li><a href="49-http2-http3-visibility.html"><span class="num">10</span><span>HTTP/2와 HTTP/3의 스트림은 어디까지 보일까요?</span></a></li><li><a href="50-dns-resolution-wire-format.html"><span class="num">11</span><span>DNS 응답을 수집 위치와 바이트로 읽기</span></a></li><li><a href="51-dns-transport-byte-test.html"><span class="num">12</span><span>DNS 수송과 잘림 표시를 검증하기</span></a></li><li><a href="52-alert-log-triage.html"><span class="num">13</span><span>경보 로그를 집계하고 조사 순서를 정하기</span></a></li><li><a href="53-capture-protocol-research.html"><span class="num">14</span><span>저장된 캡처에서 연결과 프로토콜 확인하기</span></a></li><li><a href="54-smb-share-trace.html"><span class="num">15</span><span>SMB 공유에서 요청과 응답 짝짓기</span></a></li><li><a href="55-rpc-endpoint-correlation.html"><span class="num">16</span><span>RPC 매핑과 후속 호출을 하나의 흐름으로 읽기</span></a></li></ol></details><details class="course-day"><summary>넷째 날 · 이상 징후와 행동 분석</summary><ol><li><a href="56-ids-ips-placement.html"><span class="num">01</span><span>IDS와 IPS를 어디에 배치할까요?</span></a></li><li><a href="57-tap-span-traffic-collection.html"><span class="num">02</span><span>TAP과 스위치 미러로 양방향 트래픽 모으기</span></a></li><li><a href="58-full-packet-capture-retention.html"><span class="num">03</span><span>대용량 패킷을 보존하고 필요한 흐름 찾기</span></a></li><li><a href="59-tls-starttls-observation.html"><span class="num">04</span><span>TLS 연결과 STARTTLS 전환 해석하기</span></a></li><li><a href="60-tls-inspection-governance.html"><span class="num">05</span><span>TLS 복호화 프록시와 가시성 선택하기</span></a></li><li><a href="61-zeek-event-cluster-architecture.html"><span class="num">06</span><span>Zeek의 이벤트와 클러스터 구조 이해하기</span></a></li><li><a href="62-zeek-logs-uid-pivot.html"><span class="num">07</span><span>Zeek 로그와 UID로 조사 흐름 연결하기</span></a></li><li><a href="63-zeek-site-policy-signatures.html"><span class="num">08</span><span>Zeek 사이트 정책과 시그니처 검증하기</span></a></li><li><a href="64-zeek-event-driven-scripting.html"><span class="num">09</span><span>Zeek 이벤트 기반 스크립팅 시작하기</span></a></li><li><a href="65-behavior-chain-threat-model.html"><span class="num">10</span><span>행동 연쇄로 위협 모델 만들기</span></a></li><li><a href="66-zeek-stateful-correlation.html"><span class="num">11</span><span>Zeek 상태로 행동 연쇄 이어 붙이기</span></a></li><li><a href="67-behavior-baseline-stream-monitoring.html"><span class="num">12</span><span>행위 기준선과 진행 중인 흐름 관찰하기</span></a></li><li><a href="68-spicy-custom-protocol-analysis.html"><span class="num">13</span><span>Spicy로 낯선 프로토콜 구조화하기</span></a></li><li><a href="69-sensor-endpoint-reassembly.html"><span class="num">14</span><span>센서와 종단의 재조립 차이 검증하기</span></a></li><li><a href="70-tcp-state-alert-validation.html"><span class="num">15</span><span>TCP 상태와 경보 누락 검증하기</span></a></li><li><a href="71-application-parsing-detection-validation.html" aria-current="page"><span class="num">16</span><span>응용 필드와 탐지 결과 검증하기</span></a></li><li><a href="72-target-aware-inspection.html"><span class="num">17</span><span>종단에 맞춰 패킷 재조립 검증하기</span></a></li><li><a href="73-zeek-investigation-capstone.html"><span class="num">18</span><span>Zeek 로그 상관분석 종합 실습</span></a></li></ol></details></div></details></aside><main class="note" id="content"><p class="breadcrumb"><a href="../index.html#courses">네트워크 트래픽 분석과 위협 탐지</a> / 기초</p><header class="note-header"><div class="eyebrow">DAY 04 / LESSON 16</div><h1>넷째 날 16강 · 응용 필드와 탐지 결과 검증하기</h1><p class="description">HTTP 요청과 DHCP 레코드의 필드를 확인하고 대조 표본으로 검사 범위를 검증합니다.</p><div class="meta"><span>넷째 날 16강</span><span>약 80분</span><span>업데이트 2026-12-03</span></div></header><nav class="toc" aria-label="이 노트의 목차"><strong>이 노트에서 배우는 내용</strong><ul class="toc-list" role="list"><li><a href="#context">1. 검색 전에 어느 필드의 어떤 값을 읽는지 정합니다</a></li><li><a href="#dhcp">2. DHCP에서는 옵션의 역할과 수신 프로그램을 함께 봅니다</a></li><li><a href="#http">3. HTTP의 경로·헤더·본문마다 관찰 범위가 다릅니다</a></li><li><a href="#offline">4. 정상 표본으로 표현과 결과를 짝지어 봅니다</a></li><li><a href="#operations">5. 주말이나 트래픽 급증 구간에서도 확인할 근거를 남깁니다</a></li><li><a href="#case-study">그 문자열이 어느 필드에 있었는지 찾습니다</a></li><li><a href="#practice">DHCP 옵션에서 설정 정보와 실제 단말 행동을 연결합니다</a></li><li><a href="#advanced-practice">표식의 위치와 분석 목적을 바꿔 회귀 시험을 만듭니다</a></li><li><a href="#practice-4">DHCP 문서의 옵션과 패킷의 길이 경계를 비교합니다</a></li><li><a href="#review">복습과 바로 읽는 해설</a></li><li><a href="#sources">공식 자료와 확인일</a></li></ul></nav><div class="callout"><span class="label">학습 범위</span><p>넷째 날 16강에서는 DHCP 옵션, HTTP 요청과 응답, 메일 첨부를 예로 듭니다. 같은 데이터라도 화면에 표시된 문자열, 센서가 검사한 필드, 종단 프로그램이 처리한 값이 달라질 수 있습니다. 정상 합성 표본으로 보고서에 어떤 근거를 남길지 연습합니다.</p></div>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090e18"><meta name="description" content="HTTP 요청과 DHCP 레코드의 필드를 확인하고 대조 표본으로 검사 범위를 검증합니다."><title>넷째 날 16강 응용 필드와 탐지 결과 검증하기 | DFIR Training</title><link rel="canonical" href="https://dfirwiz.github.io/dfir-training/notes/71-application-parsing-detection-validation.html"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/notes.css?v=20261103-toc-all"></head><body><a class="skip" href="#content">본문으로 건너뛰기</a><header class="shell nav"><a class="brand" href="../index.html"><span class="mark">D</span>DFIR TRAINING</a><nav class="navlinks" aria-label="주요 메뉴"><a href="../index.html#courses">교육 과정</a><a href="../index.html#lesson">학습 노트</a></nav><a class="navbtn" href="../index.html#lesson">전체 목차 ↗</a></header><div class="note-layout"><aside class="course-sidebar"><details class="course-menu" open><summary>기초 네트워크 분석 · 전체 목차</summary><div class="course-days"><details class="course-day"><summary>첫째 날 · 기초 네트워크 분석</summary><ol><li><a href="01-why-packets.html"><span class="num">01</span><span>보안 장비가 있는데도 패킷을 공부하는 이유</span></a></li><li><a href="02-alert-triage.html"><span class="num">02</span><span>경고 이름보다 중요한 패킷의 맥락</span></a></li><li><a href="03-network-models.html"><span class="num">03</span><span>TCP/IP 계층과 캡슐화</span></a></li><li><a href="04-bits-and-bytes.html"><span class="num">04</span><span>비트와 바이트를 읽는 방법</span></a></li><li><a href="05-normal-traffic.html"><span class="num">05</span><span>정상 통신을 판단하는 기준</span></a></li><li><a href="06-wireshark-start.html"><span class="num">06</span><span>Wireshark로 패킷 읽기</span></a></li><li><a href="07-wireshark-analysis.html"><span class="num">07</span><span>Wireshark 통계로 조사 범위 정하기</span></a></li><li><a href="08-wireshark-streams.html"><span class="num">08</span><span>TCP 스트림과 HTTP 객체 분석</span></a></li><li><a href="09-link-layer.html"><span class="num">09</span><span>링크 계층과 이더넷</span></a></li><li><a href="10-arp.html"><span class="num">10</span><span>주소 해석과 ARP</span></a></li><li><a href="11-arp-defense.html"><span class="num">11</span><span>ARP 캐시 오염과 방어 검증</span></a></li><li><a href="12-ipv4-header.html"><span class="num">12</span><span>IPv4 헤더 읽기</span></a></li><li><a href="13-ipv4-analysis.html"><span class="num">13</span><span>IPv4 분석과 검증</span></a></li><li><a href="14-fragmentation.html"><span class="num">14</span><span>IPv4 단편화의 원리</span></a></li><li><a href="15-fragmentation-fields.html"><span class="num">15</span><span>단편의 길이와 오프셋 계산</span></a></li><li><a href="16-fragmentation-analysis.html"><span class="num">16</span><span>단편화 트래픽 분석</span></a></li><li><a href="17-vpn-fragmentation.html"><span class="num">17</span><span>VPN과 단편화 문제 해결</span></a></li><li><a href="18-shell-workflow.html"><span class="num">18</span><span>명령줄 분석 워크플로</span></a></li><li><a href="19-packet-streams.html"><span class="num">19</span><span>패킷 스트림과 검색 도구</span></a></li><li><a href="20-regex-review.html"><span class="num">20</span><span>정규표현식의 기초와 일치 범위</span></a></li><li><a href="21-regex-boundaries.html"><span class="num">21</span><span>정규표현식의 경계와 종합 복습</span></a></li><li><a href="22-day-one-practice.html"><span class="num">22</span><span>첫째 날 실습과 IPv6 분석</span></a></li></ol></details><details class="course-day"><summary>둘째 날 · 필터와 전송 프로토콜</summary><ol><li><a href="23-display-filter-basics.html"><span class="num">01</span><span>수많은 패킷 속에서 필요한 것만 찾기</span></a></li><li><a href="24-filter-evidence.html"><span class="num">02</span><span>필터를 만들고 사건의 증거를 묶는 방법</span></a></li><li><a href="25-bpf-offset-mask.html"><span class="num">03</span><span>BPF의 기준점과 비트 마스크</span></a></li><li><a href="26-bpf-three-tests.html"><span class="num">04</span><span>정확히 같음·모두 포함·하나라도 포함</span></a></li><li><a href="27-tcp-sequence-ack.html"><span class="num">05</span><span>TCP의 두 방향과 순서·확인 번호</span></a></li><li><a href="28-tcp-flags-handshake.html"><span class="num">06</span><span>TCP 플래그와 연결 시작을 읽는 순서</span></a></li><li><a href="29-tcp-close-retries.html"><span class="num">07</span><span>TCP 종료·재전송·수신 공백 분석</span></a></li><li><a href="30-tcp-length-window-checksum.html"><span class="num">08</span><span>TCP 길이·윈도·체크섬을 검산하기</span></a></li><li><a href="31-tcp-options.html"><span class="num">09</span><span>TCP 옵션으로 성능과 수신 범위를 이해하기</span></a></li><li><a href="32-tcp-response.html"><span class="num">10</span><span>같은 SYN에 다른 응답이 돌아오는 이유</span></a></li><li><a href="33-udp-traceroute.html"><span class="num">11</span><span>UDP 헤더와 경로 추적을 연결하기</span></a></li><li><a href="34-icmp-echo.html"><span class="num">12</span><span>ICMP Echo에서 요청과 응답을 맞추기</span></a></li><li><a href="35-icmp-errors.html"><span class="num">13</span><span>ICMP 오류 안의 원래 패킷 읽기</span></a></li><li><a href="36-ipv6-header-address.html"><span class="num">14</span><span>IPv6 주소·기본 헤더·확장 헤더 읽기</span></a></li><li><a href="37-ipv6-neighbor-router.html"><span class="num">15</span><span>IPv6 이웃과 라우터는 어떻게 찾을까요?</span></a></li><li><a href="38-day-two-investigation.html"><span class="num">16</span><span>둘째 날 종합: 패킷에서 서비스 지도로</span></a></li><li><a href="39-day-two-workbook.html"><span class="num">17</span><span>둘째 날 워크북: 네 실습의 판단 과정</span></a></li></ol></details><details class="course-day"><summary>셋째 날 · 시그니처 기반 탐지</summary><ol><li><a href="40-first-signature-test.html"><span class="num">01</span><span>탐지 규칙을 믿기 전에 패킷으로 검증하기</span></a></li><li><a href="41-capture-copy-checksums.html"><span class="num">02</span><span>저장된 캡처를 바꾸면 체크섬은 어떻게 달라질까요?</span></a></li><li><a href="42-wireshark-object-extraction.html"><span class="num">03</span><span>Wireshark에서 파일을 꺼내고 원본과 대조하기</span></a></li><li><a href="43-wireshark-incident-timeline.html"><span class="num">04</span><span>Wireshark에서 사건의 시간순서를 재구성하기</span></a></li><li><a href="44-snort-sensor-alerts.html"><span class="num">05</span><span>Snort 센서는 패킷을 어떻게 경보로 바꿀까요?</span></a></li><li><a href="45-snort-rule-anatomy.html"><span class="num">06</span><span>Snort 규칙의 머리말과 검사 조건 읽기</span></a></li><li><a href="46-snort-content-search.html"><span class="num">07</span><span>Snort에서 콘텐츠 검색 범위를 바이트로 읽기</span></a></li><li><a href="47-snort-stream-alert-validation.html"><span class="num">08</span><span>TCP 재조립과 Snort 경보를 검증하기</span></a></li><li><a href="48-http-message-detection.html"><span class="num">09</span><span>HTTP/1.1 요청과 응답에서 탐지 조건 찾기</span></a></li><li><a href="49-http2-http3-visibility.html"><span class="num">10</span><span>HTTP/2와 HTTP/3의 스트림은 어디까지 보일까요?</span></a></li><li><a href="50-dns-resolution-wire-format.html"><span class="num">11</span><span>DNS 응답을 수집 위치와 바이트로 읽기</span></a></li><li><a href="51-dns-transport-byte-test.html"><span class="num">12</span><span>DNS 수송과 잘림 표시를 검증하기</span></a></li><li><a href="52-alert-log-triage.html"><span class="num">13</span><span>경보 로그를 집계하고 조사 순서를 정하기</span></a></li><li><a href="53-capture-protocol-research.html"><span class="num">14</span><span>저장된 캡처에서 연결과 프로토콜 확인하기</span></a></li><li><a href="54-smb-share-trace.html"><span class="num">15</span><span>SMB 공유에서 요청과 응답 짝짓기</span></a></li><li><a href="55-rpc-endpoint-correlation.html"><span class="num">16</span><span>RPC 매핑과 후속 호출을 하나의 흐름으로 읽기</span></a></li></ol></details><details class="course-day"><summary>넷째 날 · 이상 징후와 행동 분석</summary><ol><li><a href="56-ids-ips-placement.html"><span class="num">01</span><span>IDS와 IPS를 어디에 배치할까요?</span></a></li><li><a href="57-tap-span-traffic-collection.html"><span class="num">02</span><span>TAP과 스위치 미러로 양방향 트래픽 모으기</span></a></li><li><a href="58-full-packet-capture-retention.html"><span class="num">03</span><span>대용량 패킷을 보존하고 필요한 흐름 찾기</span></a></li><li><a href="59-tls-starttls-observation.html"><span class="num">04</span><span>TLS 연결과 STARTTLS 전환 해석하기</span></a></li><li><a href="60-tls-inspection-governance.html"><span class="num">05</span><span>TLS 복호화 프록시와 가시성 선택하기</span></a></li><li><a href="61-zeek-event-cluster-architecture.html"><span class="num">06</span><span>Zeek의 이벤트와 클러스터 구조 이해하기</span></a></li><li><a href="62-zeek-logs-uid-pivot.html"><span class="num">07</span><span>Zeek 로그와 UID로 조사 흐름 연결하기</span></a></li><li><a href="63-zeek-site-policy-signatures.html"><span class="num">08</span><span>Zeek 사이트 정책과 시그니처 검증하기</span></a></li><li><a href="64-zeek-event-driven-scripting.html"><span class="num">09</span><span>Zeek 이벤트 기반 스크립팅 시작하기</span></a></li><li><a href="65-behavior-chain-threat-model.html"><span class="num">10</span><span>행동 연쇄로 위협 모델 만들기</span></a></li><li><a href="66-zeek-stateful-correlation.html"><span class="num">11</span><span>Zeek 상태로 행동 연쇄 이어 붙이기</span></a></li><li><a href="67-behavior-baseline-stream-monitoring.html"><span class="num">12</span><span>행위 기준선과 진행 중인 흐름 관찰하기</span></a></li><li><a href="68-spicy-custom-protocol-analysis.html"><span class="num">13</span><span>Spicy로 낯선 프로토콜 구조화하기</span></a></li><li><a href="69-sensor-endpoint-reassembly.html"><span class="num">14</span><span>센서와 종단의 재조립 차이 검증하기</span></a></li><li><a href="70-tcp-state-alert-validation.html"><span class="num">15</span><span>TCP 상태와 경보 누락 검증하기</span></a></li><li><a href="71-application-parsing-detection-validation.html" aria-current="page"><span class="num">16</span><span>응용 필드와 탐지 결과 검증하기</span></a></li><li><a href="72-target-aware-inspection.html"><span class="num">17</span><span>종단에 맞춰 패킷 재조립 검증하기</span></a></li><li><a href="73-zeek-investigation-capstone.html"><span class="num">18</span><span>Zeek 로그 상관분석 종합 실습</span></a></li></ol></details></div></details></aside><main class="note" id="content"><p class="breadcrumb"><a href="../index.html#courses">네트워크 트래픽 분석과 위협 탐지</a> / 기초</p><header class="note-header"><div class="eyebrow">DAY 04 / LESSON 16</div><h1>넷째 날 16강 · 응용 필드와 탐지 결과 검증하기</h1><p class="description">HTTP 요청과 DHCP 레코드의 필드를 확인하고 대조 표본으로 검사 범위를 검증합니다.</p><div class="meta"><span>넷째 날 16강</span><span>약 105분</span><span>업데이트 2026-12-03</span></div></header><nav class="toc" aria-label="이 노트의 목차"><strong>이 노트에서 배우는 내용</strong><ul class="toc-list" role="list"><li><a href="#context">1. 검색 전에 어느 필드의 어떤 값을 읽는지 정합니다</a></li><li><a href="#dhcp">2. DHCP에서는 옵션의 역할과 수신 프로그램을 함께 봅니다</a></li><li><a href="#http">3. HTTP의 경로·헤더·본문마다 관찰 범위가 다릅니다</a></li><li><a href="#offline">4. 정상 표본으로 표현과 결과를 짝지어 봅니다</a></li><li><a href="#operations">5. 주말이나 트래픽 급증 구간에서도 확인할 근거를 남깁니다</a></li><li><a href="#case-study">그 문자열이 어느 필드에 있었는지 찾습니다</a></li><li><a href="#practice">DHCP 옵션에서 설정 정보와 실제 단말 행동을 연결합니다</a></li><li><a href="#advanced-practice">표식의 위치와 분석 목적을 바꿔 회귀 시험을 만듭니다</a></li><li><a href="#practice-4">DHCP 문서의 옵션과 패킷의 길이 경계를 비교합니다</a></li><li><a href="#detailed-lab">키워드 하나를 세 위치에 놓고 어떤 것이 같은 사건인지 판단합니다</a></li><li><a href="#detailed-lab-2">DHCP에서는 전송한 설정과 단말의 실제 적용을 분리합니다</a></li><li><a href="#detailed-lab-3">HTTP 메시지와 URI를 직접 읽는 대조 연습</a></li><li><a href="#detailed-lab-4">DHCP에서 옵션을 읽고 적용 범위를 좁히는 대조 연습</a></li><li><a href="#review">복습과 바로 읽는 해설</a></li><li><a href="#sources">공식 자료와 확인일</a></li></ul></nav><div class="callout"><span class="label">학습 범위</span><p>넷째 날 16강에서는 DHCP 옵션, HTTP 요청과 응답, 메일 첨부를 예로 듭니다. 같은 데이터라도 화면에 표시된 문자열, 센서가 검사한 필드, 종단 프로그램이 처리한 값이 달라질 수 있습니다. 정상 합성 표본으로 보고서에 어떤 근거를 남길지 연습합니다.</p></div>
 
 <section id="context"><h2>1. 검색 전에 어느 필드의 어떤 값을 읽는지 정합니다</h2>
 <p>메일 담당자는 의심 첨부가 들어왔다고 하고, 네트워크 담당자는 같은 시간에 경보가 없었다고 합니다. 무엇부터 맞춰야 할까요? 먼저 둘 다 같은 메시지와 같은 표현을 읽었는지 확인합니다. 우편 봉투에 적힌 주소, 상자에 붙은 라벨, 안에 들어 있는 설명서의 단어는 서로 다른 정보입니다. 네트워크에서도 주소·경로·옵션·본문은 역할이 다릅니다. 다만 소포에 비해 네트워크 데이터는 분할·압축·인코딩되거나, 암호화 뒤에 숨을 수 있습니다.</p>
@@ -132,6 +132,355 @@
 <p>DHCP 옵션은 코드·길이·값의 순서로 해석되는 경우가 일반적입니다. DHCP 패킷을 조사할 때는 해당 코드가 의미하는 옵션명과 실제 길이, 주소나 문자열의 유형을 각각 확인합니다. 예제에서 DNS 서버 옵션의 길이가 8이라면 IPv4 주소 두 개가 들어갈 공간입니다. 그 길이에 따라 각 4바이트를 읽고 주소가 실제 승인된 리졸버 두 개와 같은지 대조합니다. 옵션 하나가 보인다는 사실로 그것을 수락한 앱과 현재 운영 설정을 확정하지 않습니다.</p>
 <p>장애 원인이 DHCP인지 조사할 때는 단말이 직접 설정한 DNS, 정책이 배포한 별도 리졸버, 이전 임대의 유효 시간도 함께 봅니다. 예를 들어 ACK에 정상 리졸버 S1이 있는데 실제 단말이 S2에 DNS를 전송했다면 당시 시스템 리졸버 설정과 앱의 별도 DNS 사용을 확인합니다. 시험 자료에 ACK가 없으면 Offer를 실제 적용한 설정으로 기록할 수 없습니다. 옵션 분석 시 릴레이 방향과 DHCP 서버의 주소·서버 식별자도 대조하세요.</p>
 <p><strong>검증 연습.</strong> 정상 Offer 두 건과 ACK 한 건을 요약하는 장부를 만들고, 같은 트랜잭션 ID를 썼는지 확인합니다. 서버가 한 곳이면 모든 주소를 한 서버의 답으로 묶기 쉬운데, 같은 링크의 다른 활성 서버나 릴레이가 있으면 응답 방향이 달라집니다. 승인 목록, 실제 수신 단말의 정책, 이후 DNS 트래픽을 대조해 수신한 설정이 행동으로 이어졌는지 판단합니다.</p>
+</section>
+
+<section id="detailed-lab"><h2>키워드 하나를 세 위치에 놓고 어떤 것이 같은 사건인지 판단합니다</h2>
+<p>운영팀에서 “업로드에 관련된 요청이 있느냐”고 물었습니다. 이 질문에서 <code>upload</code>가 패킷 사이에 존재하는지와, 승인된 업로드 경로가 실제로 호출됐는지는 다른 조건입니다. 업무팀과 문맥을 맞춰, 메서드·요청 URI와 응답의 상태, 인증과 소유권을 같이 읽을 계획을 세웁니다. 요청의 마지막에 자유 입력 본문이 붙을 수 있고 메모에 같은 단어를 적어도 본문에 나타납니다. 서버가 기능을 설명하면 응답에도 보일 수 있습니다.</p>
+<p><a href="../assets/packet-analysis/day03-workbook/web-mail.pcap">HTTP와 SMTP 정상 실습 캡처 다운로드</a></p>
+<p>다음 세 번의 조회 순서를 사용합니다. 먼저 TCP와 관련 포트에서 흐름을 찾습니다. 다음으로 HTTP로 해석되는 요청과 응답의 필드를 읽습니다. 세 번째로 원본 대화에서 위치를 확인합니다. 한 조회에서 가장 먼저 알려고 하는 것은 “URI와 본문 중 어디에서 발견됐는가?”입니다.</p>
+<pre tabindex="0"><code class="language-sh">tshark -n -r web-mail.pcap -Y 'tcp.port == 80' -T fields \
+  -e frame.number -e tcp.stream -e tcp.len
+tshark -n -r web-mail.pcap -Y 'http.request || http.response' -T fields \
+  -e frame.number -e tcp.stream -e http.request.method \
+  -e http.request.uri -e http.response.code
+</code></pre>
+<div class="table-wrap" tabindex="0" role="region" aria-label="사례 비교"><table>
+<thead>
+<tr>
+<th>프레임</th>
+<th>메서드 또는 코드</th>
+<th>위치</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>GET</td>
+<td>/images/check.png</td>
+<td>문서 이미지 요청</td>
+</tr>
+<tr>
+<td>6</td>
+<td>200</td>
+<td>이미지 응답의 시작줄</td>
+<td>위 요청의 서버 결과</td>
+</tr>
+<tr>
+<td>14</td>
+<td>POST</td>
+<td>/Upload/check</td>
+<td>업로드 경로 후보</td>
+</tr>
+<tr>
+<td>16</td>
+<td>201</td>
+<td>응답 시작줄</td>
+<td>해당 요청 처리 결과</td>
+</tr>
+<tr>
+<td>24</td>
+<td>POST</td>
+<td>/notes, 본문에 upload</td>
+<td>동일 문자열, 경로는 다름</td>
+</tr>
+<tr>
+<td>26</td>
+<td>200</td>
+<td>응답 본문에 upload noted</td>
+<td>서버의 응답 방향 문자열</td>
+</tr>
+</tbody>
+</table></div>
+<p>14번에서 URI를 먼저 읽고, 같은 세션의 16번을 찾습니다. POST라는 메서드 하나만으로 응용의 실제 작업이나 전달 내용이 특정 업무 데이터인지 확정하기는 어렵습니다. 이전 강의에서 같이 사용한 룰이 URI를 평가한다면, 같은 문자열이 본문(24번)이나 응답(26번)에 있어도 기대 경보가 달라집니다. 이 점검은 정상적인 업무 예제가 분석 목표에 맞는지 확인합니다.</p>
+<h3>안쪽 요청이 해석되지 않으면 어디서 확인합니까?</h3>
+<p>HTTP/1.1이 평문인 위 파일과 관측 지점이 TLS 바깥인 운영 파일은 내용이 다르게 보입니다. TCP 443을 봤다고 HTTP 필드가 보일 거로 가정하지 말고 TLS 핸드셰이크와 대상 이름, 프록시 또는 서버에 같은 요청 기록이 있는지 봅니다. 작업자의 <code>tcp contains</code> 검색은 선택한 프레임에서 바이트를 검사하는 일에 가깝고, 분석기의 HTTP 필드 선택은 파서가 메시지 구조를 읽는 일에 의존합니다. 두 검사 방법의 결과가 다르면 파싱 범위, 방향, 재조립, 암호화를 차례대로 확인하세요.</p>
+</section>
+
+<section id="detailed-lab-2"><h2>DHCP에서는 전송한 설정과 단말의 실제 적용을 분리합니다</h2>
+<p>아래는 조사자가 ACK를 확인한 뒤 실제 DNS 동작을 추적하는 연습입니다. 장비를 테스트하지 않고 제공된 PCAP과 기존에 만든 가상 임대 장부만 사용합니다. 먼저 같은 트랜잭션 ID, 클라이언트 식별자 또는 MAC, 서버 식별자를 찾습니다. 요청이 여러 번 관측됐다면 어느 단계였는지 DHCP 메시지 타입을 기록합니다. 동일한 응답과 반복된 요청을 연결하기 어려울 때는 릴레이 주소와 VLAN이 어느 경계를 가리키는지 확인합니다.</p>
+<p><a href="../assets/network-security/day02-lab15/dora.pcap">정상 DHCP 협상 PCAP 다운로드</a></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="사례 비교"><table>
+<thead>
+<tr>
+<th>주장</th>
+<th>패킷에서 확보할 값</th>
+<th>별도로 대조할 자료</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>승인 서버가 설정을 제시함</td>
+<td>Offer와 서버 식별자</td>
+<td>주소 정책과 승인 목록</td>
+</tr>
+<tr>
+<td>단말 요청에 설정이 확인됨</td>
+<td>Request↔ACK, 같은 거래·대상</td>
+<td>현재 임대 기록과 단말 로그</td>
+</tr>
+<tr>
+<td>특정 DNS를 실제 사용함</td>
+<td>그 후의 DNS 연결과 목적지</td>
+<td>앱의 리졸버 설정, 암호화 DNS 경로</td>
+</tr>
+<tr>
+<td>정책에 어긋나는 서버가 응답함</td>
+<td>Offer/ACK와 실제 관측 지점</td>
+<td>스위치 설정·권한·릴레이 맵</td>
+</tr>
+</tbody>
+</table></div>
+<p>시나리오를 바꿔 ACK는 조직 DNS 서버 S1을 안내했는데 단말 앱이 주소 S2에 질의한다고 합시다. 가능한 것은 수동으로 조정한 OS 설정, 앱 자체의 DNS 설정, 롤링 임대 이전 값, 스위치 뒤에서 다른 단말로 확인한 기록이 있습니다. 동일 단말과 사건 시각의 주소 할당을 먼저 확인한 뒤 앱 기록과 DNS 흐름을 추가로 찾습니다. 단순한 옵션 문자열이 없는 결과로 단말에서 해당 기능이 사용됐는지 판단하지 않습니다.</p>
+<p><strong>검토 문제.</strong> DHCP 옵션의 DNS 서버 목록 길이가 8입니다. 다음 필드를 몇 바이트 건너가면 됩니까? 길이 필드는 해당 옵션의 값으로 해석할 8바이트를 가리킵니다. 일반 IPv4 주소 두 개를 해석할 수 있습니다. 다음 옵션을 읽을 때는 현재 옵션 종류와 길이 필드 자신이 포함되는지 경계를 정확히 읽습니다. 옵션을 읽지 않는 구간과 앱이 실제로 적용하는 구간은 별도 근거를 보존합니다.</p>
+</section>
+
+<section id="detailed-lab-3"><h2>HTTP 메시지와 URI를 직접 읽는 대조 연습</h2>
+<p>정상 업로드 후보를 하나의 문자열로 판정하기 전에 HTTP 메시지의 위치와 필드를 읽습니다. 기존 웹 분석 강의의 요청·응답 사례를 위의 14·24·26번과 같은 방법으로 판독합니다.</p>
+<h3>긴 URL을 작은 조각으로 나누면 질문이 분명해집니다</h3>
+<p>다음은 실제로 접속하지 않는 문서용 예제입니다.</p>
+<pre tabindex="0"><code class="language-text">https://portal.example.com:8443/reports/view?id=42&amp;format=html#summary
+</code></pre>
+<p><strong>URL</strong>은 자원의 위치와 접근 방법을 나타내는 주소입니다. 더 일반적인 자원 식별자라는 문맥에서는 URI라는 용어도 사용합니다. 둘의 분류를 외우기보다, 현재 읽는 주소를 어떤 규칙으로 분해하는지가 중요합니다.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="사례 비교"><table>
+<thead>
+<tr>
+<th>조각</th>
+<th>이번 값</th>
+<th>먼저 해볼 질문</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>스킴</td>
+<td>https</td>
+<td>어떤 접근 방식과 보호를 기대하는가</td>
+</tr>
+<tr>
+<td>호스트</td>
+<td>portal.example.com</td>
+<td>어떤 이름의 서비스를 요청하는가</td>
+</tr>
+<tr>
+<td>명시한 포트</td>
+<td>8443</td>
+<td>기본값과 다른 이유가 있는가</td>
+</tr>
+<tr>
+<td>경로</td>
+<td>/reports/view</td>
+<td>어떤 자원을 가리키는가</td>
+</tr>
+<tr>
+<td>질의 문자열</td>
+<td>id=42&amp;format=html</td>
+<td>애플리케이션에 어떤 입력을 보냈는가</td>
+</tr>
+<tr>
+<td>프래그먼트</td>
+<td>summary</td>
+<td>클라이언트가 자원의 어느 부분을 가리키는가</td>
+</tr>
+</tbody>
+</table></div>
+<p>스킴은 주소 앞의 접근 방식 이름입니다. 호스트는 서비스 이름이며 하나의 물리적 컴퓨터와 일대일로 대응하지 않을 수 있습니다. <code>example.com</code> 아래의 <code>portal</code>이라는 레이블이 있고, DNS 부하 분산이나 프록시 때문에 같은 이름을 여러 서버가 처리할 수도 있습니다. 경로도 실제 폴더라고 단정하지 않습니다.</p>
+<p>명시된 포트가 없으면 보통 HTTP는 80, HTTPS는 443을 기본값으로 해석합니다. 8443·8080 같은 다른 포트의 정상 서비스도 있습니다. 반대로 포트 번호가 443이라는 사실만으로 내용을 HTTPS라고 확정할 수는 없습니다. 프록시를 통하면 네트워크 연결 대상 포트와 최종 자원의 포트가 달라질 수도 있습니다.</p>
+<p>프래그먼트는 일반적인 HTTP 요청 대상에 포함되지 않습니다. 브라우저가 페이지 안 위치를 고르는 데 사용할 수 있고, 웹 애플리케이션이 읽어 별도 요청을 만들 수도 있습니다. 따라서 원래 요청 줄에 <code>#summary</code>가 없다고 수집이 잘렸다고 판단하지 않습니다. <a href="https://www.rfc-editor.org/rfc/rfc3986.html">URI 구성과 프래그먼트 RFC 3986</a></p>
+<h3>질의 문자열은 GET 전용도, 사용자의 의도를 그대로 보여주는 기록도 아닙니다</h3>
+<p>예제의 <code>?</code> 뒤는 질의 문자열입니다. 흔히 <code>이름=값</code>을 <code>&amp;</code>로 나누지만, 그 의미는 애플리케이션이 정합니다. <code>id=42</code>가 문서 번호일 수도 있고 다른 식별자일 수도 있으므로 이름만으로 업무 의미를 확정하지 않습니다.</p>
+<p>질의 문자열은 POST URL에도 붙을 수 있습니다. 반대로 GET에 본문을 임의로 붙였다고 모든 서버가 같은 방식으로 처리하는 것도 아닙니다. 일반적인 GET 본문에는 널리 합의된 공통 의미가 없고 구현이 거부할 수도 있으므로, 메서드와 URL·본문을 함께 읽습니다. <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/GET">GET의 의미와 본문 제약</a></p>
+<p><code>%2F</code>처럼 <code>%</code>와 두 자리 16진수를 사용해 바이트를 표현하는 것을 <strong>퍼센트 인코딩</strong>이라고 부릅니다. 변환 전 원문을 보존한 뒤 규칙에 맞게 해석해야 합니다. 경로의 <code>/</code>와 인코딩된 <code>%2F</code>가 모든 처리 단계에서 같은 경계를 만든다고 가정하지 마세요. 이중 변환을 무심코 적용하면 원래 의미가 달라질 수 있습니다.</p>
+<p><code>+</code>도 모든 URL 위치에서 공백이라는 뜻은 아닙니다. 폼의 <code>application/x-www-form-urlencoded</code> 규칙과 일반 URL 경로의 규칙은 다릅니다. 같은 이름의 매개변수가 반복될 때 첫 값·마지막 값·전체 값을 사용하는지도 구현에 달려 있습니다. 분석자가 임의로 정렬·삭제·중복 제거하기 전에 원래 순서를 남깁니다.</p>
+<p>로컬 URL 분해로 위 예제의 호스트·포트·경로·질의·프래그먼트가 분리되는 것을 확인했습니다. 이것은 실제 웹 요청을 전송한 결과가 아닙니다. 주소를 분해한 것과 그 주소의 서버 동작을 검증한 것은 다릅니다.</p>
+<h3>HTTP/1.1 메시지는 첫 줄, 헤더, 빈 줄, 본문으로 읽습니다</h3>
+<p>주문서의 첫 줄에 “무엇을 해달라”를 쓰고 그 아래에 조건을 적는 모습을 떠올려보세요. HTTP/1.1 요청은 대체로 다음처럼 읽을 수 있습니다. 아래는 첫 URL에 해당하는 HTTPS 내부 메시지를 읽을 수 있다고 가정한 설명용 표현입니다.</p>
+<pre tabindex="0"><code class="language-http">GET /reports/view?id=42&amp;format=html HTTP/1.1
+Host: portal.example.com:8443
+User-Agent: TrainingBrowser/6.0 (ExampleOS 1.0)
+Accept: text/html
+
+</code></pre>
+<p>첫 줄의 <code>GET</code>은 요청 동작인 <strong>메서드</strong>, 그다음은 <strong>요청 대상</strong>, 마지막은 HTTP 버전입니다. <code>Host</code>처럼 콜론 앞에 오는 이름과 뒤의 값을 함께 헤더 필드라고 부릅니다. 헤더는 메시지를 처리하기 위한 부가 정보입니다. 빈 줄이 헤더 부분의 끝을 나타내며, 필요한 경우 그 뒤에 본문이 옵니다.</p>
+<p>그림 2에서는 클라이언트와 서버 방향을 함께 보겠습니다. 요청의 동작과 응답의 결과를 별개로 읽는 것이 핵심입니다.</p>
+<p><img loading="lazy" style="display:block;max-width:100%;height:auto" src="../assets/network-security/lesson06-message.svg" alt="그림 2. HTTP/1.1 요청과 응답의 구조 및 통신 방향" /></p>
+<p>실제 HTTP/1.1 줄 끝에는 CRLF라는 두 바이트 구분자가 사용됩니다. 화면의 줄바꿈 표현과 바이트 원본이 다를 수 있습니다. 또한 한 메시지가 여러 TCP 패킷으로 나뉘거나 한 패킷에 여러 메시지 일부가 들어갈 수 있습니다. 패킷 한 개를 주문서 한 장과 동일시하지 말고 필요한 재조립을 확인합니다. <a href="https://www.rfc-editor.org/rfc/rfc9112.html">HTTP/1.1 메시지 구조 RFC 9112</a></p>
+<p>HTTPS에서는 이 내부 내용이 네트워크 센서에 그대로 보이지 않을 수 있습니다. TLS 키·해석 조건을 갖추거나 프록시·서버·단말 기록을 확보해야 합니다. 이 강의의 읽기 쉬운 텍스트는 실제 암호화 패킷에서 자동으로 보인다고 가정한 화면이 아닙니다.</p>
+<h3>GET과 POST는 무엇을 요청하는지 나타내며 보안을 대신하지 않습니다</h3>
+<p>GET은 자원의 현재 표현을 가져오려는 동작입니다. 표현은 서버가 보내는 HTML·그림·JSON 같은 구체적인 데이터 형식입니다. JSON은 이름과 값 등을 구조화해 전달하는 텍스트 형식입니다. GET으로 비밀번호 같은 민감한 값을 URL에 넣으면 브라우저 기록·서버·프록시·모니터링 기록 등에 남을 수 있으므로 피해야 합니다.</p>
+<p>POST는 대상 자원에 데이터를 보내 그 자원에 맞는 처리를 요청하는 동작입니다. 폼 제출·검색·파일 업로드·업무 작업 등에 사용할 수 있습니다. 다음 예제에는 POST 본문과 URL의 질의 문자열이 함께 있습니다.</p>
+<pre tabindex="0"><code class="language-http">POST /search?source=portal HTTP/1.1
+Host: portal.example.com
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 17
+
+q=network&amp;limit=5
+</code></pre>
+<p>본문 <code>q=network&amp;limit=5</code>는 끝의 추가 줄바꿈을 제외하면 ASCII 17바이트입니다. 작성 중 직접 계산했습니다. <code>Content-Type</code>은 이 본문을 어떤 형식으로 읽을지 설명하고, <code>Content-Length</code>는 이 예제 본문의 바이트 길이를 나타냅니다. 실제 서버는 요청 크기 제한을 둘 수 있으므로 POST가 무제한 용량을 허용한다는 뜻은 아닙니다.</p>
+<p>POST 본문은 URL에 포함되지 않을 뿐, 비밀 공간은 아닙니다. 평문 HTTP라면 네트워크에서 읽을 수 있고, HTTPS라도 TLS를 종료하는 서버·검사 장비·애플리케이션·오류 수집 설정에서 기록될 수 있습니다. “POST라서 로그에 절대로 남지 않는다”거나 “POST라서 암호화됐다”라고 설명하지 않습니다. <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/POST">POST 동작과 본문 형식</a></p>
+<p>일반적인 GET·HEAD는 서버 상태를 바꾸도록 요청하지 않는다는 의미에서 <strong>안전한 메서드</strong>라고 분류합니다. 또 동일 요청을 반복했을 때 의도한 서버 효과가 같으면 <strong>멱등적</strong>이라고 부릅니다. 이것은 프로토콜의 의도에 대한 분류이며, 악성 서버나 잘못 구현한 GET이 아무 부작용도 만들지 않는다는 보증은 아닙니다. POST를 재전송하면 결제가 중복될 수도 있고, 멱등적인 DELETE도 두 번째 응답 코드가 첫 번째와 같을 필요는 없습니다. <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods">메서드의 안전성·멱등성 분류</a></p>
+<h3>Host는 공유 주소에서 이름을 고르지만 신원 증명은 아닙니다</h3>
+<p>앞 DNS 강의에서 하나의 주소에 여러 이름이 대응할 수 있다고 배웠지요. 웹 서버도 같은 주소·포트에서 이름에 따라 서로 다른 사이트를 제공할 수 있습니다. 이를 <strong>가상 호스팅</strong>이라고 합니다. HTTP/1.1의 Host는 서버가 어느 이름의 자원을 요청받았는지 판단하는 핵심 정보입니다.</p>
+<p>TCP 목적지가 <code>203.0.113.80</code>이고 Host가 <code>portal.example.com</code>인 경우, 주소와 이름을 함께 기록해야 공유 주소의 다른 서비스를 섞지 않을 수 있습니다. 명시한 비기본 포트가 있다면 Host에도 해당 포트가 나타날 수 있습니다. HTTPS URL을 복원할 때는 경로와 Host만 보고 스킴을 임의로 HTTP로 채우지 않고 TLS·프록시 맥락도 확인합니다.</p>
+<p>하지만 Host는 클라이언트가 보낸 요청 값입니다. 신뢰할 수 없는 클라이언트가 임의 값을 넣을 수 있고, 서버가 기본 사이트로 처리하거나 거부할 수도 있습니다. 요청 Host가 보인다는 사실과 그 사이트의 정상 콘텐츠를 실제로 받았다는 결론을 나눕니다. HTTP/2·3에서는 비슷한 역할을 주로 <code>:authority</code>라는 특수 필드로 전달하며 뒤에서 예를 보겠습니다.</p>
+<h3>프록시가 전달한 주소는 누가 보증하나요?</h3>
+<p>서버의 패킷 출발지가 프록시 주소이고, 헤더에는 <code>X-Forwarded-For: 192.0.2.25</code>가 있습니다. 직원 단말을 찾는 데 도움이 될 수 있겠지요. 하지만 이 값을 곧바로 실제 최초 출발지라고 믿으면 안 됩니다.</p>
+<p>클라이언트도 같은 이름의 헤더를 넣을 수 있습니다. 운영 프록시가 외부 값을 제거·추가·덮어쓰는 정책, 신뢰하는 프록시 목록, 우회해서 서버에 직접 접속할 수 있는지를 알아야 합니다. 여러 프록시를 거치면 주소가 여러 개 생길 수도 있으며, 왼쪽 첫 주소를 무조건 신뢰하는 규칙은 위험합니다. <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For">X-Forwarded-For의 신뢰 경계</a></p>
+<p>일반 헤더 필드의 서로 다른 이름 사이 순서는 보통 의미를 결정하지 않고, HTTP/1.1 필드 이름도 대소문자에 민감하지 않습니다. 다만 같은 이름의 반복 필드 순서를 함부로 바꾸거나 결합하면 의미가 달라질 수 있습니다. HTTP/2·3의 특수 필드에는 별도 위치 규칙도 있습니다. “헤더 순서는 언제나 전부 무관하다”로 일반화하지 마세요.</p>
+<p>실제 사용자 연결은 패킷의 상대 주소, 신뢰한 프록시의 접근 로그, 애플리케이션 요청 식별자, 사건 시각의 주소 배정 기록으로 연결합니다. 외부 요청에서 읽은 헤더 값과 관리자가 신뢰할 수 있게 기록한 값이 어느 단계에서 달라지는지를 남기면 다음 조사도 쉬워집니다.</p>
+<h3>응답의 첫 줄은 서버의 처리 결과를 말합니다</h3>
+<p>다음은 요청에 대한 HTTP/1.1 자체 응답 예제입니다. 마지막 본문은 ASCII 글자와 끝의 줄바꿈 한 바이트를 포함해 23바이트입니다.</p>
+<pre tabindex="0"><code class="language-http">HTTP/1.1 200 OK
+Date: Mon, 02 Nov 2026 00:00:00 GMT
+Server: training-web/1.0
+Content-Type: text/html; charset=utf-8
+Content-Length: 23
+Connection: keep-alive
+
+&lt;p&gt;Hello, analyst!&lt;/p&gt;
+</code></pre>
+<p>첫 줄의 <code>200</code>은 상태 코드이고 <code>OK</code>는 사람이 읽기 위한 설명 구절입니다. 분석에서는 숫자 코드와 요청 메서드·본문을 함께 봅니다. <code>Connection: keep-alive</code>는 HTTP/1.1 연결 유지 맥락의 예입니다. 매 자원을 받을 때마다 새 TCP 연결을 열어야 한다는 뜻이 아닙니다.</p>
+<p>응답 헤더의 Date는 메시지 생성 시각을 알리는 서버 측 값입니다. 패킷 수집 시각과 같은 시계에서 나온 값이 아니고 프록시·캐시·시계 오차의 영향도 있을 수 있습니다. “이 시각에 사용자가 요청했다”는 독립 증거로 바꾸지 않습니다. Server 역시 서버가 선언한 값이며 실제 제품·버전을 검증한 결과는 아닙니다.</p>
+<h3>Content-Type과 Content-Length는 무엇을 설명하나요?</h3>
+<p><code>Content-Type: text/html; charset=utf-8</code>은 본문이 HTML이며 문자 해석에 UTF-8을 사용한다는 선언입니다. UTF-8은 Unicode 문자를 바이트로 표현하는 방식입니다. 같은 문자열도 문자 수와 바이트 수가 다를 수 있습니다.</p>
+<p>미디어 형식을 MIME 타입이라고 부르기도 합니다. <code>text/plain</code>은 일반 텍스트, <code>text/html</code>은 HTML, <code>application/json</code>은 JSON, <code>application/pdf</code>는 PDF의 대표적인 형식 이름입니다. <code>text/html</code>을 단순히 일반 텍스트라고만 읽으면 브라우저가 태그·스크립트 등을 처리하는 의미를 놓칩니다. <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Type">Content-Type 참조</a></p>
+<p>하지만 선언이 내용의 진위를 보증하지는 않습니다. 잘못된 서버나 공격자가 다른 값을 붙일 수 있고, 브라우저가 별도의 콘텐츠 판별 정책을 적용할 수도 있습니다. 조사에서는 선언한 형식, 실제 바이트 특징, 파싱 결과, 관련 보안 헤더와 처리 환경을 함께 봅니다. <code>.jpg</code>라는 경로가 꼭 그림만 반환하는 것도 아닙니다.</p>
+<p>Content-Length는 이 메시지에서 선언한 본문의 바이트 수를 읽는 데 중요합니다. TCP·IP·TLS 헤더까지 포함한 패킷 총길이나 사용자가 저장한 원본 파일의 길이와 곧바로 같지는 않습니다. HTTP/1.1에서 HEAD 응답의 길이는 실제로 보낸 본문 길이가 아니라 GET이라면 보냈을 길이를 설명할 수 있습니다. 204·304 같은 본문 없는 응답도 먼저 구분하세요. <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Length">Content-Length의 단위와 의미</a></p>
+<p>Content-Length가 항상 있어야 하는 것은 아닙니다. HTTP/1.1의 청크 전송이나 연결 종료, HTTP/2·3의 프레임 경계 등으로 본문의 끝을 다루기도 합니다. 선언한 길이가 보인다는 것과 캡처에 그 바이트가 모두 들어 있다는 사실도 다릅니다. 실제 수신·누락·재조립 범위를 함께 확인합니다.</p>
+<h3>자체 요청 사례에서 다섯 가지 질문을 풀어봅시다</h3>
+<p>다음은 설명용 가상 요청입니다. 암호화되지 않은 HTTP로 직접 접속한다고 가정합니다. 특이한 경로와 비기본 포트는 해석 연습을 위한 값이며 실제 악성 활동이 아닙니다.</p>
+<pre tabindex="0"><code class="language-http">GET /assets/r7q9k2/view?item=42 HTTP/1.1
+Host: archive.example.net:8080
+Referer: http://forum.example.org/topics/training?section=network
+User-Agent: TrainingBrowser/6.0 (ExampleOS 1.0)
+Accept: text/html, application/json;q=0.5
+Accept-Language: ko-KR, en;q=0.5
+Accept-Encoding: gzip, deflate
+Connection: keep-alive
+
+</code></pre>
+<p><strong>질문 1: 어느 사이트·포트·자원을 요청했나요?</strong> Host와 요청 줄을 합치면 이 조건에서 <code>http://archive.example.net:8080/assets/r7q9k2/view?item=42</code>입니다. 실제 서버 디스크의 폴더·파일 위치를 확인한 것은 아닙니다. 스킴이 HTTP라는 정보는 예제의 가정에서 얻었습니다.</p>
+<p><strong>질문 2: 어느 곳에서 유래한 요청으로 제시됐나요?</strong> Referer는 <code>forum.example.org</code>의 토론 경로를 제시합니다. 이것은 요청에 적힌 문맥이며 사용자가 직접 링크를 클릭했는지, 페이지의 자원이 자동 요청됐는지, 클라이언트가 값을 꾸몄는지는 아직 모릅니다.</p>
+<p><strong>질문 3: 어떤 내용을 보던 상황일까요?</strong> Referer의 경로와 매개변수는 네트워크 학습 토론이라는 가설을 지지합니다. 실제 직전 페이지 본문을 확보하지 않았으므로 사용자가 읽은 내용이나 의도를 확정하지 않습니다. 별도의 브라우저·웹 기록이 도움이 됩니다.</p>
+<p><strong>질문 4: 클라이언트 프로그램과 운영체제는 무엇인가요?</strong> 문자열은 TrainingBrowser 6.0과 ExampleOS 1.0이라고 신고합니다. 이들은 가상 이름이며 실제 단말 소프트웨어를 식별한 결과가 아닙니다. 실제 조사에서도 자기 신고 값과 단말 자산 정보를 나눕니다.</p>
+<p><strong>질문 5: 사용 언어는 무엇인가요?</strong> 요청은 한국어를 우선하고 영어에 낮은 가중치를 제시합니다. 이 설정으로 사용자의 국적·모국어·실제 거주지를 확정할 수는 없습니다. 다섯 답을 모두 이렇게 사실과 추정으로 나눠 쓰면 헤더 읽기가 신원 추측으로 바뀌는 일을 줄일 수 있습니다.</p>
+<h3>Wireshark에서는 보이는 프로토콜과 해석 범위를 먼저 확인합니다</h3>
+<p>아래는 공식 필드 문서에 맞춘 <strong>표시 필터 예제</strong>입니다. 이번 강의에서 실제 PCAP에 실행한 결과가 아닙니다. HTTP/1.x 요청을 고르고 특정 호스트로 좁힌다면 다음처럼 시작할 수 있습니다.</p>
+<pre tabindex="0"><code class="language-wireshark">http.request
+</code></pre>
+<pre tabindex="0"><code class="language-wireshark">http.request and http.host == &quot;portal.example.com&quot;
+</code></pre>
+<p>첫 필터는 HTTP 요청으로 해석된 메시지가 있는 패킷을 고릅니다. 두 번째는 Host 조건도 맞아야 합니다. <code>and</code>는 두 조건 모두를 뜻합니다. 비기본 포트가 Host에 포함되거나 다른 프로토콜 필드를 사용한다면 실제 필드 값에 맞춰야 합니다. HTTP/2·3까지 모두 같은 <code>http.host</code> 조건으로 찾는다고 가정하지 않습니다. <a href="https://www.wireshark.org/docs/dfref/h/http.html">Wireshark HTTP 필드</a></p>
+<p>HTTP/2에서 관심 요청이 TCP 연결 4의 스트림 3이라고 확인했다면 다음처럼 묶습니다. 숫자는 설명용 예제이며 실제 파일에서 확인한 값으로 바꿉니다.</p>
+<pre tabindex="0"><code class="language-wireshark">tcp.stream == 4 and http2.streamid == 3
+</code></pre>
+<p><code>tcp.stream</code>은 도구가 해당 파일에서 구분한 TCP 연결이고 <code>http2.streamid</code>는 그 연결 내부의 HTTP/2 흐름입니다. 같은 스트림 번호가 다른 연결에도 있을 수 있으므로 둘을 결합합니다. TCP 원문 따라가기와 해석된 HTTP/2 스트림·패킷 상세를 보는 일은 다르며, 도구가 제공하는 기능과 프로토콜 트리를 확인합니다. <a href="https://www.wireshark.org/docs/dfref/h/http2.html">HTTP/2 필드</a></p>
+<p>HTTP/3는 <code>http3</code>로 해석된 데이터와 QUIC 연결·스트림을 함께 확인합니다. 과거 Wireshark 3.6의 한계를 현재 모든 버전의 동작으로 설명하지 않습니다. 공식 참조에는 HTTP/3 필드의 버전별 범위가 있고, 예를 들어 <code>http3.headers.method</code>는 4.2.0부터 문서화돼 있습니다. 설치본의 필드·키·재조립·헤더 압축 상태에 따라 실제 가시성은 달라집니다. <a href="https://www.wireshark.org/docs/dfref/h/http3.html">HTTP/3 필드와 적용 버전</a></p>
+<p><img loading="lazy" style="display:block;max-width:100%;height:auto" src="../assets/network-security/lesson06-visibility.svg" alt="그림 5. 암호화된 웹 통신에서 확보할 기록과 판단 범위" /></p>
+<p>그림에서 네트워크 바깥쪽 관측은 주소·시각·양 등 일부 정보만 제공할 수 있습니다. 해석 가능한 복호화 자료나 프록시·서버·단말 로그를 확보하면 다른 질문에 답할 수 있습니다. 인증서나 서버 이름도 TLS 버전·암호화 기능·수집 조건에 따라 언제나 보이는 것이 아닙니다.</p>
+<p>현대 TLS에서 서버 개인키만 넣으면 모든 과거 통신이 풀린다고 가정하지 마세요. 적절한 세션 키와 같은 세션의 패킷 등 조건을 갖춰야 할 수 있습니다. 키·본문 수집에는 정해진 권한과 보존 정책을 적용하고 실제로 무엇을 풀어 읽었는지 기록합니다. <a href="https://wiki.wireshark.org/TLS">Wireshark TLS 복호화 조건</a></p>
+<p><a href="../courses/network-security/06-understanding-http.html">관련 강의 전체 보기</a></p>
+</section>
+
+<section id="detailed-lab-4"><h2>DHCP에서 옵션을 읽고 적용 범위를 좁히는 대조 연습</h2>
+<p>정상 DHCP 캡처에서 주소 제안·승인과 실제 통신을 연결합니다. 기존 주소와 시간 조사 사례로 옵션의 범위, 릴레이, 주소의 사용 시점을 다시 확인합니다.</p>
+<h3>Discover·Offer·Request·ACK는 서로 다른 약속입니다</h3>
+<p>초기 임대 과정을 네 이름의 앞글자로 <strong>DORA</strong>라고 부르기도 합니다. Discover는 서버를 찾는 메시지, Offer는 서버의 제안, Request는 클라이언트의 선택 요청, ACK는 서버의 승인 응답입니다. ACK는 acknowledgement의 줄임말입니다.</p>
+<p>가상 서버가 <code>192.0.2.25</code>를 제안했다고 해서 그 단말이 이미 그 주소로 모든 통신을 시작했다고 쓰지 않습니다. 제안과 요청, 서버의 승인, 실제 단말의 설정·후속 사용은 차례대로 확인할 질문입니다.</p>
+<p>다음 그림은 릴레이가 없는 한 링크의 가상 초기 교환입니다. 화살표는 클라이언트·서버의 송수신 역할이고, 이 예제에서 실제 IP 목적지는 네 메시지 모두 브로드캐스트입니다. 서버가 제안한 주소는 IP 목적지와 별도 필드에 들어갑니다.</p>
+<p><img loading="lazy" style="display:block;max-width:100%;height:auto" src="../assets/network-security/day02-15-dora.svg" alt="그림 1. 가상 DHCP 초기 임대의 네 메시지. 위에서 아래로 시간이 진행하며 화살표는 송수신 역할, 포트는 UDP, 임대 시간 단위는 초입니다." /></p>
+<h3>여러 Offer를 받으면 어떻게 하나를 고를까요?</h3>
+<p>한 클라이언트가 여러 서버의 제안을 받을 수 있습니다. 클라이언트는 그중 하나를 선택해 서버 식별자와 원하는 주소를 요청에 담습니다. 정상적으로 여러 서버를 운영할 수도 있으므로 Offer가 둘이라는 이유만으로 비인가 서버라고 결론 내리지 않습니다.</p>
+<p>선택 기준도 “가장 먼저 온 제안이 무조건 선택된다”로 고정하지 않습니다. 기존에 사용한 서버 등 구현과 상태에 따른 선택이 가능합니다. 초기 선택 단계의 Request를 다른 서버도 읽을 수 있게 보내는 이유는 자신이 선택되지 않았다는 사실을 알 수 있게 하기 위해서입니다.</p>
+<p>2026년 11월 7일 RFC 2131의 초기 선택·응답 주소·재임대 절차를 확인했습니다. 오래된 기본 흐름은 유효하지만 자료의 그림에 나온 주소를 모든 상태의 고정 규칙으로 외우지는 않습니다. <a href="https://www.rfc-editor.org/rfc/rfc2131.html">DHCPv4의 동작과 상태</a></p>
+<h3>바깥 목적지와 안쪽 제안 주소는 다른 필드입니다</h3>
+<p>우편 봉투의 배송 주소와 안에 적힌 새 사무실 주소가 다를 수 있듯, 패킷을 어디로 보내는지와 어떤 주소를 쓰라고 제안하는지는 다른 질문입니다. DHCP의 고정 필드와 옵션을 함께 열어보면 이 구분이 보입니다.</p>
+<p><strong>필드</strong>는 메시지 구조 안의 정해진 항목이고, <strong>옵션</strong>은 번호·길이·값으로 설정 정보를 전달하는 항목입니다. 다음 표는 이번 예제에서 읽을 질문을 비교합니다. 표의 이름을 외우기보다 어느 주소가 어느 역할인지 설명해 보세요.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="사례 비교"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>역할</th>
+<th>조사에서 남길 질문</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IP 출발지·목적지</td>
+<td>해당 패킷의 전달 방향</td>
+<td>어디에서 관측한 어느 구간인가</td>
+</tr>
+<tr>
+<td>xid</td>
+<td>교환을 대응시키는 transaction ID, 거래 식별값</td>
+<td>같은 요청의 응답 후보인가</td>
+</tr>
+<tr>
+<td>ciaddr</td>
+<td>이미 설정한 클라이언트 주소에 관한 필드</td>
+<td>초기 상태인가, 재임대 상태인가</td>
+</tr>
+<tr>
+<td>yiaddr</td>
+<td>서버가 클라이언트에 제공하는 주소 필드</td>
+<td>제안·승인한 주소는 무엇인가</td>
+</tr>
+<tr>
+<td>giaddr</td>
+<td>중계 에이전트 주소에 관한 필드</td>
+<td>릴레이가 있는 경로인가</td>
+</tr>
+<tr>
+<td>chaddr</td>
+<td>클라이언트 하드웨어 주소 필드</td>
+<td>어떤 링크 주소를 주장했나</td>
+</tr>
+<tr>
+<td>옵션 53·54</td>
+<td>메시지 종류·서버 식별자</td>
+<td>어떤 단계이며 누구의 제안인가</td>
+</tr>
+<tr>
+<td>옵션 51·61·12</td>
+<td>임대 시간·클라이언트 식별자·호스트 이름</td>
+<td>시간과 단말 후보를 어떻게 연결하나</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>transaction ID</strong>는 같은 교환을 연결하는 값이지 사람이나 장치의 영구 인증번호가 아닙니다. 충돌·재전송·여러 단말을 고려해야 하므로 xid 하나만으로 묶지 않습니다. 시간·클라이언트 식별자·하드웨어 주소·서버·관측 위치를 함께 확인합니다.</p>
+<p><img loading="lazy" style="display:block;max-width:100%;height:auto" src="../assets/network-security/day02-15-fields.svg" alt="그림 2. 바깥 전달 정보와 DHCP 고정 필드·옵션을 구별해 읽는 순서. 아래는 해석 방향이며 제안한 주소와 IP 목적지는 별도 항목입니다." /></p>
+<h3>옵션은 주소 외의 설정과 식별 단서도 전달합니다</h3>
+<p>주소만 얻어서는 네트워크를 제대로 사용하지 못할 수 있습니다. 서브넷 마스크, 기본 라우터, DNS 서버 같은 설정이 필요하기 때문입니다. 각각 무엇을 같은 네트워크로 볼지, 다른 네트워크로 어디를 거칠지, 이름을 어디에 물어볼지와 연결됩니다.</p>
+<p>예제의 옵션 50은 요청 주소, 51은 임대 시간, 53은 메시지 종류, 54는 서버 식별자입니다. 옵션 12의 호스트 이름과 61의 클라이언트 식별자도 기록에 나타날 수 있습니다. 61이 항상 MAC 주소 그 자체인 것은 아니며 구현·형식을 확인해야 합니다.</p>
+<p>RFC 2132의 옵션 정의와 RFC 6842의 서버 응답에 담는 클라이언트 식별자 갱신을 2026년 11월 7일 대조했습니다. 이번 파일의 서버 응답에는 동일한 61 값도 넣었습니다. 옵션 이름만 보고 실제 사람의 인증으로 확대하지 않습니다. <a href="https://www.rfc-editor.org/rfc/rfc2132.html">옵션의 번호와 값</a>, <a href="https://www.rfc-editor.org/rfc/rfc6842.html">서버 응답의 클라이언트 식별자</a></p>
+<h3>ACK가 항상 제안 주소로 유니캐스트되는 것은 아닙니다</h3>
+<p><strong>유니캐스트</strong>는 특정 목적지로 보내는 방식입니다. 초기 클라이언트가 아직 주소를 사용할 준비가 안 됐다면 서버의 Offer·ACK를 브로드캐스트로 받아야 할 수 있습니다. 이미 주소가 설정된 상태나 릴레이를 거친 상태에서는 경로와 목적지가 달라집니다.</p>
+<p>따라서 “Offer는 반드시 0.0.0.0으로 보낸다” 또는 “ACK는 언제나 제안 주소로 보낸다”라는 단일 규칙으로 분석하지 않습니다. 브로드캐스트 플래그, ciaddr·giaddr, 클라이언트 상태를 함께 봅니다. 예제는 브로드캐스트 플래그를 켠 초기 상황 하나만 보여줍니다.</p>
+<p>그림의 클라이언트 주소와 서버의 서브넷 표기가 서로 달라 보이면 그대로 정상 구성이라고 복사하지 말고 실제 필드·마스크·경로를 확인하세요. 이번 자체 사례에서는 제안·요청·승인 주소를 <code>192.0.2.25</code>로 일관되게 맞췄습니다.</p>
+<h3>주소 임대가 끝나도 과거의 사용자는 바뀌지 않습니다</h3>
+<p>가상 장부에서 workstation-a가 09:00:03부터 10:00:03까지 주소를 쓰고, 그 뒤 workstation-b가 같은 주소를 쓴다고 합시다. 09:30의 경보는 a의 임대 구간과 연결됩니다. 현재 장부에 b만 보인다면 현재 상태로 과거를 덮어쓴 셈이 됩니다.</p>
+<p>이번 시간 비교는 <strong>반열린 구간</strong>이라는 규칙을 사용합니다. <code>시작 ≤ 사건 시각 &lt; 끝</code>으로 시작은 포함하고 끝은 제외합니다. 인접 구간의 경계에서 앞·뒤 단말을 동시에 고르지 않기 위한 자체 데이터 규칙입니다. 실제 서버의 만료·해제·정리 시각 의미까지 이 규칙과 같다고 가정하지 않습니다.</p>
+<p>시계 오차가 있으면 경계의 후보가 바뀔 수 있습니다. 사건 10:00:03과 두 서버의 기록 10:00:02·10:00:04를 초 단위로만 기계적으로 연결하지 말고 시간대·동기화·수집 지연을 확인하세요. 필요하면 불확실성 구간 안의 여러 후보를 남깁니다.</p>
+<h3>릴레이가 있으면 관측한 상대도 달라집니다</h3>
+<p><strong>DHCP 릴레이</strong>, relay는 클라이언트의 요청을 다른 구간의 서버에 중계하는 기능입니다. 이때 서버 쪽에서 보이는 전달 경로가 단말과 같은 링크의 직접 교환과 다를 수 있습니다. giaddr와 중계 정보를 확인하는 이유입니다.</p>
+<p>옵션 82처럼 접속 회선·중계 정보를 더하는 방식도 있습니다. 다만 그 값이 어떤 신뢰 구간에서 누가 넣고 관리하는지 확인해야 합니다. 문자열에 포트 이름이 있다고 물리적 위치가 독립적으로 인증된 것은 아닙니다. <a href="https://www.rfc-editor.org/rfc/rfc3046.html">중계 에이전트 정보의 구조</a></p>
+<p>이번 PCAP에는 릴레이·옵션 82·실제 스위치 연결 자료가 없습니다. 이 파일의 직접 교환만으로 여러 VLAN 환경의 모든 목적지·포트 규칙을 재현했다고 일반화하지 않습니다.</p>
+<h3>네 프레임에서 직접 확인한 것은 무엇일까요?</h3>
+<p>실행 결과 1~4번 프레임은 Discover·Offer·Request·ACK 순서였습니다. 시각은 09:00:00부터 09:00:03까지 UTC로 한 초씩 증가했습니다. 이것은 생성 시 지정한 가상 시각이며 실제망 지연을 측정한 결과가 아닙니다.</p>
+<p>모든 xid는 <code>0x45000001</code>, chaddr는 <code>02:00:00:00:00:25</code>였습니다. 제안·요청·승인 주소 <code>192.0.2.25</code>와 서버 식별자 <code>192.0.2.1</code>이 대응했고 ACK의 임대 시간은 3600초였습니다. IPv4·UDP 길이와 체크섬도 프로그램으로 확인했습니다. <strong>체크섬</strong>은 전송 자료의 오류를 검출하는 값이지 발신 단말을 인증하는 전자서명이 아닙니다.</p>
+<p>작은 비교의 <code>four_message_consistency</code>는 참이지만 실제 단말의 설정·소유자는 미검증입니다. ACK가 빠진 파일은 세 프레임, <code>ack_observed</code>는 거짓, 네 메시지 일치도 거짓이었습니다. 서버가 실제로 응답하지 않았다는 결론이 아니라 그 파일에서 ACK를 관측하지 못했다는 결과입니다.</p>
+<h3>Wireshark 필터는 어떤 질문에 쓸까요?</h3>
+<p>다음은 공식 필드 문서와 대조한 <strong>표시 필터 예시</strong>이며 이번에 Wireshark에서 실행한 결과는 아닙니다. 먼저 <code>dhcp</code>로 해석된 패킷을 보고, 같은 교환 후보를 좁힌 뒤 단계를 확인하는 순서입니다.</p>
+<pre tabindex="0"><code class="language-text">dhcp
+dhcp.id == 0x45000001 &amp;&amp; dhcp.hw.mac_addr == 02:00:00:00:00:25
+dhcp.option.dhcp == 5
+</code></pre>
+<p>두 번째 줄의 <code>==</code>는 같은 값을 고르고 <code>&amp;&amp;</code>는 두 조건을 모두 요구합니다. xid만 같은 다른 교환을 섞지 않으려 MAC 조건도 넣었지만, 이 조합이 단말 인증은 아닙니다. 세 번째 줄의 5는 옵션 53의 ACK 종류 값입니다. Request·Offer를 숨긴 상태에서 전체 교환이 없었다고 판단하지 않습니다.</p>
+<p>구형 설명의 <code>bootp</code>와 현재 <code>dhcp</code>를 같은 버전의 문법이라고 가정하지 않습니다. 2026년 11월 7일 공식 참조에서 bootp 계열은 1.0.0~2.6.20, 위 dhcp 필드는 3.0.0~4.6.9 범위로 표기됨을 확인했습니다. 이 범위는 확인한 문서의 지원 표기이며 실제 설치 버전은 따로 확인합니다. <a href="https://www.wireshark.org/docs/dfref/d/dhcp.html">현재 DHCP 필드</a>, <a href="https://www.wireshark.org/docs/dfref/b/bootp.html">과거 BOOTP 필드</a></p>
+<h3>결과가 없거나 이름이 이상하면 다음에 무엇을 볼까요?</h3>
+<p>주소가 안 보이면 먼저 시간·주소 공간·수집 위치·로그 보존 범위를 봅니다. 브로드캐스트가 수집 지점에 도달하지 않았거나 캡처를 늦게 시작했을 수 있고, 갱신·고정 주소·IPv6·릴레이 등 다른 경로일 수도 있습니다. 파서가 지원하지 않는 형식인지도 구별합니다.</p>
+<p>이상한 이름·MAC·임대 서버가 보이면 비인가 장비 가설을 세울 수 있습니다. 그러나 승인된 새 장비, 무작위 MAC, 가상화, 관리 실수도 후보입니다. 자산·NAC·스위치·무선·DHCP 서버·단말의 기록을 같은 시점과 범위로 대조합니다.</p>
+<p>조사 메모는 “가상 장부의 해당 구간에서 a가 후보였다. 실제 로그 출처·시계·단말 및 사용자 관계는 추가 확인이 필요하다”처럼 씁니다. 다음 강의에서는 이렇게 찾은 단말 후보가 다른 서버의 파일 공유에 접근했을 때 무엇까지 알 수 있는지 연결하겠습니다.</p>
+<p><a href="../courses/network-security/15-dhcp-address-time-evidence.html">관련 강의 전체 보기</a></p>
 </section>
 
 <section id="review"><h2>복습과 바로 읽는 해설</h2><dl class="glossary">
