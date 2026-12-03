@@ -8,7 +8,7 @@
 .note .table-wrap{max-width:100%;overscroll-behavior-x:contain}
 .note pre{overscroll-behavior-x:contain}
 .note section{scroll-margin-top:28px}
-.note hr{border:0;border-top:1px solid #32445b;margin:35px 0}
+.note hr{border:0;border-top:1px solid #a49f93;margin:35px 0}
 .note blockquote p{margin:10px 0}
 .note h3{line-height:1.8;margin-top:30px}
 .course-sidebar .course-menu{border:1px solid var(--border);border-radius:10px;padding:16px}
@@ -50,17 +50,17 @@
 .course-screenshot .screenshot-original img{margin:0}
 .course-screenshot .screenshot-original:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
-.ui-screen-nav{border-color:#3a8276;background:#112a30}
-.note .ui-screen-nav p{font-size:13px;margin:14px 0 0;color:#a9cac3}
+.ui-screen-nav{border-color:#9a83b6;background:#eee4fb}
+.note .ui-screen-nav p{font-size:13px;margin:14px 0 0;color:#50445c}
 
 /* Product walkthroughs: preserve original vendor pixels; enlarge small fields. */
-.cs-practice-start{border:2px solid #65d9c1;background:#102e34}
-.note .cs-practice-start>strong{font-size:20px;color:#baf8e8}
+.cs-practice-start{border:2px solid #746a44;background:#eff4ce}
+.note .cs-practice-start>strong{font-size:20px;color:#2e273b}
 .note .cs-practice-start p{font-size:15px;line-height:1.85}
 .cs-practice-links{display:flex;flex-wrap:wrap;gap:12px}
-.cs-practice-links a{display:inline-block;padding:10px 14px;border:1px solid #559990;border-radius:8px;background:#173b43}
+.cs-practice-links a{display:inline-block;padding:10px 14px;border:1px solid #9a83b6;border-radius:8px;background:#f8f2fc}
 .cs-setting-screen .screenshot-original img{min-width:640px}
-.cs-setting-screen{border-color:#4c938a}
+.cs-setting-screen{border-color:#9a83b6}
 .note .cs-practice-start~section h3[id^="screen-"]{scroll-margin-top:30px}
 @media print{.cs-setting-screen .screenshot-original img{min-width:0}}
 

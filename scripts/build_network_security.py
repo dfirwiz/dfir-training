@@ -219,7 +219,7 @@ for item in course['lessons']:
 
 overview=overview_body(course)
 (OUT/'index.html').write_text(page(TITLE,'블루팀이 갖춰야 할 보안 운영과 분석의 필수 지식. 첫째 날부터 네트워크, 단말·로그·파일, 조사, 탐지 개선과 자동화까지 날짜별로 배웁니다.',overview),encoding='utf-8')
-(ASSETS/'course.css').write_text('.toc ol,.toc ul{list-style:none;padding-left:0}.course-diagram{max-width:440px;margin:30px auto;padding:12px}.course-diagram img{display:block;width:100%;height:auto;min-width:0}.calculation{font-family:Inter,sans-serif;padding:20px;border:1px solid #426c7c;border-radius:10px}.note .table-wrap{max-width:100%}.note .course-diagram figcaption{font-size:13px}.note hr{border:0;border-top:1px solid #32445b;margin:35px 0}@media(max-width:460px){.course-diagram{padding:4px}.note-layout{padding-left:15px;padding-right:15px}}'+MENU_CSS,encoding='utf-8')
+(ASSETS/'course.css').write_text('.toc ol,.toc ul{list-style:none;padding-left:0}.course-diagram{max-width:440px;margin:30px auto;padding:12px}.course-diagram img{display:block;width:100%;height:auto;min-width:0}.calculation{font-family:Inter,sans-serif;padding:20px;border:1px solid var(--border);border-radius:10px}.note .table-wrap{max-width:100%}.note .course-diagram figcaption{font-size:13px}.note hr{border:0;border-top:1px solid var(--border);margin:35px 0}@media(max-width:460px){.course-diagram{padding:4px}.note-layout{padding-left:15px;padding-right:15px}}'+MENU_CSS,encoding='utf-8')
 
 card=home_card(course)
 home=ROOT/'index.html';text=home.read_text(encoding='utf-8')
