@@ -91,5 +91,30 @@
       152
     ],
     "remaining": "Original workbook, associated supplied captures and capstone data/grading verification."
+  },
+  "editorial_revision": {
+    "date": "2026-12-03",
+    "revised_day_lessons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "review": ".learning/reviews/day-four-detailed-revision-20261203.md",
+    "practice_data": "assets/packet-analysis/day04-analysis/zeek-practice.zip"
   }
 }

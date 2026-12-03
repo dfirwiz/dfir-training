@@ -1,7 +1,7 @@
 {
   "title": "네트워크 트래픽 분석과 위협 탐지",
   "part": "기초 네트워크 분석",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "lessons": [
     {
       "id": 1,
@@ -819,7 +819,7 @@
       "id": 56,
       "slug": "56-ids-ips-placement",
       "title": "IDS와 IPS를 어디에 배치할까요?",
-      "description": "복사본과 실제 전달 경로를 구분하고 관리망, 장애 정책, 규칙 범위를 서비스 증거와 연결합니다.",
+      "description": "경보와 차단, 앱의 거부를 실제 관측 지점과 요청 ID로 구별합니다.",
       "day": 4,
       "day_lesson": 1,
       "printed_pages": [
@@ -827,15 +827,15 @@
         9
       ],
       "status": "published",
-      "updated": "2026-11-25",
-      "minutes": 50,
+      "updated": "2026-12-03",
+      "minutes": 75,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 57,
       "slug": "57-tap-span-traffic-collection",
       "title": "TAP과 스위치 미러로 양방향 트래픽 모으기",
-      "description": "관측 지점을 고르고 양방향 복사, 출력 용량, 패킷 브로커의 흐름 분산을 검산합니다.",
+      "description": "TAP과 SPAN의 방향, 버스트, 센서 손실과 워커 분산을 계산하고 검증합니다.",
       "day": 4,
       "day_lesson": 2,
       "printed_pages": [
@@ -843,15 +843,15 @@
         20
       ],
       "status": "published",
-      "updated": "2026-11-25",
-      "minutes": 55,
+      "updated": "2026-12-03",
+      "minutes": 80,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 58,
       "slug": "58-full-packet-capture-retention",
       "title": "대용량 패킷을 보존하고 필요한 흐름 찾기",
-      "description": "전체 패킷 보존의 가치와 한계를 구분하고 저장량, 색인, 조회, 만료와 수집 손실을 검산합니다.",
+      "description": "보존 용량을 계산하고 경보에서 필요한 PCAP을 찾아 복원 가능성을 확인합니다.",
       "day": 4,
       "day_lesson": 3,
       "printed_pages": [
@@ -859,15 +859,15 @@
         24
       ],
       "status": "published",
-      "updated": "2026-11-25",
-      "minutes": 50,
+      "updated": "2026-12-03",
+      "minutes": 75,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 59,
       "slug": "59-tls-starttls-observation",
       "title": "TLS 연결과 STARTTLS 전환 해석하기",
-      "description": "TLS 1.2·1.3 수립과 재개, ECH, STARTTLS의 보호 경계와 다운그레이드 정책 증거를 구분합니다.",
+      "description": "TLS 협상의 관측 범위와 STARTTLS 전환을 메시지 순서로 읽습니다.",
       "day": 4,
       "day_lesson": 4,
       "printed_pages": [
@@ -875,15 +875,15 @@
         30
       ],
       "status": "published",
-      "updated": "2026-11-25",
-      "minutes": 55,
+      "updated": "2026-12-03",
+      "minutes": 80,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 60,
       "slug": "60-tls-inspection-governance",
       "title": "TLS 복호화 프록시와 가시성 선택하기",
-      "description": "종단 프록시·중간 프록시·세션 키 분석의 관측 경계를 비교하고 개인정보, 키 관리, 용량과 메타데이터 대안을 함께 판단합니다.",
+      "description": "TLS 프록시의 두 연결과 예외 정책을 대조하고 분석에 필요한 증거를 고릅니다.",
       "day": 4,
       "day_lesson": 5,
       "printed_pages": [
@@ -891,15 +891,15 @@
         37
       ],
       "status": "published",
-      "updated": "2026-11-25",
-      "minutes": 55,
+      "updated": "2026-12-03",
+      "minutes": 80,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 61,
       "slug": "61-zeek-event-cluster-architecture",
       "title": "Zeek의 이벤트와 클러스터 구조 이해하기",
-      "description": "패킷이 프로토콜 이벤트와 로그로 바뀌는 흐름을 따라가고 Zeek 클러스터 역할, 부하 분산과 행위 상관분석을 검산합니다.",
+      "description": "PCAP에서 Zeek 이벤트와 로그까지 따라가고 클러스터 손실 지점을 찾습니다.",
       "day": 4,
       "day_lesson": 6,
       "printed_pages": [
@@ -907,15 +907,15 @@
         45
       ],
       "status": "published",
-      "updated": "2026-11-25",
-      "minutes": 55,
+      "updated": "2026-12-03",
+      "minutes": 80,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 62,
       "slug": "62-zeek-logs-uid-pivot",
       "title": "Zeek 로그와 UID로 조사 흐름 연결하기",
-      "description": "이벤트가 TSV 로그로 남는 과정을 이해하고 zeek-cut, UID 피벗, 로그 생성 조건과 바이트 계산을 증거 범위에 맞게 해석합니다.",
+      "description": "다운로드한 예제 로그로 UID 조인과 DNS 시간 창을 직접 검산합니다.",
       "day": 4,
       "day_lesson": 7,
       "printed_pages": [
@@ -923,15 +923,15 @@
         51
       ],
       "status": "published",
-      "updated": "2026-11-25",
-      "minutes": 55,
+      "updated": "2026-12-03",
+      "minutes": 80,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 63,
       "slug": "63-zeek-site-policy-signatures",
       "title": "Zeek 사이트 정책과 시그니처 검증하기",
-      "description": "정책 중립성, 시그니처의 헤더·콘텐츠 조건과 일치 이벤트를 이해하고 안전한 오프라인 표본으로 오탐과 누락 조건을 검증합니다.",
+      "description": "정상 표식의 양성·대조 패킷을 비교해 Zeek 시그니처의 범위를 확인합니다.",
       "day": 4,
       "day_lesson": 8,
       "printed_pages": [
@@ -939,15 +939,15 @@
         58
       ],
       "status": "published",
-      "updated": "2026-11-25",
-      "minutes": 55,
+      "updated": "2026-12-03",
+      "minutes": 80,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 64,
       "slug": "64-zeek-event-driven-scripting",
       "title": "Zeek 이벤트 기반 스크립팅 시작하기",
-      "description": "패킷이 이벤트와 연결 레코드로 바뀌는 흐름을 이해하고 new_connection, 중첩 필드와 시그니처 일치 후속 처리를 증거 범위에 맞게 읽습니다.",
+      "description": "정상 PCAP에 이벤트 스크립트를 적용해 시작·연결·종료의 관측 차이를 풉니다.",
       "day": 4,
       "day_lesson": 9,
       "printed_pages": [
@@ -955,15 +955,15 @@
         77
       ],
       "status": "published",
-      "updated": "2026-11-25",
-      "minutes": 60,
+      "updated": "2026-12-03",
+      "minutes": 85,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 65,
       "slug": "65-behavior-chain-threat-model",
       "title": "행동 연쇄로 위협 모델 만들기",
-      "description": "메시지 URL, DNS 해석과 외부 연결을 주체·대상·시간으로 연결하고 센서 관측 경계와 오탐·누락을 구분합니다.",
+      "description": "메일·DNS·TLS·종단 기록을 놓고 사용자의 클릭과 예정된 업무를 비교합니다.",
       "day": 4,
       "day_lesson": 10,
       "printed_pages": [
@@ -971,15 +971,15 @@
         99
       ],
       "status": "published",
-      "updated": "2026-11-25",
-      "minutes": 60,
+      "updated": "2026-12-03",
+      "minutes": 85,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 66,
       "slug": "66-zeek-stateful-correlation",
       "title": "Zeek 상태로 행동 연쇄 이어 붙이기",
-      "description": "MIME·DNS·연결 이벤트를 만료되는 상태로 연결하고 URL 정규화, TTL, IPv6, 메모리와 오탐 조건을 검토합니다.",
+      "description": "Python으로 DNS 후보를 계산하고 TTL 만료와 늦게 도착한 기록을 다룹니다.",
       "day": 4,
       "day_lesson": 11,
       "printed_pages": [
@@ -987,15 +987,15 @@
         108
       ],
       "status": "published",
-      "updated": "2026-11-25",
-      "minutes": 60,
+      "updated": "2026-12-03",
+      "minutes": 85,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 67,
       "slug": "67-behavior-baseline-stream-monitoring",
       "title": "행위 기준선과 진행 중인 흐름 관찰하기",
-      "description": "HTTP·TLS·TCP의 단순 규칙을 기준선으로 확장하고 장기 연결, 방향별 바이트와 연결 수를 중간 점검합니다.",
+      "description": "역할과 시간대별 기준선을 세우고 반복 접속 및 긴 흐름의 증분을 검산합니다.",
       "day": 4,
       "day_lesson": 12,
       "printed_pages": [
@@ -1003,15 +1003,15 @@
         119
       ],
       "status": "published",
-      "updated": "2026-11-25",
-      "minutes": 60,
+      "updated": "2026-12-03",
+      "minutes": 85,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 68,
       "slug": "68-spicy-custom-protocol-analysis",
       "title": "Spicy로 낯선 프로토콜 구조화하기",
-      "description": "사용자 정의 프로토콜의 바이트 문법을 필드와 Zeek 이벤트로 바꾸고 정상·경계·오류 합성 표본으로 안전하게 검증합니다.",
+      "description": "바이트 문법과 입력 경계를 계산하고 정상·오류 메시지를 파서로 검증합니다.",
       "day": 4,
       "day_lesson": 13,
       "printed_pages": [
@@ -1019,15 +1019,15 @@
         122
       ],
       "status": "published",
-      "updated": "2026-11-25",
-      "minutes": 55,
+      "updated": "2026-12-03",
+      "minutes": 80,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 69,
       "slug": "69-sensor-endpoint-reassembly",
       "title": "센서와 종단의 재조립 차이 검증하기",
-      "description": "체크섬·순서 번호·재조립 정책과 수집 위치가 만드는 해석 차이를 이해하고 종단 증거로 경보를 검증합니다.",
+      "description": "합성 TCP 패킷의 순서 번호를 추적해 재조립과 종단 수신의 증거를 비교합니다.",
       "day": 4,
       "day_lesson": 14,
       "printed_pages": [
@@ -1035,15 +1035,15 @@
         130
       ],
       "status": "published",
-      "updated": "2026-11-25",
-      "minutes": 60,
+      "updated": "2026-12-03",
+      "minutes": 85,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 70,
       "slug": "70-tcp-state-alert-validation",
       "title": "TCP 상태와 경보 누락 검증하기",
-      "description": "체크섬, 타임스탬프, 긴급 데이터, TCP Fast Open과 경보 큐를 읽고 누락이 발생한 단계를 좁힙니다.",
+      "description": "TCP 상태·규칙·이벤트 출력 중 경보가 빠진 지점을 좁힙니다.",
       "day": 4,
       "day_lesson": 15,
       "printed_pages": [
@@ -1051,15 +1051,15 @@
         137
       ],
       "status": "published",
-      "updated": "2026-11-25",
-      "minutes": 60,
+      "updated": "2026-12-03",
+      "minutes": 85,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 71,
       "slug": "71-application-parsing-detection-validation",
       "title": "응용 필드와 탐지 결과 검증하기",
-      "description": "DHCP 옵션, HTTP 검사 버퍼와 메일 인코딩을 비교하고 운영 피크에도 관측 차이를 확인합니다.",
+      "description": "HTTP 요청과 DHCP 레코드의 필드를 확인하고 대조 표본으로 검사 범위를 검증합니다.",
       "day": 4,
       "day_lesson": 16,
       "printed_pages": [
@@ -1067,15 +1067,15 @@
         141
       ],
       "status": "published",
-      "updated": "2026-11-25",
-      "minutes": 55,
+      "updated": "2026-12-03",
+      "minutes": 80,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 72,
       "slug": "72-target-aware-inspection",
       "title": "종단에 맞춰 패킷 재조립 검증하기",
-      "description": "IPv4 조각 위치를 계산하고 IPv6 중첩 규칙, 대상별 정책, 센서와 종단의 증거를 대조합니다.",
+      "description": "정상 IPv4 조각으로 재조립 범위를 검산하고 어느 대상 정책이 적용됐는지 확인합니다.",
       "day": 4,
       "day_lesson": 17,
       "printed_pages": [
@@ -1083,15 +1083,15 @@
         149
       ],
       "status": "published",
-      "updated": "2026-11-25",
-      "minutes": 65,
+      "updated": "2026-12-03",
+      "minutes": 90,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 73,
       "slug": "73-zeek-investigation-capstone",
       "title": "Zeek 로그 상관분석 종합 실습",
-      "description": "합성 연결·DNS·TLS 기록으로 시각과 UID를 맞추고 관측, 가설, 추가 증거가 담긴 장부를 작성합니다.",
+      "description": "다운로드한 원본 행으로 반복 접속을 재구성하고 종단 증거로 최종 결론을 작성합니다.",
       "day": 4,
       "day_lesson": 18,
       "printed_pages": [
@@ -1099,8 +1099,8 @@
         152
       ],
       "status": "published",
-      "updated": "2026-11-25",
-      "minutes": 55,
+      "updated": "2026-12-03",
+      "minutes": 80,
       "editorial_status": "detailed_revision"
     }
   ]

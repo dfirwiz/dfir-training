@@ -59,6 +59,109 @@ if 응답측_주소가 유효한_관련주소_집합에_있고
 <div class="callout"><span class="label">현행 구현 차이</span><p>2026년 현재도 위 이벤트와 컨테이너 원리는 유효하지만, 운영 구현은 MIME 조각 처리, A와 AAAA, 컨테이너 만료, 클러스터 상태 분배, 구조화 로그를 함께 고려해야 합니다. 오래된 예제 한 파일을 복사해 바로 배치하지 말고 현재 설치 버전의 이벤트 시그니처와 로드 정책을 확인합니다.</p></div>
 </section>
 
+<section id="case-study"><h2>네트워크 기록 사이에 남길 상태를 설계합니다</h2>
+<p>앞 강의의 메일·DNS·연결 사례는 로그마다 저장되는 시간이 다릅니다. 메일은 전달 시점, DNS는 질의 또는 교환의 시작 시점, 연결 레코드는 연결이 끝날 때 디스크에 기록되더라도 <code>ts</code>에 시작 시각을 보존할 수 있습니다. 파일 순서대로 모든 줄을 이어 붙이면 먼저 일어난 사건이 나중에 들어올 수 있어요. 오프라인 실습에서는 사건 시각을 비교하고, 실시간에서는 처리 시각과 지연 허용 범위를 따로 정합니다.</p>
+<p>저장할 키에 이름과 주소만 넣으면 서로 다른 단말이 쓰는 공용 IP에서 후보가 섞입니다. 아래 예제에는 단말 측 주소, 정규화한 DNS 질문 이름, 응답에 포함된 주소, 관측 시각, TTL이 필요합니다. 메일 링크의 호스트와 경로는 URL 구조를 해석해 얻습니다. 메일 본문에서 URL을 추출할 경우 MIME의 전송 인코딩과 엔터티 경계, 메시지별 식별자를 확인해야 합니다. 이번 실습은 이미 해석된 합성 로그로 시작합니다.</p>
+<p><a download href="../assets/packet-analysis/day04-analysis/zeek-practice.zip">합성 로그 묶음 다운로드</a></p>
+</section>
+
+<section id="practice"><h2>DNS 후보를 고르는 오프라인 검산</h2>
+<p>아래 코드는 샘플의 DNS 응답과 TCP 연결을 비교합니다. 같은 출발지, 목적지 IP, 시간 방향을 요구하고, 허용 기간은 TTL과 120초 중 더 짧은 쪽입니다. TTL이 120초보다 짧으면 그 값을 쓰고, TTL이 길어도 실습의 후보 창을 120초로 제한합니다. 교육 자료에는 A 응답에 대응하는 TTL 배열만 있는 것으로 명시했습니다. 운영 로그에 CNAME, 빈 값, AAAA 등이 섞이면 레코드 유형과 필드 구조를 먼저 검사해야 합니다.</p>
+<pre tabindex="0"><code class="language-python">import json
+from pathlib import Path
+
+def read_rows(name):
+    return [json.loads(line) for line in Path(name).read_text().splitlines()]
+
+dns = read_rows(&quot;dns.jsonl&quot;)
+for conn in read_rows(&quot;conn.jsonl&quot;):
+    if conn[&quot;proto&quot;] != &quot;tcp&quot; or conn[&quot;id.orig_h&quot;] != &quot;192.0.2.34&quot;:
+        continue
+    candidates = []
+    for reply in dns:
+        if reply[&quot;id.orig_h&quot;] != conn[&quot;id.orig_h&quot;]:
+            continue
+        age = conn[&quot;ts&quot;] - reply[&quot;ts&quot;]
+        for address, ttl in zip(reply[&quot;answers&quot;], reply[&quot;TTLs&quot;]):
+            if address == conn[&quot;id.resp_h&quot;] and 0 &lt;= age &lt; min(120, ttl):
+                candidates.append((reply[&quot;uid&quot;], reply[&quot;query&quot;], age))
+    print(conn[&quot;uid&quot;], candidates)
+</code></pre>
+<div class="table-wrap" tabindex="0" role="region" aria-label="실습 비교표"><table>
+<thead>
+<tr>
+<th>출력</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1 [('D1', 'updates.example.test', 4)]</td>
+<td>같은 단말과 주소, 시간 범위가 맞음</td>
+</tr>
+<tr>
+<td>C2 [('D3', 'updates.example.test', 4)]</td>
+<td>새로 관측한 DNS 응답으로 후보가 생김</td>
+</tr>
+<tr>
+<td>C3 []</td>
+<td>응답 시간 범위를 벗어남</td>
+</tr>
+<tr>
+<td>C8 []</td>
+<td>목적지 주소가 다름</td>
+</tr>
+</tbody>
+</table></div>
+<p>이 출력은 DNS 후보 목록입니다. 메일 도착과 실제 사용자 탐색을 판정하려면 메일·프록시·종단의 다음 단계를 적용합니다. 예를 들어 C2가 DNS에는 맞지만 메일 전달로부터 364초 뒤라 120초의 메일 창에서는 빠집니다. 메일 창과 DNS TTL 창은 서로 다른 질문에 쓰는 제약입니다. 메일 창이 10분이면 C2도 들어오지만 양성 근거가 하나 더 생긴 것은 아닙니다.</p>
+<h3>상태를 너무 오래 보존하면 어떤 일이 생기나요?</h3>
+<p>시간이 지나도 이전 주소를 계속 남겨 두면, 공유 IP를 사용하는 다른 업무에 오래된 이름을 복사하게 됩니다. 상태 만료 외에도 시작 단말과 센서 범위, 동일 자산인지 확인하는 장치를 넣습니다. 전역 상태가 필요하더라도 어떤 워커에서 어떤 값이 보이는지 정하고, 누락과 출력 지연을 측정합니다. 메모리에는 보존할 최소 필드만 넣고, 후보가 발생한 뒤에는 원본 로그 키를 링크해 조사 때 재현하도록 구성합니다.</p>
+<p><strong>연습 문제.</strong> TTL이 없는 응답을 24시간 후보로 붙일까요? 대상 IP는 여러 도메인이 공유합니다.</p>
+<p><strong>해설.</strong> TTL과 응답 구조가 확인된 표본과 섞어 확정 조인하지 않습니다. TTL이 빠진 이유를 먼저 파악하고, 업무 특성상 짧은 후보 창을 따로 둘 경우 “TTL 미확인”을 그대로 표시합니다. 동시에 TLS 이름, 프록시 또는 리졸버 기록으로 확인합니다. 동일 IP·같은 시각에 후보가 둘 이상이면 하나를 임의로 제거하지 말고 후보 수와 서로 다른 근거를 보존합니다.</p>
+</section>
+
+<section id="advanced-practice"><h2>실시간으로 옮길 때 늦게 들어온 기록을 처리합니다</h2>
+<p>오프라인에서 사건 시간 기준으로 조인할 때는 필요한 로그를 모두 확보한 뒤 정렬할 수 있습니다. 실시간에서는 DNS 응답이 08:00:00에 있었지만 수집기로는 08:00:07에 도착하고, 연결은 08:00:04에 시작해 08:00:05에 먼저 도착할 수 있습니다. 동일한 4초 조건의 사례인데 단순 스트림 처리에서는 먼저 온 연결을 놓칩니다. 사건 시각, 도착 시각, 수집 지연의 허용 범위를 각각 정하면 한동안 검토를 보류하거나 늦은 기록으로 후보를 갱신할 수 있습니다.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="실습 비교표"><table>
+<thead>
+<tr>
+<th>사건 시각</th>
+<th>도착 시각</th>
+<th>상태에서 해야 할 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08:00:04 연결 C1</td>
+<td>08:00:05</td>
+<td>아직 DNS 후보가 없음을 기록</td>
+</tr>
+<tr>
+<td>08:00:00 DNS D1</td>
+<td>08:00:07</td>
+<td>보류 중 C1과 사건 시각으로 대조</td>
+</tr>
+<tr>
+<td>08:00:00 DNS D1 중복 수신</td>
+<td>08:00:08</td>
+<td>동일 센서·이벤트 키로 중복 여부 확인</td>
+</tr>
+<tr>
+<td>08:05:04 연결 C2</td>
+<td>08:05:05</td>
+<td>D1 범위 만료 확인, 새 기록 D3와 대조</td>
+</tr>
+</tbody>
+</table></div>
+<p>같은 연결을 늦게 다시 계산했을 때 같은 후보를 추가로 알리는지, 앞 사건을 갱신하는지 결정해야 합니다. 한 번의 입력 누락과 지연을 구분하기 위해 대기 건수와 평균·상위 지연, 만료된 상태 수를 기록합니다. 관측 데이터가 임계치를 넘어서 상태를 정리했다면, 어떤 시간 구간이나 자산 결과에 영향이 있었는지도 함께 남깁니다.</p>
+</section>
+
+<section id="practice-4"><h2>TTL 경계와 복수 결과의 정확한 의미를 씁니다</h2>
+<p>D1은 08:00:00에 TTL 180초로 .30을 응답했습니다. 예를 들어 정확히 08:02:00에 새 연결이 나오면 TTL 범위 180초 안에 있더라도 위 코드의 120초 후보 창의 끝에 도달해 빠집니다. 코드의 <code>&lt;</code>가 어떤 경계 시각을 제외하는지 직접 비교하세요. 119초에는 범위에 들어오고 120초부터 빠집니다. 이것은 만료 및 후보 창을 직접 정의한 결과입니다. 운영 룰에서 정책 문서와 구현이 다르면 나중에 동일 경계에서 결과를 재현하기 어려워집니다.</p>
+<p>응답에서 주소가 두 개 이상의 A 레코드로 돌아올 때는 각 주소를 따로 비교합니다. 같은 이름이 새 응답으로 다른 주소를 돌려주면 이전 응답을 언제까지 후보로 유지할지 리졸버·클라이언트 동작에 맞춰 정합니다. 이미 TTL에 맞는 주소·시각에 해당하는 이름 둘이 남았다면, 하나를 무작정 최신값으로 덮기 전에 TLS 이름 또는 앱 요청 키를 묻습니다. 후보의 다중성을 보존하면 이후 분석자가 원본 답의 수를 오해하지 않습니다.</p>
+<p><strong>실습 변형.</strong> 위 코드의 <code>min(120, ttl)</code>을 <code>min(360, ttl)</code>로 바꾸면 C3가 살아날까요? D3의 TTL이 120초여서 그대로 빠집니다. 창을 늘리는 것과 TTL 근거를 무시하는 것은 서로 다른 변경이며, 둘 중 무엇이 후보 수를 바꿨는지 반드시 구분합니다. 시간 창 안에 저절로 인과관계가 생기지는 않으므로 다음 단계의 종단 증거도 남겨야 합니다.</p>
+</section>
+
 <section id="review"><h2>복습과 해설</h2><dl class="glossary">
 <dt>1. 왜 세 이벤트를 한 함수에서 처리하지 않나요?</dt><dd>메시지, DNS, 연결은 서로 다른 시각과 분석기에서 발생합니다. 필요한 최소 상태를 제한된 기간 보존해 독립 이벤트를 이어야 합니다.</dd>
 <dt>2. A 응답 주소가 집합에 있으면 링크 클릭이 확정되나요?</dt><dd>아닙니다. 주소 일치는 상관 후보입니다. 공유 주소, 캐시, 다른 애플리케이션을 배제하고 단말·프록시 증거를 확인해야 합니다.</dd>
