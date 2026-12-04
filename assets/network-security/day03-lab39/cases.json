@@ -1,0 +1,95 @@
+[
+  {
+    "id": "A39-F",
+    "time": "2026-12-04T08:00:04Z",
+    "host": "report-39.example.com",
+    "boot": "B39",
+    "event": 4625,
+    "account": "svc-report",
+    "source": "192.0.2.39"
+  },
+  {
+    "id": "A39-S",
+    "time": "2026-12-04T08:00:12Z",
+    "host": "report-39.example.com",
+    "boot": "B39",
+    "event": 4624,
+    "account": "svc-report",
+    "source": "192.0.2.40",
+    "session": "L39"
+  },
+  {
+    "id": "P39-A",
+    "time": "2026-12-04T08:00:14Z",
+    "host": "report-39.example.com",
+    "boot": "B39",
+    "event": 4688,
+    "session": "L39",
+    "pid": 3240
+  },
+  {
+    "id": "B39-A",
+    "time": "2026-12-04T08:00:16Z",
+    "host": "report-39.example.com",
+    "boot": "B39",
+    "event": 4104,
+    "pid": 3240,
+    "description": "approved status output"
+  },
+  {
+    "id": "B39-X",
+    "time": "2026-12-04T08:00:18Z",
+    "host": "desk-39.example.net",
+    "boot": "B39",
+    "event": 4104,
+    "pid": 3240
+  },
+  {
+    "id": "J39-R",
+    "time": "2026-12-04T08:00:19Z",
+    "host": "files-39.example.com",
+    "boot": "B39",
+    "event": null,
+    "kind": "app",
+    "origin": "A39-S",
+    "outcome": "read_allowed"
+  },
+  {
+    "id": "J39-W",
+    "time": "2026-12-04T08:00:22Z",
+    "host": "files-39.example.com",
+    "boot": "B39",
+    "event": null,
+    "kind": "app",
+    "origin": "A39-S",
+    "outcome": "write_denied"
+  },
+  {
+    "id": "P39-X",
+    "time": "2026-12-04T08:00:15Z",
+    "host": "report-39.example.com",
+    "boot": "old-instance",
+    "event": 4688,
+    "session": "L39",
+    "pid": 3240
+  },
+  {
+    "id": "P39-Y",
+    "time": "2026-12-04T08:00:15Z",
+    "host": "report-39.example.com",
+    "boot": "B39",
+    "event": 4688,
+    "session": "L39-OTHER",
+    "pid": 3240
+  },
+  {
+    "id": "J39-X",
+    "time": "2026-12-04T08:00:20Z",
+    "host": "report-39.example.com",
+    "boot": "B39",
+    "event": null,
+    "kind": "app",
+    "origin": "A39-UNRELATED",
+    "outcome": "read_allowed"
+  }
+]

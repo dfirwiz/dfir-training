@@ -976,47 +976,62 @@
       "day": 3,
       "number": 39,
       "title": "Windows 로그 해석 실습",
-      "status": "planned"
+      "short_title": "Windows 로그 해석 실습",
+      "slug": "day-03-39-windows-log-investigation",
+      "description": "셋째 날 39강. 가상 각 원천에서 로그온·프로세스·스크립트와 실제 업무 결과를 대조합니다.",
+      "status": "published",
+      "updated": "2026-12-04"
     },
     {
       "id": "d3-07",
       "day": 3,
       "number": 40,
-      "title": "로그 수집·파싱·정규화",
+      "title": "로그 수집 경로와 Windows·Linux 전달 방식",
+      "short_title": "로그 수집·전달 경로",
+      "slug": "day-03-40-log-collection-pipeline",
+      "description": "셋째 날 40강. 원천·집계기·색인으로 이어지는 전달과 푸시·풀, 지연과 중복을 비교합니다.",
+      "status": "published",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "d3-07a",
+      "day": 3,
+      "number": 41,
+      "title": "로그 형식과 파싱·색인",
       "status": "planned"
     },
     {
       "id": "d3-08",
       "day": 3,
-      "number": 41,
+      "number": 42,
       "title": "로그 보강과 시각화 실습",
       "status": "planned"
     },
     {
       "id": "d3-09",
       "day": 3,
-      "number": 42,
+      "number": 43,
       "title": "파일의 내용과 형식 식별",
       "status": "planned"
     },
     {
       "id": "d3-10",
       "day": 3,
-      "number": 43,
+      "number": 44,
       "title": "의심스러운 파일의 식별과 취급",
       "status": "planned"
     },
     {
       "id": "d3-11",
       "day": 3,
-      "number": 44,
+      "number": 45,
       "title": "셋째 날 종합 복습",
       "status": "planned"
     },
     {
       "id": "d3-12",
       "day": 3,
-      "number": 45,
+      "number": 46,
       "title": "파일 식별 실습",
       "status": "planned"
     },
@@ -1310,6 +1325,7 @@
         "d3-05p",
         "d3-06",
         "d3-07",
+        "d3-07a",
         "d3-08",
         "d3-09",
         "d3-10",
@@ -1367,6 +1383,6 @@
       ]
     }
   ],
-  "next_lesson": "d3-06",
-  "planning_note": "3권 인쇄 103~104쪽은 37강 초기 Kerberos 감사, 105~108쪽은 38강 서비스 티켓·대상 로그인과 중요 이벤트 정리다. 인쇄 109쪽 Windows 로그 해석 실습부터 이어서 읽는다."
+  "next_lesson": "d3-07a",
+  "planning_note": "3권 인쇄 109~110쪽은 39강 Windows 로그 해석 실습 연결, 111~115쪽은 40강 수집 경로의 개요와 Windows·Linux 전달. 인쇄 116쪽 형식과 파싱·색인부터 이어간다."
 }
