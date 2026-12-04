@@ -30,42 +30,43 @@
   "source_scope": {
     "volume": 3,
     "printed_pages": [
-      109,
-      115
+      116,
+      123
     ],
     "pdf_pages": [
-      111,
-      117
+      118,
+      125
     ],
     "actually_read_printed": [
-      109,
-      110,
-      111,
-      112,
-      113,
-      114,
-      115
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123
     ],
     "read_ahead_printed": [
-      116,
-      116
+      124,
+      129
     ],
-    "workbook_vm_scope": "인쇄 109쪽 실습 연결을 확인했다. 지정 교재 및 관련 작업·검토 기록에서 해당 원본 워크북·가상 위키·Windows EVTX·PCAP·VM을 확보하지 못했다. 새 합성 JSON으로 실습했다."
+    "workbook_vm_scope": "지정 교재 인쇄 116~123쪽을 읽었다. 인쇄 124~129쪽 다음 주제와 실습 지시를 확인. 확인 경로에서 해당 원본 SIEM·별도 워크북·VM·PCAP을 확보하지 못했고 자체 합성 JSON을 검증했다."
   },
   "next_scope": {
     "day": 3,
-    "lesson": 41,
-    "lesson_id": "d3-07a",
-    "topic": "로그 형식과 파싱·색인",
+    "lesson": 43,
+    "lesson_id": "d3-07c",
+    "topic": "로그 저장·보존과 수명주기",
     "volume": 3,
-    "printed_start": 116,
-    "pdf_start": 118,
+    "printed_start": 124,
+    "pdf_start": 126,
     "status": "planned_requires_source_read",
     "batch_lessons": [
-      41,
-      42
+      43,
+      44
     ],
-    "numbering_note": "인쇄 116쪽 형식과 파싱·색인부터 읽으며 정규화·보강·저장과 관련 실습을 순서대로 이어간다."
+    "numbering_note": "인쇄 124쪽 로그 저장과 보존·수명주기부터 읽고 기존 Windows 이후의 보강과 시각화 실습을 교재 순서에 맞춰 진행한다."
   },
   "workflow": "User authorized direct website authoring and publication without a chat draft from lesson 3 onward. Preserve detailed explanations, examples, diagrams, tables, immediate review explanations and current primary-source supplements. Do not expose third-party course identifiers in public content. User requested menu reorganization first and sequential authoring from day one on 2026-11-03. Do not continue day-two lesson seven before day-one lessons. Hourly heartbeat automation-2 is active: continue the next two lessons per run, resuming unfinished work and preserving depth.",
   "build": "python scripts/build_network_security.py",
@@ -165,60 +166,42 @@
       37,
       38,
       39,
-      40
+      40,
+      41,
+      42
     ]
   },
   "menu_reorganized": true,
   "completed_lessons_note": "Legacy numeric IDs are day-two original IDs, not display numbers after splits. New subdivisions use string IDs. Use completed_by_day for displayed numbers.",
-  "active_batch": {
-    "lesson_ids": [
-      "d3-07a",
-      "d3-07b"
-    ],
+  "active_batch": null,
+  "automation_id": "automation-2",
+  "last_publication": {
+    "commit": "133119b4eeb511c6182f163e87ec8ad2519b775b",
     "day": 3,
     "lessons": [
       41,
       42
     ],
-    "status": "publication_pending",
-    "volume": 3,
-    "printed_pages": [
-      116,
-      123
-    ],
-    "pdf_pages": [
-      118,
-      125
-    ]
-  },
-  "automation_id": "automation-2",
-  "last_publication": {
-    "commit": "1d850c07b1dedb2fe1eaee6ac4a397029cc3748b",
-    "day": 3,
-    "lessons": [
-      39,
-      40
-    ],
     "lesson_ids": [
-      "d3-06",
-      "d3-07"
+      "d3-07a",
+      "d3-07b"
     ],
     "deployment": "success",
-    "actions_run": 47237345005,
-    "public_files_checked": 106,
+    "actions_run": 47264524493,
+    "public_files_checked": 108,
     "public_content_match": true,
     "new_figures": 6,
     "new_review_questions": 32,
     "download_files": 4,
-    "html_pages_checked": 92,
-    "previous_bodies_preserved": 88,
-    "new_sections": 17,
-    "new_paragraphs": 91,
+    "html_pages_checked": 94,
+    "previous_bodies_preserved": 90,
+    "new_sections": 16,
+    "new_paragraphs": 80,
     "new_tables": 4,
-    "browser_visual_qa": "로컬 Chrome 320·390·1440px에서 목차·SVG·표와 코드 내부 스크롤·페이지 폭을 확인했다. 390px 그림 두 개를 시각 확인했다.",
-    "synthetic_calculations": "합성 CLI 14회. 호스트·부팅·세션·PID와 거래 후보, 시간 경계와 UTC 변환, 원천 대비 수신·색인, 중복·지연·거부·복구. 비율·큐의 가상 용량과 회복 시간 검산. 입력 해시 4개 유지.",
-    "official_sources_checked": "2026-12-04 Microsoft 이벤트·PowerShell·Windows Event Forwarding, Elastic Winlogbeat 모듈과 처리 구조, rsyslog 8 계열, RFC 5424·5425.",
-    "product_execution": "가상 JSON으로 검증. 실제 Windows 또는 WEF·Syslog 환경·원본 워크북 VM·EVTX·PCAP은 미수행.",
+    "browser_visual_qa": "로컬 Chrome 320·390·1440px에서 목차·SVG·표와 코드 내부 스크롤·페이지 폭을 확인했다. 390px 첫 그림 두 개를 눈으로 확인했다.",
+    "synthetic_calculations": "합성 CLI 14회. CSV 쉼표/열과 JSON 자료형, 검색의 7·6·2/1·1·1, 보강 구간·UTC 오프셋·누락·겹침, 인증 범주와 비율. 입력 해시 4개 유지.",
+    "official_sources_checked": "2026-12-04 RFC 3164·5424·4180·8259, OpenText CEF·IBM LEEF, Elasticsearch keyword, ECS 이벤트, Microsoft ASIM 및 로그온 이벤트.",
+    "product_execution": "가상 JSON으로 검증. 실제 SIEM의 파싱·색인·경보나 서버·워크북 VM·원본 로그·PCAP은 미수행.",
     "execution_environment": "local"
   },
   "completed_lesson_ids_day1": [
@@ -488,6 +471,8 @@
     "d3-05o",
     "d3-05p",
     "d3-06",
-    "d3-07"
+    "d3-07",
+    "d3-07a",
+    "d3-07b"
   ]
 }
