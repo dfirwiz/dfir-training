@@ -1086,82 +1086,97 @@
       "day": 4,
       "number": 1,
       "title": "경보 분류와 우선순위",
-      "status": "planned"
+      "short_title": "경보 분류와 우선순위",
+      "slug": "day-04-01-alert-triage",
+      "description": "넷째 날 1강. 업무 영향·진행 단계·중요 자산으로 확인 순서를 정합니다.",
+      "status": "published",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "d4-01b",
+      "day": 4,
+      "number": 2,
+      "title": "경보 비교와 재평가",
+      "short_title": "경보 비교와 재평가",
+      "slug": "day-04-02-alert-comparison",
+      "description": "넷째 날 2강. 같은 단계와 낮은 빈도의 경보를 관측 단위별로 비교합니다.",
+      "status": "published",
+      "updated": "2026-12-04"
     },
     {
       "id": "d4-02",
       "day": 4,
-      "number": 2,
+      "number": 3,
       "title": "인식·기억·판단이 조사에 미치는 영향",
       "status": "planned"
     },
     {
       "id": "d4-03",
       "day": 4,
-      "number": 3,
+      "number": 4,
       "title": "보안 분석을 돕는 모델과 개념",
       "status": "planned"
     },
     {
       "id": "d4-04",
       "day": 4,
-      "number": 4,
+      "number": 5,
       "title": "경보 분류 실습",
       "status": "planned"
     },
     {
       "id": "d4-05",
       "day": 4,
-      "number": 5,
+      "number": 6,
       "title": "구조화된 분석 기법",
       "status": "planned"
     },
     {
       "id": "d4-06",
       "day": 4,
-      "number": 6,
+      "number": 7,
       "title": "조사 질문을 세우고 증거 찾기",
       "status": "planned"
     },
     {
       "id": "d4-07",
       "day": 4,
-      "number": 7,
+      "number": 8,
       "title": "조사 중 정보 노출과 운영 보안",
       "status": "planned"
     },
     {
       "id": "d4-08",
       "day": 4,
-      "number": 8,
+      "number": 9,
       "title": "구조화된 분석 실습",
       "status": "planned"
     },
     {
       "id": "d4-09",
       "day": 4,
-      "number": 9,
+      "number": 10,
       "title": "침입 흔적의 발견과 범위 확인",
       "status": "planned"
     },
     {
       "id": "d4-10",
       "day": 4,
-      "number": 10,
+      "number": 11,
       "title": "사건 종결과 품질 검토",
       "status": "planned"
     },
     {
       "id": "d4-11",
       "day": 4,
-      "number": 11,
+      "number": 12,
       "title": "넷째 날 종합 복습",
       "status": "planned"
     },
     {
       "id": "d4-12",
       "day": 4,
-      "number": 12,
+      "number": 13,
       "title": "조사 정보 수집과 기록 실습",
       "status": "planned"
     },
@@ -1388,6 +1403,7 @@
       "description": "우선순위를 정하고, 편향과 관측 한계를 고려하며 조사 결과를 기록합니다.",
       "lesson_ids": [
         "d4-01",
+        "d4-01b",
         "d4-02",
         "d4-03",
         "d4-04",
@@ -1431,6 +1447,6 @@
       ]
     }
   ],
-  "next_lesson": "d4-01",
-  "planning_note": "3권 인쇄 169~170쪽은 47강 종합 복습, 171쪽은 48강 파일 식별 실습 연결. 다음은 4권 인쇄 5쪽의 경보 분류와 우선순위."
+  "next_lesson": "d4-02",
+  "planning_note": "4권 인쇄 5~13쪽은 넷째 날 1강 경보 분류와 우선순위, 14~22쪽은 2강 경보 비교와 재평가. 다음은 인쇄 23쪽의 인식·기억과 조사."
 }

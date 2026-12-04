@@ -1,0 +1,62 @@
+{
+  "inventory": [
+    {
+      "asset": "edge.example.org",
+      "tier": "ordinary",
+      "start": "2026-12-04T00:00:00Z",
+      "end": "2026-12-04T10:00:00Z"
+    },
+    {
+      "asset": "docs.example.org",
+      "tier": "critical",
+      "start": "2026-12-04T00:00:00Z",
+      "end": "2026-12-04T10:00:00Z"
+    },
+    {
+      "asset": "records.example.org",
+      "tier": "critical",
+      "start": "2026-12-04T00:00:00Z",
+      "end": "2026-12-04T10:00:00Z"
+    },
+    {
+      "asset": "relay.example.org",
+      "tier": "critical",
+      "start": "2026-12-04T00:00:00Z",
+      "end": "2026-12-04T09:00:00Z"
+    }
+  ],
+  "queue": [
+    {
+      "id": "A",
+      "asset": "edge.example.org",
+      "time": "2026-12-04T09:00:00Z",
+      "stage": "attempt",
+      "corroborated": false,
+      "approval": "matched"
+    },
+    {
+      "id": "B",
+      "asset": "docs.example.org",
+      "time": "2026-12-04T09:00:05Z",
+      "stage": "session",
+      "corroborated": false,
+      "approval": "unknown"
+    },
+    {
+      "id": "C",
+      "asset": "records.example.org",
+      "time": "2026-12-04T09:00:09Z",
+      "stage": "result",
+      "corroborated": true,
+      "approval": "unmatched"
+    },
+    {
+      "id": "D",
+      "asset": "relay.example.org",
+      "time": "2026-12-04T09:00:00Z",
+      "stage": "attempt",
+      "corroborated": false,
+      "approval": "unknown"
+    }
+  ]
+}

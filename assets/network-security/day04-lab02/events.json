@@ -1,0 +1,74 @@
+[
+  {
+    "source": "edge-sensor.example.org",
+    "event_id": "E1",
+    "time": "2026-12-04T09:00:05Z",
+    "kind": "edge_notice",
+    "session": "f1",
+    "asset": "edge.example.org"
+  },
+  {
+    "source": "edge-sensor.example.org",
+    "event_id": "E2",
+    "time": "2026-12-04T09:00:10Z",
+    "kind": "edge_notice",
+    "session": "f1",
+    "asset": "edge.example.org"
+  },
+  {
+    "source": "edge-sensor.example.org",
+    "event_id": "E3",
+    "time": "2026-12-04T09:00:13Z",
+    "kind": "edge_notice",
+    "session": "f1",
+    "asset": "edge.example.org"
+  },
+  {
+    "source": "edge-sensor.example.org",
+    "event_id": "E4",
+    "time": "2026-12-04T09:00:45Z",
+    "kind": "edge_notice",
+    "session": "f2",
+    "asset": "edge.example.org"
+  },
+  {
+    "source": "dlp.example.org",
+    "event_id": "P1",
+    "time": "2026-12-04T09:02:20Z",
+    "kind": "transfer_notice",
+    "session": "p1",
+    "asset": "records.example.org"
+  },
+  {
+    "source": "s1.example.org",
+    "event_id": "T1",
+    "time": "2026-12-04T09:03:00Z",
+    "kind": "auth_notice",
+    "session": "s1",
+    "asset": "id.example.org"
+  },
+  {
+    "source": "s2.example.org",
+    "event_id": "T1",
+    "time": "2026-12-04T09:03:40Z",
+    "kind": "auth_notice",
+    "session": "s1",
+    "asset": "id.example.org"
+  },
+  {
+    "source": "resolver.example.org",
+    "event_id": "N1",
+    "time": "2026-12-04T09:05:00Z",
+    "kind": "name_notice",
+    "session": null,
+    "asset": "relay.example.org"
+  },
+  {
+    "source": "edge-sensor.example.org",
+    "event_id": "E2",
+    "time": "2026-12-04T09:00:10Z",
+    "kind": "edge_notice",
+    "session": "f1",
+    "asset": "edge.example.org"
+  }
+]
