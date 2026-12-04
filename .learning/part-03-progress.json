@@ -147,7 +147,13 @@
       54,
       55
     ],
-    "status": "publication_pending",
-    "review": ".learning/reviews/day-three-depth-13-16-20261204.md"
+    "status": "published",
+    "review": ".learning/reviews/day-three-depth-13-16-20261204.md",
+    "deployment": "success",
+    "content_commit": "0d4ce5a8b89064ead37c09f29cd920de616deeeb",
+    "deployment_run": "https://github.com/dfirwiz/dfir-training/actions/runs/47332822365",
+    "verified_date": "2026-12-04",
+    "public_checks": "Five HTML pages and two synthetic PCAPs matched the deployed content. Desktop navigation and new sections verified at 1363 CSS pixels.",
+    "narrow_viewport": "not_checked"
   }
 }
