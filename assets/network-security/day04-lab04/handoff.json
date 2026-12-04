@@ -1,0 +1,81 @@
+{
+  "records": [
+    {
+      "id": "AUTH-1",
+      "time": "2026-12-04T11:18:02Z",
+      "host": "files.example.org",
+      "boot": "Boot-A",
+      "session": "9",
+      "source": "authentication"
+    },
+    {
+      "id": "APP-1",
+      "time": "2026-12-04T11:19:01Z",
+      "host": "files.example.org",
+      "boot": "Boot-A",
+      "session": "9",
+      "source": "application"
+    },
+    {
+      "id": "RELAY-1",
+      "time": "2026-12-04T11:20:02Z",
+      "host": "relay.example.org",
+      "boot": "Boot-B",
+      "session": "9",
+      "source": "relay"
+    },
+    {
+      "id": "AUTH-2",
+      "time": "2026-12-04T11:24:12Z",
+      "host": "files.example.org",
+      "boot": "Boot-C",
+      "session": "9",
+      "source": "authentication"
+    },
+    {
+      "id": "APP-2",
+      "time": "2026-12-04T11:25:14Z",
+      "host": "files.example.org",
+      "boot": "Boot-C",
+      "session": "9",
+      "source": "application"
+    },
+    {
+      "id": "DNS-1",
+      "time": "2026-12-04T11:25:16Z",
+      "host": "dns.example.org",
+      "boot": null,
+      "session": null,
+      "source": "resolver"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "state": "checked",
+      "evidence": [
+        "AUTH-1",
+        "AUTH-2"
+      ],
+      "prompt": "Confirm the two boot epochs in the given inventory"
+    },
+    {
+      "id": "Q2",
+      "state": "open",
+      "evidence": [
+        "APP-1",
+        "RELAY-1"
+      ],
+      "prompt": "Check shared request ID across relay and file server"
+    },
+    {
+      "id": "Q3",
+      "state": "open",
+      "evidence": [
+        "APP-2",
+        "DNS-1"
+      ],
+      "prompt": "Check endpoint and DNS observation scope"
+    }
+  ]
+}

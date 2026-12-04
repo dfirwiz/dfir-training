@@ -1,0 +1,56 @@
+[
+  {
+    "id": "A1",
+    "kind": "identity",
+    "result": "failure",
+    "source": "id.example.org",
+    "subject": "report-bot",
+    "host_ip": "192.0.2.43",
+    "time": "2026-12-04T11:00:10Z"
+  },
+  {
+    "id": "A2",
+    "kind": "identity",
+    "result": "failure",
+    "source": "id.example.org",
+    "subject": "report-bot",
+    "host_ip": "192.0.2.43",
+    "time": "2026-12-04T11:01:00Z"
+  },
+  {
+    "id": "A3",
+    "kind": "identity",
+    "result": "success",
+    "source": "id.example.org",
+    "subject": "report-bot",
+    "host_ip": "192.0.2.43",
+    "time": "2026-12-04T11:03:12Z"
+  },
+  {
+    "id": "R1",
+    "kind": "resolver",
+    "result": "answer",
+    "source": "dns.example.org",
+    "subject": "report-bot",
+    "host_ip": "192.0.2.43",
+    "time": "2026-12-04T11:03:15Z"
+  },
+  {
+    "id": "F1",
+    "kind": "firewall",
+    "result": "allowed",
+    "source": "edge.example.org",
+    "subject": "report-bot",
+    "host_ip": "192.0.2.43",
+    "time": "2026-12-04T11:04:03Z"
+  },
+  {
+    "id": "S1",
+    "kind": "application",
+    "result": "response_recorded",
+    "source": "reports.example.org",
+    "subject": "report-bot",
+    "host_ip": "192.0.2.43",
+    "time": "2026-12-04T11:05:00Z"
+  }
+]
