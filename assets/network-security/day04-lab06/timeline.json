@@ -1,0 +1,26 @@
+[
+  {
+    "id": "A",
+    "host": "docs.example.org",
+    "received": "2026-12-04T12:00:00Z",
+    "applied": "2026-12-04T12:08:00Z",
+    "verified": "2026-12-04T12:13:00Z",
+    "recovered": "2026-12-04T12:41:00Z"
+  },
+  {
+    "id": "B",
+    "host": "portal.example.org",
+    "received": "2026-12-04T12:00:00Z",
+    "applied": "2026-12-04T12:02:00Z",
+    "verified": null,
+    "recovered": null
+  },
+  {
+    "id": "C",
+    "host": "archive.example.org",
+    "received": "2026-12-04T12:00:00Z",
+    "applied": "2026-12-04T12:03:00Z",
+    "verified": "2026-12-04T12:03:00Z",
+    "recovered": null
+  }
+]

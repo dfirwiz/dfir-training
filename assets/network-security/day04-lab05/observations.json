@@ -1,0 +1,45 @@
+{
+  "points": [
+    "edge",
+    "gateway",
+    "endpoint"
+  ],
+  "observations": [
+    {
+      "id": "E1",
+      "point": "edge",
+      "fact": "allowed flow from 192.0.2.45 to 198.51.100.45",
+      "outcome": false
+    },
+    {
+      "id": "E2",
+      "point": "edge",
+      "fact": "encrypted transport metadata; application body unavailable",
+      "outcome": false
+    },
+    {
+      "id": "G1",
+      "point": "gateway",
+      "fact": "request ID Q45 for archive.example.org",
+      "outcome": false
+    },
+    {
+      "id": "G2",
+      "point": "gateway",
+      "fact": "message ID M45 and attachment label Z45",
+      "outcome": false
+    },
+    {
+      "id": "G3",
+      "point": "gateway",
+      "fact": "container manifest mentions item T45",
+      "outcome": false
+    },
+    {
+      "id": "H1",
+      "point": "endpoint",
+      "fact": "application file-open observation; object linkage pending",
+      "outcome": true
+    }
+  ]
+}
