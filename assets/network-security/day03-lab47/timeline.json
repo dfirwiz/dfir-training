@@ -1,0 +1,74 @@
+[
+  {
+    "source": "resolver.example.org",
+    "id": "R1",
+    "time": "2026-12-04T08:00:00Z",
+    "action": "name_resolution",
+    "asset": "files.example.org",
+    "context_ip": "192.0.2.47"
+  },
+  {
+    "source": "firewall.example.org",
+    "id": "F1",
+    "time": "2026-12-04T08:01:10Z",
+    "action": "allowed_flow",
+    "asset": "files.example.org",
+    "context_ip": "192.0.2.47"
+  },
+  {
+    "source": "dc.example.org",
+    "id": "D1",
+    "time": "2026-12-04T08:02:15Z",
+    "action": "service_ticket_success",
+    "asset": "files.example.org",
+    "context_ip": "192.0.2.47"
+  },
+  {
+    "source": "files.example.org",
+    "id": "W1",
+    "time": "2026-12-04T08:02:20Z",
+    "action": "target_logon",
+    "asset": "files.example.org",
+    "context_ip": "192.0.2.47"
+  },
+  {
+    "source": "relay.example.org",
+    "id": "L1",
+    "time": "2026-12-04T08:02:45Z",
+    "action": "service_restart",
+    "asset": "relay.example.org",
+    "context_ip": "192.0.2.47"
+  },
+  {
+    "source": "files.example.org",
+    "id": "S1",
+    "time": "2026-12-04T08:03:00Z",
+    "action": "file_read_success",
+    "asset": "files.example.org",
+    "context_ip": "192.0.2.47"
+  },
+  {
+    "source": "proxy.example.org",
+    "id": "P1",
+    "time": "2026-12-04T08:04:00Z",
+    "action": "fragment_saved",
+    "asset": "files.example.org",
+    "context_ip": "192.0.2.47"
+  },
+  {
+    "source": "host-47.example.org",
+    "id": "E1",
+    "time": "2026-12-04T08:05:30Z",
+    "action": "viewer_started",
+    "asset": "host-47.example.org",
+    "context_ip": "192.0.2.47"
+  },
+  {
+    "source": "dc.example.org",
+    "id": "D1",
+    "time": "2026-12-04T08:02:15Z",
+    "action": "service_ticket_success",
+    "asset": "files.example.org",
+    "context_ip": "192.0.2.47"
+  }
+]

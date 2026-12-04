@@ -1064,14 +1064,22 @@
       "day": 3,
       "number": 47,
       "title": "셋째 날 종합 복습",
-      "status": "planned"
+      "short_title": "셋째 날 종합 복습",
+      "slug": "day-03-47-endpoint-evidence-review",
+      "description": "셋째 날 47강. 단말·인증·업무 로그와 파일의 관측 범위를 한 사례에서 대조합니다.",
+      "status": "published",
+      "updated": "2026-12-04"
     },
     {
       "id": "d3-12",
       "day": 3,
       "number": 48,
       "title": "파일 식별 실습",
-      "status": "planned"
+      "short_title": "파일 식별 실습",
+      "slug": "day-03-48-file-identification-lab",
+      "description": "셋째 날 48강. 자체 가상 표본으로 파일 바이트·CRC·해시와 수집 범위를 비교합니다.",
+      "status": "published",
+      "updated": "2026-12-04"
     },
     {
       "id": "d4-01",
@@ -1423,6 +1431,6 @@
       ]
     }
   ],
-  "next_lesson": "d3-11",
-  "planning_note": "3권 인쇄 131~146쪽은 45강 파일 내용과 형식 식별, 147~168쪽은 46강 의심스러운 파일의 식별과 취급. 다음은 인쇄 169쪽부터 셋째 날 종합 복습."
+  "next_lesson": "d4-01",
+  "planning_note": "3권 인쇄 169~170쪽은 47강 종합 복습, 171쪽은 48강 파일 식별 실습 연결. 다음은 4권 인쇄 5쪽의 경보 분류와 우선순위."
 }
