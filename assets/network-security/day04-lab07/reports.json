@@ -1,0 +1,44 @@
+{
+  "reports": [
+    {
+      "id": "R1",
+      "infra": "delivery.example.org",
+      "capability": "scheduled_transfer",
+      "start": "2026-12-04T12:00:00Z",
+      "end": "2026-12-04T13:00:00Z"
+    },
+    {
+      "id": "R2",
+      "infra": "files.example.org",
+      "capability": "archive_read",
+      "start": "2026-12-04T12:00:00Z",
+      "end": "2026-12-04T14:00:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "O1",
+      "infra": "DELIVERY.EXAMPLE.ORG.",
+      "capability": "scheduled_transfer",
+      "time": "2026-12-04T12:30:00Z"
+    },
+    {
+      "id": "O2",
+      "infra": "delivery.example.org",
+      "capability": "scheduled_transfer",
+      "time": "2026-12-04T13:00:00Z"
+    },
+    {
+      "id": "O3",
+      "infra": "files.example.org",
+      "capability": null,
+      "time": "2026-12-04T12:35:00Z"
+    },
+    {
+      "id": "O4",
+      "infra": "help.example.org",
+      "capability": "archive_read",
+      "time": "2026-12-04T12:50:00Z"
+    }
+  ]
+}

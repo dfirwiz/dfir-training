@@ -1,0 +1,36 @@
+{
+  "evidence": {
+    "approval": "confirmed",
+    "app_result": "unknown",
+    "server_request": "gap",
+    "app_export": "confirmed",
+    "backup_copy": "confirmed",
+    "restore_test": "gap"
+  },
+  "checks": [
+    {
+      "id": "change_proven",
+      "op": "all",
+      "evidence": [
+        "approval",
+        "app_result"
+      ]
+    },
+    {
+      "id": "request_trace",
+      "op": "any",
+      "evidence": [
+        "server_request",
+        "app_export"
+      ]
+    },
+    {
+      "id": "restoration",
+      "op": "all",
+      "evidence": [
+        "backup_copy",
+        "restore_test"
+      ]
+    }
+  ]
+}

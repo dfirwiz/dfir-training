@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="565" viewBox="0 0 400 565" role="img" aria-labelledby="title desc">
+<title id="title">두 가지 방어 확인 질문</title>
+<desc id="desc">왼쪽 AND는 승인 기록과 업무 결과가 모두 필요합니다. 오른쪽 OR는 서버 기록과 검증한 앱 사본 중 한 경로를 확인합니다.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="#dff673" stroke-width="1.5"/></marker></defs>
+<rect x="2" y="2" width="396" height="561" rx="18" fill="#251e34"/>
+<g fill="#36294a" stroke="#9277b2">
+<rect x="20" y="83" width="170" height="75" rx="11"/>
+<rect x="210" y="83" width="170" height="75" rx="11"/>
+<rect x="20" y="230" width="170" height="73" rx="11"/>
+<rect x="210" y="230" width="170" height="73" rx="11"/>
+<rect x="20" y="358" width="170" height="73" rx="11"/>
+<rect x="210" y="358" width="170" height="73" rx="11"/>
+</g>
+<g fill="none" stroke="#dff673" stroke-width="2" marker-end="url(#arrow)">
+<path d="M105 158 V208 H36 V230"/><path d="M105 158 V208 H199 V340 H36 V358"/>
+<path d="M295 158 V208 H226 V230"/><path d="M295 158 V208 H392 V340 H226 V358"/>
+</g>
+<g text-anchor="middle" font-family="Malgun Gothic,sans-serif" font-size="17" fill="#f9f4ff">
+<text x="200" y="47" font-size="21" font-weight="bold">두 가지 방어 확인 질문</text>
+<text x="105" y="114" font-weight="bold">변경 확인 · AND</text><text x="105" y="138">두 근거 모두</text>
+<text x="295" y="114" font-weight="bold">요청 ID · OR</text><text x="295" y="138">한 경로 이상</text>
+<text x="105" y="261">승인 기록</text><text x="105" y="283">당시 승인 범위</text>
+<text x="295" y="261">서버 기록</text><text x="295" y="283">요청 ID</text>
+<text x="105" y="389">업무 결과</text><text x="105" y="411">같은 요청의 효과</text>
+<text x="295" y="389">검증한 앱 사본</text><text x="295" y="411">같은 요청 ID</text>
+<text x="200" y="487">단위: 가상 확인 질문과 근거</text>
+<text x="200" y="515">화살표는 확인할 근거를 가리킴</text>
+</g></svg>
