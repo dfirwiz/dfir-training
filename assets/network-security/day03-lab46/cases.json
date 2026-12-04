@@ -1,0 +1,29 @@
+{
+  "reference": "CASE-46\n",
+  "observations": [
+    {
+      "id": "mail-copy",
+      "name": "report.txt",
+      "range": "full",
+      "ascii": "CASE-46\n"
+    },
+    {
+      "id": "rename-copy",
+      "name": "memo.bin",
+      "range": "full",
+      "ascii": "CASE-46\n"
+    },
+    {
+      "id": "edited-copy",
+      "name": "report.txt",
+      "range": "full",
+      "ascii": "CASE-47\n"
+    },
+    {
+      "id": "sensor-prefix",
+      "name": "report.txt",
+      "range": "prefix",
+      "ascii": "CASE"
+    }
+  ]
+}

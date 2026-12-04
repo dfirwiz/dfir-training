@@ -1042,14 +1042,22 @@
       "day": 3,
       "number": 45,
       "title": "파일의 내용과 형식 식별",
-      "status": "planned"
+      "short_title": "파일의 내용과 형식 식별",
+      "slug": "day-03-45-file-content-identification",
+      "description": "셋째 날 45강. 가상 바이트 조각의 형식 표식, 구조 경계와 인코딩을 확인합니다.",
+      "status": "published",
+      "updated": "2026-12-04"
     },
     {
       "id": "d3-10",
       "day": 3,
       "number": 46,
       "title": "의심스러운 파일의 식별과 취급",
-      "status": "planned"
+      "short_title": "의심스러운 파일의 식별과 취급",
+      "slug": "day-03-46-suspect-file-handling",
+      "description": "셋째 날 46강. 증거 보전, 내용 해시, 서명과 단말 행동을 원천별로 대조합니다.",
+      "status": "published",
+      "updated": "2026-12-04"
     },
     {
       "id": "d3-11",
@@ -1415,6 +1423,6 @@
       ]
     }
   ],
-  "next_lesson": "d3-09",
-  "planning_note": "3권 인쇄 124~128쪽은 43강 수명주기·저장·보존과 수집 단원 정리, 129~130쪽은 44강 보강·시각화 실습 연결. 인쇄 131쪽 파일 내용과 식별부터 이어간다."
+  "next_lesson": "d3-11",
+  "planning_note": "3권 인쇄 131~146쪽은 45강 파일 내용과 형식 식별, 147~168쪽은 46강 의심스러운 파일의 식별과 취급. 다음은 인쇄 169쪽부터 셋째 날 종합 복습."
 }
