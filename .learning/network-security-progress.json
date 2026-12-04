@@ -30,47 +30,56 @@
   "source_scope": {
     "volume": 4,
     "printed_pages": [
-      38,
-      49
+      50,
+      69
     ],
     "pdf_pages": [
-      40,
-      51
+      52,
+      71
     ],
     "actually_read_printed": [
-      38,
-      39,
-      40,
-      41,
-      42,
-      43,
-      44,
-      45,
-      46,
-      47,
-      48,
-      49
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69
     ],
     "read_ahead_printed": [
-      50,
-      51
+      70,
+      71,
+      72
     ],
-    "workbook_vm_scope": "4권 인쇄 38~49쪽의 일반·침입 단계·방어 모델을 읽었다. 인쇄 50~51쪽의 위협 인텔리전스 전환을 확인했다. 이 회차는 합성 원천이며 별도 워크북·제품·패킷·VM은 검증하지 않았다."
+    "workbook_vm_scope": "4권 인쇄 50~69쪽과 70~72쪽의 실습 전환 안내를 확인했다. 별도 워크북·VM·가상 위키와 센서 원본은 확인 경로에서 확보하지 못했다. 합성 자료를 사용했다."
   },
   "next_scope": {
     "day": 4,
-    "lesson": 7,
-    "lesson_id": "d4-03c",
-    "topic": "위협 인텔리전스와 분석 순환",
+    "lesson": 9,
+    "lesson_id": "d4-04",
+    "topic": "경보 분류 실습",
     "volume": 4,
-    "printed_start": 50,
-    "pdf_start": 52,
+    "printed_start": 70,
+    "pdf_start": 72,
     "status": "planned_requires_source_read",
     "batch_lessons": [
-      7,
-      8
+      9,
+      10
     ],
-    "numbering_note": "5·6강의 모델 구간을 구분했다. 다음은 인쇄 50쪽의 위협 인텔리전스이고 이어지는 모델 범위를 교재에서 실제 확인한다."
+    "numbering_note": "인쇄 70~71쪽 경보 분류 실습 안내부터 읽고, 별도 워크북 접근 여부와 이후 구조화 분석 범위를 다시 확인한다."
   },
   "workflow": "User authorized direct website authoring and publication without a chat draft from lesson 3 onward. Preserve detailed explanations, examples, diagrams, tables, immediate review explanations and current primary-source supplements. Do not expose third-party course identifiers in public content. User requested menu reorganization first and sequential authoring from day one on 2026-11-03. Do not continue day-two lesson seven before day-one lessons. Hourly heartbeat automation-2 is active: continue the next two lessons per run, resuming unfinished work and preserving depth.",
   "build": "python scripts/build_network_security.py",
@@ -186,60 +195,42 @@
       3,
       4,
       5,
-      6
+      6,
+      7,
+      8
     ]
   },
   "menu_reorganized": true,
   "completed_lessons_note": "Legacy numeric IDs are day-two original IDs, not display numbers after splits. New subdivisions use string IDs. Use completed_by_day for displayed numbers.",
-  "active_batch": {
-    "lesson_ids": [
-      "d4-03c",
-      "d4-03d"
-    ],
+  "active_batch": null,
+  "automation_id": "automation-2",
+  "last_publication": {
+    "commit": "1f134a96cbf766968de3034e89ade93fa97a204e",
     "day": 4,
     "lessons": [
       7,
       8
     ],
-    "status": "publication_pending",
-    "volume": 4,
-    "printed_pages": [
-      50,
-      69
-    ],
-    "pdf_pages": [
-      52,
-      71
-    ]
-  },
-  "automation_id": "automation-2",
-  "last_publication": {
-    "commit": "1f749e60da2441889700fc1e436c8c6d1b9a845b",
-    "day": 4,
-    "lessons": [
-      5,
-      6
-    ],
     "lesson_ids": [
-      "d4-03",
-      "d4-03b"
+      "d4-03c",
+      "d4-03d"
     ],
     "deployment": "success",
-    "actions_run": 47325843452,
-    "public_files_checked": 120,
+    "actions_run": 47334567927,
+    "public_files_checked": 122,
     "public_content_match": true,
     "new_figures": 6,
     "new_review_questions": 32,
     "download_files": 4,
-    "html_pages_checked": 106,
-    "previous_bodies_preserved": 102,
-    "new_sections": 13,
-    "new_paragraphs": 66,
+    "html_pages_checked": 108,
+    "previous_bodies_preserved": 104,
+    "new_sections": 12,
+    "new_paragraphs": 64,
     "new_tables": 4,
-    "browser_visual_qa": "Chrome 320·390·1440px에서 목차·SVG·내부 스크롤과 페이지 너비를 확인했다. 390px 통신 계층과 시간선 도식 시각 점검.",
-    "synthetic_calculations": "합성 CLI 15회. 선택된 관측점·결과·입력 오류, 적용과 효과 사이 시간·UTC·소수 초·0초·결측. 입력 4개 해시 유지.",
-    "official_sources_checked": "2026-12-04 RFC 1122·2045·2046·8446, Boyd·Lockheed Martin 원 자료, NIST CSF 1.1·2.0과 SP 800-61 Rev. 2·3.",
-    "product_execution": "합성 Python 실습. 실제 센서·서버·VM·패킷·원본 워크북 실행 없음.",
+    "browser_visual_qa": "Chrome 320·390·1440px에서 목차·SVG·내부 스크롤과 페이지 폭을 확인했다. 390px 정보 순환과 AND/OR 갈래 관측.",
+    "synthetic_calculations": "합성 CLI 16회. 지표 기간과 시간대·도메인 범위·기능 비교, AND/OR의 세 상태와 오류. 입력 4개 무변경.",
+    "official_sources_checked": "2026-12-04 CISA 공개 정보 순환, FIRST TLP 2.0, Roberts·Brown, Diamond Model, Lambert·Schneier, EFF·OWASP, Bianco 및 MITRE v20.1·v18 개편.",
+    "product_execution": "합성 Python 실습. 실제 네트워크 조회·VM·패킷·별도 워크북·운영 정책 시험 없음.",
     "execution_environment": "local"
   },
   "completed_lesson_ids_day1": [
@@ -629,6 +620,8 @@
     "d4-02",
     "d4-02b",
     "d4-03",
-    "d4-03b"
+    "d4-03b",
+    "d4-03c",
+    "d4-03d"
   ]
 }
