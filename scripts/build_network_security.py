@@ -51,6 +51,7 @@ from blue_team_account_defender_diagrams import build_account_defender
 from blue_team_powershell_kerberos_diagrams import build_powershell_kerberos
 from blue_team_kerberos_audit_diagrams import build_kerberos_audit
 from blue_team_windows_pipeline_diagrams import build_windows_pipeline
+from blue_team_formats_normalization_diagrams import build_formats_normalization
 from blue_team_course_menu import sidebar_menu, overview_body, home_card, MENU_CSS
 TITLE = '블루팀 필수 지식: 보안 운영과 분석'
 OUT = ROOT/'courses/network-security'
@@ -132,6 +133,7 @@ build_account_defender(ASSETS)
 build_powershell_kerberos(ASSETS)
 build_kerberos_audit(ASSETS)
 build_windows_pipeline(ASSETS)
+build_formats_normalization(ASSETS)
 
 def inline(s):
     s=escape(s)
@@ -142,7 +144,7 @@ def inline(s):
     s=re.sub(r'`([^`]+)`',protect,s)
     s=re.sub(r'\*\*([^*]+)\*\*',r'<strong>\1</strong>',s)
     s=re.sub(r'\x00(\d+)\x00',lambda m:'<code>'+code[int(m.group(1))]+'</code>',s)
-    s=re.sub(r'\[([^\]]+)\]\((https://[^\s)]+|\.\./\.\./assets/network-security/(?:lab05|lab10|lab14|lab16|lab18|lab20|lab22|lab24|lab26|day02-lab08|day02-lab10|day02-lab11|day02-lab12|day02-lab13|day02-lab14|day02-lab15|day02-lab16|day02-lab17|day02-lab18|day02-lab19|day02-lab20|day02-lab21|day02-lab22|day02-lab23|day02-lab24|day03-lab01|day03-lab02|day03-lab03|day03-lab04|day03-lab05|day03-lab06|day03-lab07|day03-lab08|day03-lab09|day03-lab10|day03-lab11|day03-lab12|day03-lab13|day03-lab14|day03-lab15|day03-lab16|day03-lab17|day03-lab18|day03-lab19|day03-lab20|day03-lab21|day03-lab22|day03-lab23|day03-lab24|day03-lab25|day03-lab26|day03-lab27|day03-lab28|day03-lab29|day03-lab30|day03-lab31|day03-lab32|day03-lab33|day03-lab34|day03-lab35|day03-lab36|day03-lab37|day03-lab38|day03-lab39|day03-lab40)/[A-Za-z0-9_.-]+)\)',r'<a href="\2">\1</a>',s)
+    s=re.sub(r'\[([^\]]+)\]\((https://[^\s)]+|\.\./\.\./assets/network-security/(?:lab05|lab10|lab14|lab16|lab18|lab20|lab22|lab24|lab26|day02-lab08|day02-lab10|day02-lab11|day02-lab12|day02-lab13|day02-lab14|day02-lab15|day02-lab16|day02-lab17|day02-lab18|day02-lab19|day02-lab20|day02-lab21|day02-lab22|day02-lab23|day02-lab24|day03-lab01|day03-lab02|day03-lab03|day03-lab04|day03-lab05|day03-lab06|day03-lab07|day03-lab08|day03-lab09|day03-lab10|day03-lab11|day03-lab12|day03-lab13|day03-lab14|day03-lab15|day03-lab16|day03-lab17|day03-lab18|day03-lab19|day03-lab20|day03-lab21|day03-lab22|day03-lab23|day03-lab24|day03-lab25|day03-lab26|day03-lab27|day03-lab28|day03-lab29|day03-lab30|day03-lab31|day03-lab32|day03-lab33|day03-lab34|day03-lab35|day03-lab36|day03-lab37|day03-lab38|day03-lab39|day03-lab40|day03-lab41|day03-lab42)/[A-Za-z0-9_.-]+)\)',r'<a href="\2">\1</a>',s)
     return s
 
 def render(md, expected_mermaid=0):

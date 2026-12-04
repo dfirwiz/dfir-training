@@ -1,0 +1,44 @@
+[
+  {
+    "id": "F41-A",
+    "dataset": "proxy",
+    "format": "csv",
+    "raw": "mina,192.0.2.41,/reports/summary,200"
+  },
+  {
+    "id": "F41-B",
+    "dataset": "proxy",
+    "format": "json",
+    "raw": "{\"actor\":\"jisu\",\"client\":{\"ip\":\"192.0.2.41\"},\"path\":\"/mina-guide\",\"http_status\":200}"
+  },
+  {
+    "id": "F41-C",
+    "dataset": "proxy",
+    "format": "csv",
+    "raw": "mina,192.0.2.41,\"/reports/summary,dec\",200"
+  },
+  {
+    "id": "F41-D",
+    "dataset": "service",
+    "format": "text",
+    "raw": "Dec 04 02:10:01 edge-41.example.com collector: read completed for mina"
+  },
+  {
+    "id": "F41-E",
+    "dataset": "proxy",
+    "format": "json",
+    "raw": "{\"actor\":\"mina\""
+  },
+  {
+    "id": "F41-F",
+    "dataset": "proxy",
+    "format": "json",
+    "raw": "{\"actor\":\"minah\",\"client\":{\"ip\":\"192.0.2.41\"},\"path\":\"/reports/summary\",\"http_status\":200}"
+  },
+  {
+    "id": "F41-G",
+    "dataset": "proxy",
+    "format": "csv",
+    "raw": "mina,192.0.2.41,/reports/summary,unavailable"
+  }
+]

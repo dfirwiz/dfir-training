@@ -1,0 +1,92 @@
+{
+  "events": [
+    {
+      "id": "W42-F",
+      "source": "windows",
+      "time": "2026-12-04T03:14:59Z",
+      "record": {
+        "TargetUserName": "mina",
+        "IpAddress": "::ffff:192.0.2.42",
+        "EventID": 4625
+      }
+    },
+    {
+      "id": "L42-F",
+      "source": "linux",
+      "time": "2026-12-04T03:15:00Z",
+      "record": {
+        "user": "mina",
+        "src_ip": "192.0.2.42",
+        "action": "auth_reject"
+      }
+    },
+    {
+      "id": "W42-S",
+      "source": "windows",
+      "time": "2026-12-04T03:16:00Z",
+      "record": {
+        "TargetUserName": "mina",
+        "IpAddress": "192.0.2.42",
+        "EventID": 4624
+      }
+    },
+    {
+      "id": "L42-O",
+      "source": "linux",
+      "time": "2026-12-04T03:16:05Z",
+      "record": {
+        "user": "mina",
+        "src_ip": "192.0.2.42",
+        "action": "session_open"
+      }
+    },
+    {
+      "id": "P42-H",
+      "source": "proxy",
+      "time": "2026-12-04T03:16:10Z",
+      "record": {
+        "actor": "mina",
+        "sourceIP": "192.0.2.42",
+        "status": 200
+      }
+    },
+    {
+      "id": "V42-U",
+      "source": "vpn",
+      "time": "2026-12-04T03:16:15Z",
+      "record": {
+        "account": "mina",
+        "sourceIP": "198.51.100.42",
+        "action": "sign_in",
+        "result": null
+      }
+    },
+    {
+      "id": "V42-S",
+      "source": "vpn",
+      "time": "2026-12-04T03:16:20Z",
+      "record": {
+        "account": "mina",
+        "sourceIP": "198.51.100.42",
+        "action": "sign_in",
+        "result": "accepted"
+      }
+    }
+  ],
+  "assets": [
+    {
+      "entry": "catalog-42-a",
+      "asset": "device-A",
+      "ip": "192.0.2.42",
+      "start": "2026-12-04T03:00:00Z",
+      "end": "2026-12-04T03:15:00Z"
+    },
+    {
+      "entry": "catalog-42-b",
+      "asset": "device-B",
+      "ip": "192.0.2.42",
+      "start": "2026-12-04T03:15:00Z",
+      "end": "2026-12-04T04:00:00Z"
+    }
+  ]
+}

@@ -998,40 +998,62 @@
       "day": 3,
       "number": 41,
       "title": "로그 형식과 파싱·색인",
+      "short_title": "로그 형식·파싱·색인",
+      "slug": "day-03-41-log-formats-parsing",
+      "description": "셋째 날 41강. 로그의 구조와 파싱 오류, 원시 검색과 자료셋·필드 검색을 대조합니다.",
+      "status": "published",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "d3-07b",
+      "day": 3,
+      "number": 42,
+      "title": "로그 보강과 정규화로 같은 사건 찾기",
+      "short_title": "로그 보강과 정규화",
+      "slug": "day-03-42-log-enrichment-normalization",
+      "description": "셋째 날 42강. 사건 시각에 맞는 보강과 원천별 인증의 의미를 공통 필드로 비교합니다.",
+      "status": "published",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "d3-07c",
+      "day": 3,
+      "number": 43,
+      "title": "로그 저장·보존과 수명주기",
       "status": "planned"
     },
     {
       "id": "d3-08",
       "day": 3,
-      "number": 42,
+      "number": 44,
       "title": "로그 보강과 시각화 실습",
       "status": "planned"
     },
     {
       "id": "d3-09",
       "day": 3,
-      "number": 43,
+      "number": 45,
       "title": "파일의 내용과 형식 식별",
       "status": "planned"
     },
     {
       "id": "d3-10",
       "day": 3,
-      "number": 44,
+      "number": 46,
       "title": "의심스러운 파일의 식별과 취급",
       "status": "planned"
     },
     {
       "id": "d3-11",
       "day": 3,
-      "number": 45,
+      "number": 47,
       "title": "셋째 날 종합 복습",
       "status": "planned"
     },
     {
       "id": "d3-12",
       "day": 3,
-      "number": 46,
+      "number": 48,
       "title": "파일 식별 실습",
       "status": "planned"
     },
@@ -1326,6 +1348,8 @@
         "d3-06",
         "d3-07",
         "d3-07a",
+        "d3-07b",
+        "d3-07c",
         "d3-08",
         "d3-09",
         "d3-10",
@@ -1383,6 +1407,6 @@
       ]
     }
   ],
-  "next_lesson": "d3-07a",
-  "planning_note": "3권 인쇄 109~110쪽은 39강 Windows 로그 해석 실습 연결, 111~115쪽은 40강 수집 경로의 개요와 Windows·Linux 전달. 인쇄 116쪽 형식과 파싱·색인부터 이어간다."
+  "next_lesson": "d3-07c",
+  "planning_note": "3권 인쇄 116~120쪽은 41강 비정형·구조화 로그·CEF/LEEF·파싱·색인, 121~123쪽은 42강 보강·상관·필드/범주 정규화다. 인쇄 124쪽 저장·보존부터 이어간다."
 }
