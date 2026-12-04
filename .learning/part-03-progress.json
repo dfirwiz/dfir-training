@@ -155,5 +155,28 @@
     "verified_date": "2026-12-04",
     "public_checks": "Five HTML pages and two synthetic PCAPs matched the deployed content. Desktop navigation and new sections verified at 1363 CSS pixels.",
     "narrow_viewport": "not_checked"
+  },
+  "full_depth_revision": {
+    "scope": "All 16 Day 3 lesson bodies. Existing notes and exercises preserved.",
+    "lesson_ids": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55
+    ],
+    "status": "publication_pending",
+    "review": ".learning/reviews/day-three-full-depth-20261204.md"
   }
 }

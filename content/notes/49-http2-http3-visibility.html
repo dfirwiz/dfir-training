@@ -44,6 +44,35 @@
 <p>예를 들어 센서에서 UDP 443의 QUIC 후보 흐름을 봤다면 포트와 대상, 시간, 양방향 여부, 해석기가 실제로 인식한 버전을 적으세요. HTTP/3 사용 여부와 업무 결과를 확인하려면 서버나 프록시의 프로토콜·요청 식별자 로그를 비교합니다. 중간 데이터가 없거나 암호화 때문에 파서가 필드를 내놓지 못해도, 요청이 없었다고 결론 내리지 않습니다.</p>
 </section>
 
+<section id="multiplexed-http2"><h2>6. 응답 순서가 뒤집혀도 HTTP/2 스트림으로 짝을 찾습니다</h2>
+<p>브라우저 로그에 먼저 보낸 요청이 나중에 끝났다고 나옵니다. 같은 TCP 연결 안에서 응답 데이터가 보이는데, 화면 위쪽 요청부터 붙이면 될까요? 카페에서 한 계산대로 두 주문을 받되 준비가 끝난 순서대로 각각 내보내는 상황을 떠올려 보세요. HTTP/2는 같은 연결 안의 요청·응답을 스트림 ID로 구분합니다. 카페 비유와 달리 전송은 TCP 순서에 의존하므로 중간 TCP 바이트가 지연되면 그 뒤의 서로 다른 HTTP/2 스트림도 함께 늦어질 수 있습니다.</p>
+<p>아래는 HTTP/2 해석기가 프레임을 보여 줬다고 가정한 정상 가상 장부입니다. <code>HEADERS</code>는 응용 헤더 정보를, <code>DATA</code>는 본문 데이터를 담습니다. <code>END_STREAM</code>은 현재 방향에서 해당 스트림에 더 보낼 데이터가 없음을 표시합니다. 이 문맥에서는 요청 헤더와 응답 헤더의 역할이 다르므로 같은 <code>HEADERS</code>도 방향과 의사 헤더를 함께 봅니다.</p>
+<div class="diagram" tabindex="0"><svg viewBox="0 0 770 213" role="img" aria-labelledby="mux-lesson-title mux-lesson-desc" style="min-width:685px"><title id="mux-lesson-title">한 HTTP/2 연결 안에서 스트림 1과 3의 응답이 섞이는 예</title><desc id="mux-lesson-desc">가로축은 왼쪽에서 오른쪽으로 늘어나는 상대 시각이다. 위는 스트림 1, 아래는 스트림 3이며 스트림 3이 먼저 끝난다.</desc><g stroke="#648699" stroke-width="2"><path d="M125 76H740 M125 139H740" fill="none"/><path d="M732 69L740 76L732 83 M732 132L740 139L732 146" fill="none"/></g><g fill="#70ceb6"><circle cx="142" cy="76" r="6"/><circle cx="493" cy="76" r="6"/><circle cx="695" cy="76" r="6"/><circle cx="214" cy="139" r="6"/><circle cx="296" cy="139" r="6"/><circle cx="384" cy="139" r="6"/></g><g fill="#e0f5ee" text-anchor="middle" font-size="16"><text x="55" y="82">스트림 1</text><text x="55" y="145">스트림 3</text><text x="142" y="55">0ms 요청</text><text x="493" y="55">18ms 헤더</text><text x="681" y="55">24ms 본문</text><text x="200" y="119">2ms 요청</text><text x="292" y="164">8ms 헤더</text><text x="392" y="119">11ms 본문</text><text x="392" y="195">점은 관측한 HTTP/2 프레임 · 간격은 개념도이며 비례하지 않습니다.</text></g></svg></div>
+<div class="table-wrap" tabindex="0"><table><caption>두 HTTP/2 스트림의 요청·응답과 상대 시각</caption><thead><tr><th scope="col">스트림</th><th scope="col">클라이언트 요청</th><th scope="col">서버 헤더</th><th scope="col">서버 마지막 DATA</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>0ms, <code>GET /reports</code></td><td>18ms, <code>:status 200</code></td><td>24ms, 본문 5바이트, <code>END_STREAM</code></td></tr>
+<tr><th scope="row">3</th><td>2ms, <code>GET /health</code></td><td>8ms, <code>:status 200</code></td><td>11ms, 본문 2바이트, <code>END_STREAM</code></td></tr>
+</tbody></table></div>
+<p>요청 시작부터 마지막 DATA까지 이 지점에서 본 간격은 스트림 1에서 <code>24 − 0 = 24ms</code>, 스트림 3에서 <code>11 − 2 = 9ms</code>입니다. 힌트 없이 앞 요청에 먼저 돌아온 응답을 붙이면 <code>/health</code>의 2바이트가 <code>/reports</code>의 결과가 됩니다. 길이도 따로 계산합니다. 패딩이 없는 DATA에서 본문 길이가 5이면 HTTP/2 프레임 자체의 길이는 <code>9 + 5 = 14바이트</code>입니다. 9는 HTTP/2 프레임의 고정 헤더 길이이고 TCP·IP 헤더는 포함하지 않습니다.</p>
+<p>조건을 바꿔 18ms의 HEADERS가 보이지 않는다고 합시다. 나중에 스트림 1의 DATA를 해석했다면 어느 스트림의 바이트였는지 말할 수 있습니다. 200이라는 응답 상태는 가정할 수 없어요. 이전 TCP 구간부터 누락돼 해석기가 프레임 경계를 잃으면 스트림 ID조차 표시되지 않을 수 있습니다. TLS 경계, 수집 위치, 재조립, 헤더 압축 상태를 확인하고, 복호화할 수 있는 승인 자료가 없으면 서버·프록시의 요청 기록으로 돌아갑니다.</p>
+</section>
+<section id="quic-worked-comparison"><h2>7. HTTP/3에서 TCP 재조립 대신 무엇을 추적할까요?</h2>
+<p>HTTP/3의 아래에는 QUIC이 있고, QUIC의 아래에는 UDP가 있습니다. 스프레드시트로 생각하면 한 파일 안에 여러 시트가 있고 값마다 행 번호가 따로 있는 모습에 가깝습니다. 비유에서 시트는 QUIC의 스트림이고 행 번호는 그 스트림 안의 바이트 위치입니다. 실제 QUIC 패킷 하나에는 스트림 데이터 이외의 프레임도 실릴 수 있습니다. 스트림의 HTTP/3 메시지를 읽으려면 QUIC에서 보호하는 내용을 볼 수 있는지와 앱 해석에 필요한 상태가 있는지를 먼저 확인합니다.</p>
+<p>가상 QUIC 연결의 스트림 A에서 오프셋 0부터 네 바이트, 오프셋 4부터 세 바이트를 얻었다고 합시다. 범위는 <code>[0,4)</code>와 <code>[4,7)</code>이고 고유한 데이터는 7바이트입니다. 두 번째 조각이 오프셋 5에서 시작하면 중간의 위치 4가 비므로 범위는 <code>[0,4)</code>와 <code>[5,8)</code>입니다. 관측한 고유 바이트는 여전히 7개지만 0부터 8까지의 연속 데이터는 확보하지 못했습니다. 같은 시각 다른 스트림에 필요한 바이트가 모였다면 그 스트림은 먼저 읽을 수 있습니다. 다만 네트워크 혼잡이나 QPACK의 참조 상태가 여러 스트림에 영향을 줄 수 있으므로 완전히 독립적인 응용 진행을 가정하지는 않습니다.</p>
+<div class="table-wrap" tabindex="0"><table><caption>관측한 계층에 따라 보고할 수 있는 범위</caption><thead><tr><th scope="col">확보한 근거</th><th scope="col">말할 수 있는 것</th><th scope="col">후속 확인</th></tr></thead><tbody>
+<tr><th scope="row">UDP 443만 확인</th><td>그 포트로 UDP 교환을 관측했습니다.</td><td>QUIC 해석 필드와 서버의 협상 기록을 찾습니다.</td></tr>
+<tr><th scope="row">QUIC이 해석되지만 보호된 본문은 읽히지 않음</th><td>해석 가능한 버전과 관측된 연결 단서를 기록합니다.</td><td>HTTP/3 사용 여부와 요청 경로는 서버나 프록시 기록을 확인합니다.</td></tr>
+<tr><th scope="row">승인된 자료로 HTTP/3 헤더까지 해석</th><td>해당 연결의 스트림과 요청·응답을 연결해 기록합니다.</td><td>업무 상태와 처리 결과는 서버의 요청 ID로 대조합니다.</td></tr></tbody></table></div>
+<dl class="glossary"><dt>스트림 ID 3이 다른 연결에도 나오면 같은 요청인가요?</dt><dd>연결이 다르면 별도의 번호 공간입니다. 연결부터 식별하고 방향·스트림·프레임을 기록합니다.</dd><dt>HTTP/2 DATA가 먼저 보이면 TCP 순서가 뒤집힌 걸까요?</dt><dd>응답 순서 차이와 TCP 데이터 재조립은 다른 층입니다. 스트림을 구분한 뒤 TCP의 바이트 공백도 살펴봅니다.</dd><dt>서버는 HTTP/3로 기록했지만 센서에서는 URL이 비어 있습니다. 어느 쪽이 틀렸나요?</dt><dd>서버와 센서의 관측 조건이 다를 수 있습니다. 복호화·파서·수집 방향과 서버 요청 ID를 기준으로 일치 범위를 확인합니다.</dd></dl>
+<p>2026-12-04에 <a href="https://www.rfc-editor.org/rfc/rfc9113.html">HTTP/2의 프레임·스트림</a>, <a href="https://www.rfc-editor.org/rfc/rfc9000.html">QUIC 수송</a>, <a href="https://www.rfc-editor.org/rfc/rfc9114.html">HTTP/3 메시지</a>, <a href="https://www.rfc-editor.org/rfc/rfc9204.html">QPACK</a>을 확인했습니다. 장부는 정상 합성 시나리오이며 실제 HTTP/2 또는 HTTP/3 디코더로 캡처를 재생한 결과는 아닙니다.</p>
+</section>
+<section id="http2-header-byte-lab"><h2>8. 해석기 필드가 없을 때 프레임 구조에서 확인할 수 있는 것</h2>
+<p>가상으로 승인된 평문 HTTP/2 스트림의 앞에서 <code>00 00 05 00 01 00 00 00 01</code>이라는 9바이트를 확보했다고 합시다. 이 예제는 프레임 시작 위치가 알려져 있고 TCP 바이트가 정확히 이어지는 조건입니다. 우선 머리말 앞의 세 바이트는 페이로드 길이로 최상위 자리부터 읽습니다. 따라서 <code>0 × 65,536 + 0 × 256 + 5 = 5바이트</code>입니다. 다음 0은 프레임 유형 DATA이고, 다음 <code>0x01</code>은 DATA의 <code>END_STREAM</code> 플래그입니다. 나머지 4바이트는 예약 비트와 스트림 ID가 들어 있는 영역입니다. 이 예제의 스트림 ID는 1입니다.</p>
+<p>이제 뒤의 DATA 바이트가 실제로 다섯 개 확보됐는지 셉니다. 세 바이트밖에 없다면 잡힌 것은 머리말 9와 본문 일부 3으로 합계 12바이트이고, 프레임이 주장한 길이 14와 2바이트 차이가 납니다. <code>END_STREAM</code>은 보내는 쪽이 마지막이라고 알려 준 상태이지 캡처 저장 파일에 모든 바이트가 들어 있다는 표시가 아닙니다. 다음 TCP 범위를 찾아서 빠진 2바이트를 복원할 수 있는지 시험하고, 없으면 관측 가능한 범위만 보고합니다.</p>
+<p>조건을 바꿔 머리말은 두 블록에 나눠 들어 있고 뒤에 TLS 암호문만 있다고 합시다. 프레임 경계가 승인된 자료로 확보되지 않았다면 임의의 9바이트를 HTTP/2 헤더로 읽으면 안 됩니다. 이때는 TLS 협상이나 프록시·서버가 기록한 프로토콜과 요청 ID를 이용해 조사 해석의 범위를 좁히세요. 실제 운영에서는 ALPN에 보인 후보와 서버가 협상한 결과의 차이도 볼 수 있고, 파서가 필드를 내놓는 조건은 암호화와 재조립 설정에 따라 다릅니다.</p>
+<h3>HTTP/3에서는 프레임 길이 앞의 약속부터 다릅니다</h3>
+<p>같은 HTTP 응답 의미를 QUIC 위에서 읽을 때도 HTTP/2의 9바이트 구조를 그대로 적용하지 않습니다. HTTP/3의 프레임 형식은 가변 길이 정수를 써서 유형과 길이를 기록하고, 그 프레임은 HTTP/3가 쓰는 QUIC 스트림 안의 바이트에 실립니다. QUIC의 스트림 오프셋과 HTTP/3의 프레임 길이는 서로 다른 범위예요. 한쪽 길이가 다른 쪽의 패킷 전체 길이를 뜻하지 않습니다. 7절의 예제에서 먼저 QUIC 스트림의 누락 범위를 확인한 뒤, 이어진 바이트에서 HTTP/3의 해석 가능한 경계를 찾습니다.</p>
+<dl class="glossary"><dt>스트림 1의 DATA가 있고 END_STREAM인데 응답 상태는요?</dt><dd>DATA만으로 상태 코드를 복원할 수 없습니다. 해당 방향의 HEADERS나 서버 로그를 확인해야 합니다.</dd><dt>HTTP/2 DATA 길이가 5면 TCP 패킷 하나도 길이가 5인가요?</dt><dd>5는 HTTP/2 DATA의 예제 페이로드 길이입니다. 프레임 헤더와 TCP/IP 헤더가 별도로 있고, 프레임은 TCP 세그먼트 여러 개에 나뉠 수 있습니다.</dd></dl>
+</section>
 <section id="review"><h2>복습과 해설</h2><dl class="glossary">
 <dt>1. HTTP/2 DATA 내용이 5바이트면 전체는 몇 바이트인가요?</dt><dd>고정 머리말 9바이트를 더해 14바이트입니다. TCP와 IP 머리말은 이 계산과 별개입니다.</dd>
 <dt>2. 서로 다른 연결의 스트림 1은 같은 요청인가요?</dt><dd>스트림 ID는 연결 안에서 해석합니다. 먼저 연결을 좁히고, 방향과 프레임 및 헤더를 함께 읽습니다.</dd>

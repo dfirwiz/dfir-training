@@ -64,6 +64,31 @@ snort -q -c "$SNORT_LUA" -R ./http-lab.rules -r web-slice.pcap -A alert_fast</co
 <p><a href="https://docs.snort.org/rules/options/payload/http/uri">Snort 3 HTTP URI 검사 영역</a></p>
 <p><a href="40-first-signature-test.html#day3-labs">셋째 날 워크북 실습 목차</a></p></section>
 
+<section id="http-field-matrix"><h2>6. 같은 단어라도 경로, 헤더, 본문에서 역할이 다릅니다</h2>
+<p>경보 설명에 “upload”가 적혀 있으면 누군가 실제 파일을 올렸다고 해석하기 쉽습니다. 주문서를 펼쳐 보면 어떤 양식을 썼는지, 받는 부서가 어디인지, 양식에 무엇을 적었는지는 다른 칸에 있죠. HTTP도 요청줄의 대상, 헤더, 본문이 서로 다른 역할을 합니다. 비유의 한계도 있습니다. 프록시나 서버가 경로를 해석하는 과정은 종이 양식을 그대로 읽는 것보다 복잡하고, 정규화 규칙과 애플리케이션의 처리 판단이 일치한다고 미리 가정할 수 없습니다.</p>
+<p>기존 <code>web-mail.pcap</code>의 14번은 <code>POST /Upload/check</code>이고 본문은 <code>id=7</code> 네 바이트입니다. 24번은 <code>POST /notes</code>이며 본문에 <code>upload</code>라는 여섯 바이트가 들어 있습니다. “요청 경로에 해당 단어가 들어간 건”과 “본문에 그 단어가 들어간 건”을 따로 집계하면 하나씩입니다. 둘 다 포함한 원시 문자열 검색 결과를 곧바로 경로 기반 경보라고 부르면 두 번째를 잘못 분류하게 됩니다.</p>
+<pre tabindex="0"><code>tshark -r web-mail.pcap -Y 'http.request.method == "POST"' \
+  -T fields -e frame.number -e tcp.stream -e http.request.uri \
+  -e http.content_length -e http.file_data</code></pre>
+<p><code>-Y</code>의 비교는 Wireshark가 HTTP 요청을 해석한 뒤 메서드가 <code>POST</code>인 행을 남깁니다. <code>http.content_length</code>는 메시지의 길이 필드, <code>http.file_data</code>는 이 예에서 확인할 수 있는 본문 바이트입니다. 네 글자의 <code>id=7</code>은 출력에서 <code>69 64 3d 37</code>, 여섯 글자의 <code>upload</code>는 <code>75 70 6c 6f 61 64</code>입니다. 여기서는 모두 ASCII라 글자 수와 바이트 수가 같지만 다른 인코딩의 텍스트는 실제 바이트를 확인해야 합니다.</p>
+<div class="table-wrap" tabindex="0"><table><caption>찾고 싶은 문자열이 위치하는 곳에 따라 달라지는 질문</caption><thead><tr><th scope="col">정상 예시</th><th scope="col">경로에 upload가 있나요?</th><th scope="col">어떤 기록을 함께 볼까요?</th></tr></thead><tbody>
+<tr><th scope="row">14번 <code>/Upload/check</code>, 본문 <code>id=7</code></th><td>대소문자를 무시한 경로 비교에서 나옵니다.</td><td>16번의 201, 요청 ID와 백엔드 결과를 연결합니다.</td></tr>
+<tr><th scope="row">24번 <code>/notes</code>, 본문 <code>upload</code></th><td>경로에는 없습니다.</td><td>본문에 있는 문자열과 26번의 200을 각각 기록합니다.</td></tr>
+<tr><th scope="row">추가 가상 사례 <code>/notes?action=upload</code></th><td>경로만 고르면 제외됩니다. 질의 문자열을 포함한 URI를 검사하면 후보에 들어갑니다.</td><td>규칙의 버퍼 선택과 서버가 받은 실제 요청 대상을 비교합니다.</td></tr>
+<tr><th scope="row">추가 가상 사례 <code>User-Agent: inventory-upload</code></th><td>사용자 에이전트 헤더 안의 문자열입니다.</td><td>경로와 본문, 헤더를 각각 보는 조건을 분리합니다.</td></tr>
+</tbody></table></div>
+<h3>응답 헤더에서 확인한 길이와 실제로 읽은 본문을 나눕니다</h3>
+<p>이 파일에서 16번의 201 응답 본문은 <code>saved</code> 다섯 바이트입니다. 26번 200 응답은 <code>upload noted</code> 12바이트입니다. 201이라는 상태 코드와 <code>saved</code>라는 본문은 모두 서버 쪽이 네트워크로 돌려준 표현입니다. 서비스가 어느 계정의 작업을 성공 처리했는지, 실제 원본 파일을 썼는지까지 입증하려면 API 요청 식별자와 서버의 응용·저장 로그가 필요합니다.</p>
+<p>조건을 바꿔 응답 헤더가 <code>Content-Encoding: gzip</code>이라고 합시다. 헤더의 길이와 압축을 해제한 파일의 길이는 같을 필요가 없습니다. 또 <code>Transfer-Encoding: chunked</code>인 HTTP/1.1에서는 본문 전달에 조각의 길이와 경계를 쓰므로, TCP 데이터 길이에서 헤더를 단순히 빼는 계산으로 파일 크기를 말하기 어렵습니다. 수집된 바이트인지, 전송 형식에서 복원한 본문인지, 압축을 풀어 만든 파일인지 확인한 뒤 바이트 수를 기록하세요.</p>
+<dl class="glossary"><dt>대소문자를 무시하면 모든 반례를 잡을 수 있나요?</dt><dd>대소문자 비교만 바뀝니다. 경로와 질의의 구분, 헤더·본문 위치, 해석 실패는 그대로 별도 문제입니다.</dd><dt>URI 규칙으로 본문 내용을 확인할 수 있나요?</dt><dd>현재 검사 버퍼의 범위를 먼저 확인하세요. URI에는 본문이 포함되지 않으므로 이 사례에서는 24번 본문이 매치 대상이 아닙니다.</dd><dt>서버가 201 응답을 보낸 뒤 파일 로그가 없으면요?</dt><dd>응답은 관측한 사실로 남깁니다. 로그 수집 누락, 백엔드 비동기 처리, 권한과 저장 위치를 확인하고 업무 결과는 미확인으로 둡니다.</dd></dl>
+<p>2026-12-04에 <a href="https://www.rfc-editor.org/rfc/rfc9112.html">HTTP/1.1 메시지 프레이밍</a>, <a href="https://docs.snort.org/rules/options/payload/http/uri">Snort URI 버퍼</a>, <a href="https://www.wireshark.org/docs/man-pages/tshark.html">TShark 매뉴얼</a>을 확인했습니다. 위 요청 필터는 TShark 4.4.19에서 실행했습니다.</p>
+</section>
+<section id="http-request-response-workbench"><h2>7. 탐지 조건을 시험할 때는 서로 다른 세 가지 비교를 조합합니다</h2>
+<p>첫째, 무엇을 식별하는지 정합니다. 이 문서의 독립 연습에서는 정상 상태를 확인하려는 요청과 점검용 보고서를 다른 경로에서 등록하는 요청을 구분하고 싶습니다. 메서드가 <code>POST</code>라도 요청 경로가 다른 동작일 수 있고, 같은 경로에 GET과 POST가 모두 구현돼 있을 수도 있습니다. 조건을 “POST이면서 특정 경로에 들어오는 요청”으로 기술하면 목적에 나누어 필요한 헤더와 본문을 추가하기 쉽습니다.</p>
+<p>둘째, 파서가 보고한 값을 확인합니다. 가상 요청 대상 <code>/reports/check?format=plain</code>에서 <code>/reports/check</code> 부분은 경로, <code>format=plain</code>은 질의 값입니다. 요청 대상 전체를 찾는지, 경로만 같은지 비교하고, 프록시나 서버가 최종적으로 사용한 값을 다른 로그에서 확인합니다. 원시 요청 표현과 정규화 결과는 상황에 따라 다를 수 있으므로, 경보가 어떤 형태를 기준으로 일치했는지도 기록합니다. 이 기준을 세우지 않으면 같은 로그를 나란히 놓고도 각 도구가 서로 다른 표현을 비교한 상황을 놓칠 수 있어요.</p>
+<p>셋째, 응답과 처리 결과의 차이를 읽습니다. 가상 302 응답이 돌아오면 서버가 다른 위치를 안내했다고 기록합니다. 실제 그 위치로 다시 요청했는지는 후속 메서드·경로와 시간에서 확인합니다. 같은 연결에서 업무 요청에 <code>401</code>이 돌아오면 인증이 필요한 응답이었는지, 다음에 토큰이나 다른 동작을 통해 정상 처리됐는지 구분합니다. 반대로 서버의 성공 응답이 보이더라도 파일 저장이나 승인된 업무는 별도의 메타데이터나 감사 기록이 필요합니다.</p>
+<dl class="glossary"><dt>응답에 Location이 있다면 새 경로까지 접근했다고 말해도 되나요?</dt><dd>안내된 주소와 후속 요청은 다른 사건입니다. 후속 요청 쌍이나 브라우저 기록을 확인합니다.</dd><dt>같은 URI지만 메서드가 GET이면요?</dt><dd>메서드를 제한하는 규칙의 범위 밖일 수 있습니다. URI뿐 아니라 제일 앞의 메서드 필드를 비교합니다.</dd><dt>같은 연결에서 두 요청을 보냈는데 서버 로그에는 둘 다 주소가 같아요.</dt><dd>주소와 포트에 더해 요청 시각, 요청 ID, 순서와 경로를 써서 별개 요청을 식별합니다.</dd></dl>
+</section>
 <section id="review"><h2>복습과 해설</h2>
 <dl class="glossary">
 <dt>1. 응답의 글자 <code>OK</code>와 상태 코드 <code>200</code> 중 코드 해석 기준은 무엇인가요?</dt><dd>3자리 숫자인 200입니다. 사람이 읽는 문구는 처리 결과를 판정할 기준으로 쓰지 않습니다.</dd>

@@ -81,6 +81,40 @@ sha256sum check.png</code></pre>
 <p><a href="43-wireshark-incident-timeline.html#workbook-lab">같은 PCAP을 TShark로 조사하기</a></p>
 <p><a href="40-first-signature-test.html#day3-labs">셋째 날 워크북 실습 목차</a></p></section>
 
+<section id="object-proof"><h2>7. 추출 목록의 이름과 원래 바이트를 따로 검증합니다</h2>
+<p>“Wireshark에 check.png가 보여요. 그러면 68바이트 파일을 다 복원한 건가요?” 파일명 목록은 서랍의 라벨에 가깝습니다. 라벨이 보여도 서랍 속 자료가 완전하다는 보장은 없죠. 네트워크에서 파일명은 요청 경로나 응답 메타데이터에서 얻을 수 있고, 실제 바이트는 여러 TCP 세그먼트를 모아 얻습니다. 두 결과를 확인한 뒤에야 어떤 객체를 어느 정도 확보했는지 쓸 수 있습니다.</p>
+<p>기존 <code>web-mail.pcap</code>에서 4번 요청의 URI는 <code>/images/check.png</code>입니다. URI는 여기서 HTTP 요청이 가리킨 대상 문자열입니다. 6번 응답은 같은 TCP 스트림 0의 <code>200</code>이고 본문 길이 필드는 68입니다. 응답의 헤더를 끝내는 빈 줄 다음에 본문이 시작합니다. HTTP 상태 코드, 프레이밍, 수집한 바이트는 각각 따로 기록하세요. 이 파일을 TShark로 내보냈을 때 이미지 항목은 68바이트였고, 앞 8바이트는 PNG 서명 <code>89 50 4e 47 0d 0a 1a 0a</code>였습니다.</p>
+<pre tabindex="0"><code>mkdir http-objects
+tshark -q -r web-mail.pcap --export-objects http,http-objects
+wc -c &lt; http-objects/check.png
+sha256sum http-objects/check.png</code></pre>
+<p><code>mkdir</code>은 새 출력 폴더를 준비합니다. <code>-q</code>는 일반 패킷 목록의 출력을 줄이고, <code>-r</code>은 기존 캡처를 읽습니다. <code>--export-objects</code> 뒤의 <code>http,http-objects</code>는 프로토콜과 출력 위치입니다. <code>wc -c</code>는 표준 입력의 바이트를 세고, <code>&lt;</code>는 파일 내용을 표준 입력으로 보냅니다. <code>sha256sum</code>은 같은 바이트인지 비교할 수 있는 SHA-256 지문을 계산합니다. 새 폴더를 쓰면 이전에 추출해 둔 같은 이름의 파일을 이번 결과로 착각하지 않게 됩니다.</p>
+<div class="table-wrap" tabindex="0"><table><caption>PNG 객체 하나를 증거로 남길 때 분리할 값</caption><thead><tr><th scope="col">검사</th><th scope="col">이 캡처의 결과</th><th scope="col">해석의 범위</th></tr></thead><tbody>
+<tr><th scope="row">요청과 응답</th><td>4번 → 6번, 같은 스트림 0</td><td>파일명과 응답을 동일 교환에 연결했습니다.</td></tr>
+<tr><th scope="row">응답 길이와 추출 길이</th><td>68바이트와 68바이트</td><td>헤더가 알려 준 본문 길이와 추출량이 맞습니다.</td></tr>
+<tr><th scope="row">형식과 해시</th><td>PNG 서명, SHA-256 앞 16자리 <code>a6d3b0f930b3fa5e</code></td><td>같은 추출 바이트인지 확인할 수 있습니다. 콘텐츠의 무해성은 별도로 평가합니다.</td></tr>
+</tbody></table></div>
+<p>같은 도구를 실행하면 <code>check</code> 또는 <code>notes</code>처럼 이름이 반복돼 번호가 붙은 출력도 나타납니다. 요청 본문과 응답, 여러 교환이 다른 객체로 처리될 수 있기 때문입니다. 파일 이름만으로 한 객체를 고르지 말고 객체 목록의 원래 프레임과 방향, 길이, 메시지 범위를 확인합니다. 운영 파일에서 본문에 포함된 파일을 네트워크에서 받은 이름 그대로 실행할 필요는 없습니다. 격리된 분석 저장소에 쓴 뒤 형식과 해시부터 확인하세요.</p>
+</section>
+<section id="smtp-mime-edges"><h2>8. SMTP 대화의 경계와 MIME 본문의 경계를 찾습니다</h2>
+<p>같은 파일의 SMTP 대화에서는 48번 <code>DATA</code>를 보낸 뒤 50번 <code>354</code>가 돌아옵니다. 354는 서버가 메시지 데이터를 받을 준비가 됐다는 응답입니다. 52번에는 메일 데이터가 보이고 54번에서 250이 돌아옵니다. 이 마지막 250은 시점이 다른 38·42·46번의 250과 함께 세지 마세요. 앞의 성공 응답들은 각각 다른 SMTP 명령의 결과입니다. 메일 서버가 수락했다는 관측 뒤에 배달, 링크 클릭, 파일 실행이 이어졌는지는 별개의 기록이 필요합니다.</p>
+<p>52번 안에서도 SMTP의 메시지 경계와 MIME의 인코딩 경계를 한 번씩 찾아야 합니다. 헤더 안의 <code>Content-Transfer-Encoding: base64</code>가 어떤 표현을 읽을지 알려 줍니다. 헤더 뒤 빈 줄부터 본문을 떼고, 그 뒤에 단독으로 나타나는 점 줄은 SMTP DATA의 끝 표시이므로 Base64 데이터에 넣지 않습니다. 이 점은 데이터 안에서 점을 이스케이프하는 SMTP의 줄 처리와도 구분합니다.</p>
+<p>조건을 바꿔 봅시다. ASCII를 담은 Base64 본문이 네 글자씩 보이면 네 글자가 항상 네 바이트를 뜻할까요? Base64 문자는 각각 6비트를 나타냅니다. 네 글자는 <code>4 × 6 = 24비트</code>, 즉 최대 3바이트입니다. 마지막에 <code>=</code>가 있으면 패딩이므로 한 글자를 실제 데이터 길이로 더하지 않습니다. 이 캡처의 본문은 24자와 마지막 패딩 한 개로, <code>24 ÷ 4 × 3 − 1 = 17바이트</code>가 됩니다. 내보낸 메일 헤더 전체를 디코더에 넣으면 이 계산 대상이 바뀝니다.</p>
+<dl class="glossary"><dt>파일 크기가 68바이트로 맞으면 TCP 재조립은 늘 완전한가요?</dt><dd>이 예제처럼 프레임과 본문을 대조했다면 근거가 생깁니다. 일반 파일에서는 예상 경계, 범위 응답 여부, 재조립 누락, 무결성 기준까지 확인해야 합니다.</dd><dt>HTTP에 <code>Content-Length</code>가 없으면 파일이 없나요?</dt><dd>전송 방식에 따라 길이 표기가 달라질 수 있습니다. 응답 유형과 HTTP의 프레이밍, 연결 상태를 확인합니다.</dd><dt>메일 명령에 대한 250을 확인하면 첨부 추출을 마쳤나요?</dt><dd>명령 단계마다 의미가 다릅니다. DATA 뒤 수락과 MIME 객체의 실제 바이트도 각각 확인하세요.</dd></dl>
+<p>2026-12-04에 Wireshark의 <a href="https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html">객체 내보내기</a>와 <a href="https://www.wireshark.org/docs/wsug_html_chunked/ChAdvReassemblySection.html">재조립 안내</a>, <a href="https://www.rfc-editor.org/rfc/rfc5321.html">SMTP 표준</a>을 확인했습니다.</p>
+</section>
+<section id="object-completeness"><h2>9. 파일의 절반만 보인 상황에서도 어떤 범위가 확보됐는지 답합니다</h2>
+<p>예를 들어 웹 서버가 “정상 파일을 돌려줬다”고 하는데 추출본의 길이가 기대치보다 짧다고 합시다. 먼저 메시지가 파일 전체를 약속했는지 확인합니다. 상태가 206이고 <code>Content-Range: bytes 0-31/68</code>이라면, 이 예제의 요청에 대한 응답은 68바이트 파일 중 0부터 31까지입니다. 양 끝 위치가 포함되므로 <code>31 − 0 + 1 = 32바이트</code>가 기대 길이입니다. 32바이트를 정상 추출했더라도 전체 68바이트 객체를 확보한 건 아닙니다. 캡처가 끊겨서 짧은 것과 응답 자체가 일부인 경우의 차이예요.</p>
+<p>나중에 같은 파일의 <code>bytes 32-67/68</code> 응답을 얻었다면 계산상 길이는 <code>67 − 32 + 1 = 36바이트</code>입니다. 두 구간은 연속이고 겹치지 않아 <code>32 + 36 = 68바이트</code>입니다. 다만 합치기 전에 요청 대상과 전체 길이뿐 아니라 서버가 제공한 버전 표식 등으로 같은 표현인지 확인하세요. 그사이 서버에서 파일을 바꿨다면 길이가 같아도 두 범위를 이어 붙인 결과가 실제 파일에 존재하지 않을 수 있습니다. 비교할 버전 정보가 없다면 각각의 범위를 독립 증거로 보존합니다.</p>
+<div class="table-wrap" tabindex="0"><table><caption>객체가 예상보다 짧을 때 조사하는 경우</caption><thead><tr><th scope="col">보이는 단서</th><th scope="col">판단할 점</th><th scope="col">추가 확인</th></tr></thead><tbody>
+<tr><th scope="row">206와 명시된 범위</th><td>부분 응답의 기대 바이트와 추출값을 비교합니다.</td><td>다른 부분이 같은 파일 버전인지 확인합니다.</td></tr>
+<tr><th scope="row">200과 길이 68, TCP 범위 중간이 비어 있음</th><td>원래 응답이 전체를 표기해도 이 센서는 일부만 확보했습니다.</td><td>미관측 위치와 재전송 여부, 다른 수집 지점의 기록을 비교합니다.</td></tr>
+<tr><th scope="row">200과 압축된 표현</th><td>압축 상태의 길이와 해제한 파일 길이를 구분합니다.</td><td>분석기가 어떤 형태를 저장했는지, 파일 선두 바이트와 해시를 확인합니다.</td></tr></tbody></table></div>
+<h3>메일에서 메시지가 두 부분으로 나뉘었을 때</h3>
+<p>기존 정상 표본은 Base64로 인코딩한 평문 한 부분이지만 실제 메일에는 여러 조각이 들어갈 수 있습니다. 상위 <code>Content-Type</code>에서 <code>multipart</code>와 <code>boundary</code>가 보이면 경계로 각 부분을 나눈 뒤 각 부분의 헤더를 다시 읽습니다. 어떤 부분은 사람이 읽는 본문이고 다른 부분은 첨부이고, 각 부분의 인코딩과 파일명도 다를 수 있어요. 파일명이 없지만 데이터가 있는 부분이나, 파일명은 보이나 수집 데이터의 끝이 빠진 부분을 따로 표시하세요.</p>
+<p>메일이 TLS로 전환된다면 그 앞의 평문 서버 안내와 협상은 보일 수 있어도, 이후 MIME 헤더가 암호화돼 내용이 보이지 않을 수 있습니다. 도구에 객체가 나타나지 않는 현상만으로 첨부가 없었다고 결론짓지 마세요. 승인된 메일 저장본과 보안 게이트웨이 기록, 파일 해시가 있는 자료를 비교해 “패킷에서 본 범위”와 “서버에서 확보한 원본”을 분리해서 설명합니다.</p>
+<dl class="glossary"><dt>부분 응답의 계산 길이 32바이트와 객체가 일치하면 어디까지 말할 수 있나요?</dt><dd>관측한 응답 범위의 길이와 객체가 맞습니다. 68바이트 전체에 관한 해시는 아직 계산할 수 없습니다.</dd><dt>Base64 해제는 성공했는데 문서가 열리지 않으면요?</dt><dd>문자열 디코딩 성공과 실제 문서의 형식·완전성은 별개입니다. MIME 경계, 길이, 파일 구조, 해시를 따로 대조합니다.</dd></dl>
+</section>
 <section id="review"><h2>복습 · 추출을 확인하고 관측의 한계를 적어 보세요</h2>
 <p><strong>1. TCP의 두 프레임에 8바이트와 6바이트가 있고 8바이트가 다시 보였습니다. 객체 길이는?</strong></p><p>재전송이 이미 있던 위치를 채운 것이면 고유 본문 길이는 14바이트입니다. 세 프레임 길이의 합은 수집한 데이터량일 수 있어도 객체 길이가 아닙니다.</p>
 <p><strong>2. 응답이 206이고 14바이트만 저장됐습니다. 파일 전체를 얻었나요?</strong></p><p>응답의 범위와 전체 길이를 함께 봅니다. 14바이트가 어떤 부분인지 <code>Content-Range</code>로 확인하고, 다른 구간이 빠졌다면 부분이라고 기록합니다.</p>

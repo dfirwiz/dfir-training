@@ -86,6 +86,25 @@ tshark -q -r smb-file-read.pcap --export-objects smb,smb-read-objects</code></pr
 <dl class="glossary"><dt><code>TREE_CONNECT</code>가 성공하고 <code>CREATE</code>가 거절됐다면요?</dt><dd>공유 접속은 성공했어도 파일을 열었다는 근거는 없습니다. 실패 상태를 해당 열기 요청에 붙이고 파일 서버의 승인·권한 기록을 확인합니다.</dd><dt>읽기 응답 8바이트 뒤에 위치 4부터 8바이트가 또 왔다면요?</dt><dd>두 범위는 <code>[0, 8)</code>과 <code>[4, 12)</code>입니다. 겹치는 <code>[4, 8)</code>의 4바이트를 한 번만 세면 고유 파일 범위는 12바이트입니다. 겹친 위치의 내용까지 일치하는지는 추가로 확인하세요.</dd><dt>12바이트를 모두 관측하면 누가 로컬에 저장했는지도 알 수 있나요?</dt><dd>센서에서는 두 응답에 데이터가 실렸다는 사실을 확인했습니다. 사용 계정은 인증·공유 감사, 로컬 저장이나 열람 여부는 클라이언트 기록에서 확인해야 합니다.</dd></dl>
 <p>2026-12-04에 Microsoft의 <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-smb2/d166aa9e-0b53-410e-b35e-3933d8131927">CREATE 응답</a>, <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-smb2/320f04f3-1b28-45cd-aaa1-9e5aed810dca">READ 요청</a>, <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-smb2/3e3d2f2c-0e2f-41ea-ad07-fbca6ffdfd90">READ 응답</a>과 <a href="https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html">Wireshark 객체 내보내기</a> 문서를 확인했습니다.</p>
 </section>
+<section id="smb-evidence-levels"><h2>7. 파일 이름, 파일 핸들, 데이터 범위를 증거의 세 줄로 남깁니다</h2>
+<p>운영팀이 “파일 목록에 daily.txt가 찍혀 있다”는 화면을 보냈다고 합시다. 파일 이름이 목록에 있다는 사실은 파일을 열었거나 내용을 읽었다는 사실과 다릅니다. 자료실에 어떤 책이 있는지 본 기록과 책을 받아 어떤 쪽을 읽었는지는 서로 다른 기록이죠. SMB에서는 이름을 조회하는 요청, 파일을 여는 요청, 실제 바이트를 읽는 요청을 나눠 보고, 각각의 결과를 같은 공유와 세션으로 연결합니다.</p>
+<p><code>smb-file-read.pcap</code>에서 다음처럼 추출하면 메시지 번호로 요청·응답을 맞추고, 파일 이름과 핸들이 나오는 위치를 비교할 수 있습니다. 모든 열이 한 줄에 채워지진 않습니다. 파일 열기의 응답에서 <code>smb2.fid</code>가 보인 뒤 같은 값이 READ 요청에 들어가는지를 확인하세요. 응답에는 데이터 길이와 상태를 기록하고, 파일 내 위치는 대응하는 요청에서 가져옵니다.</p>
+<pre tabindex="0"><code>tshark -r smb-file-read.pcap -Y smb2 -T fields \
+  -e frame.number -e smb2.msg_id -e smb2.cmd -e smb2.filename \
+  -e smb2.fid -e smb2.file_offset -e smb2.read_length -e smb2.nt_status</code></pre>
+<p><code>-Y smb2</code>는 SMB2가 해석된 프레임만 표시합니다. <code>smb2.filename</code>은 확인한 파일 이름, <code>smb2.fid</code>는 파일 핸들, <code>smb2.file_offset</code>은 파일 안에서 읽을 위치, <code>smb2.read_length</code>는 이 문맥에서 READ 요청에 적힌 길이입니다. <code>smb2.nt_status</code>는 응답의 상태를 검사할 때 사용합니다. 본 실습의 요청 두 개에서 길이 8이 각각 보여도 응답으로 실제 반환된 양이 같은지는 응답에서 직접 확인합니다.</p>
+<p>TShark의 표에서 6번에 <code>daily.txt</code>, 7번에 성공 상태와 파일 핸들이 나옵니다. 8번과 10번에는 같은 핸들이 보이고 오프셋은 각각 0과 8입니다. 응답에서 <code>8 + 4 = 12바이트</code>를 확인하면 “이 수집 위치에서 서버가 해당 파일의 0~11번 바이트를 반환했다”라고 쓸 수 있습니다. 내보내기로 같은 데이터를 확인해도 기록에 없는 계정·목적·클라이언트 저장은 따로 검증합니다.</p>
+<div class="table-wrap" tabindex="0"><table><caption>표본을 바꾸면 보고 문장도 달라집니다</caption><thead><tr><th scope="col">남은 자료</th><th scope="col">쓸 수 있는 문장</th><th scope="col">확인해야 할 자료</th></tr></thead><tbody>
+<tr><th scope="row">CREATE만 성공</th><td>서버가 파일 열기를 승인하고 핸들을 반환했습니다.</td><td>READ 또는 다른 파일 작업이 있었는지 확인합니다.</td></tr>
+<tr><th scope="row">첫 READ 응답만 있음</th><td>첫 8바이트가 돌아온 것을 관측했습니다.</td><td>다음 요청·응답과 캡처 손실·구간 종료를 확인합니다.</td></tr>
+<tr><th scope="row">READ 응답만 있고 앞선 열기가 없음</th><td>읽기 데이터가 보이지만 이 파일에서 이름과의 연결은 미확인입니다.</td><td>앞선 연결 기록이나 서버 감사 로그에서 핸들·경로를 연결합니다.</td></tr></tbody></table></div>
+<dl class="glossary"><dt>스토리지 기록에는 12바이트, 센서에는 8바이트라면 어느 쪽이 맞나요?</dt><dd>서버가 처리한 길이와 센서가 확보한 범위는 서로 다른 증거일 수 있습니다. 시각과 핸들을 확인하고, 실제로 관측한 두 값을 각 소스와 함께 남깁니다.</dd><dt>파일의 이름이 같으면 같은 사건에 속한 파일인가요?</dt><dd>공유 이름, 전체 경로, 서버, 파일 열기 핸들의 범위와 시각을 확인합니다. 같은 파일명만으로 합치지 않습니다.</dd></dl>
+</section>
+<section id="smb-session-visibility"><h2>8. 평문, 서명, 암호화가 조사 가능한 질문을 어떻게 바꾸나요?</h2>
+<p>파일 서버에 갔다는 사실과 어떤 파일을 읽었는지를 언제나 같은 수준으로 확인할 수 있을까요? SMB 서명은 전송된 메시지의 변조 여부를 검증하는 기능입니다. SMB 메시지 암호화는 읽을 수 있는 내용의 범위를 바꿉니다. “서명됨”과 “암호화됨”의 표시를 같은 의미로 기록하면 분석 결과를 과장하게 됩니다. 해석된 파일 이름이 없는 이유를 조사할 때에는 협상 및 세션의 조건, 메시지 형태, 수집 위치를 보세요.</p>
+<p>앞서 확인한 합성 캡처에서는 <code>daily.txt</code>와 파일의 12바이트가 모두 평문으로 보였습니다. 조건을 바꿔 협상과 TCP 세션만 보이고 그 뒤 데이터가 보호됐다면, 공유 이름·파일명·File ID가 화면에 없더라도 파일을 읽지 않았다고 결론 내릴 수 없습니다. 가능한 관측은 연결한 단말과 서버, 통신 시각과 양쪽 방향의 크기 등입니다. 실제 파일 접근은 해당 서버의 공유 감사와 파일 액세스 기록에서 요청 계정·경로·작업 결과를 확인합니다.</p>
+<p>조사 대상이 열린 SMB 세션 여러 개를 거친 경우 시간만으로 이름과 요청을 붙이지 않습니다. 앞에서 읽은 File ID는 서버가 반환한 열린 리소스의 핸들이므로, 다른 세션이나 공유의 범위에서 다시 사용될 수 있습니다. 연결, Session ID·Tree ID, 서버와 시각을 먼저 맞춘 뒤 파일 핸들·이름·오프셋으로 조사합니다. 자산의 IP가 바뀌거나 클라이언트가 다시 접속하면 최신 자산 장부와 주소 임대 기록을 함께 확인하세요.</p>
+</section>
 <section id="review"><h2>복습과 해설</h2><dl class="glossary">
 <dt>1. TREE_CONNECT 성공의 의미는?</dt><dd>그 단계에서 공유 연결을 승인한 결과입니다. 파일별 접근은 이후 요청·응답을 확인합니다.</dd>
 <dt>2. ID 20 직후 ID 21이 먼저 돌아오면?</dt><dd>같은 연결에서 ID로 각각 짝을 찾습니다. 예시의 ID 20은 16 − 10 = 6ms입니다.</dd>

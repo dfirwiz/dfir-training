@@ -50,6 +50,41 @@ byte_test:1,&amp;,0x02,2;</code></pre>
 <p><a href="https://www.wireshark.org/docs/dfref/d/dns.html">Wireshark DNS 필드 목록</a></p>
 <p><a href="40-first-signature-test.html#day3-labs">셋째 날 워크북 실습 목차</a></p></section>
 
+<section id="dns-byte-audit"><h2>6. 표시 필터와 저장 바이트에서 같은 플래그를 확인합니다</h2>
+<p>교실 표본에서 “답 레코드가 있으면 모두 응답이겠죠?”라고 예상했다고 합시다. DNS 헤더의 QR은 메시지가 주장하는 질의·응답 태그이고, ANCOUNT는 답 구역에 들어 있다고 표시한 레코드 수입니다. 두 값은 별도입니다. 규격에 맞는 일반 대화에서는 기대하는 조합이 있지만, 수집한 데이터에는 도구 검증용 특이한 표본이 섞일 수 있어요. 바로 그 차이를 제대로 구별하는 것이 이 실습의 목적입니다.</p>
+<p><code>dns-fields.pcap</code>의 UDP 데이터 첫 12바이트를 확인합니다. DNS의 트랜잭션 ID는 시작점 0~1, 플래그는 2~3, 질문 수는 4~5, 답 수는 6~7입니다. 각각의 16비트 값은 상위 바이트부터 읽습니다. 이 위치는 DNS 메시지 기준이에요. UDP 헤더가 앞에 있는 필터에서는 8바이트를 더하므로 첫 플래그 바이트의 위치는 <code>8 + 2 = 10</code>입니다. TCP에서는 앞의 두 바이트 길이와 스트림 재조립 조건이 추가되므로 이 오프셋을 그대로 쓰지 않습니다.</p>
+<pre tabindex="0"><code>tshark -r dns-fields.pcap -Y dns -T fields \
+  -e frame.number -e dns.flags.response -e dns.flags.rcode \
+  -e dns.count.queries -e dns.count.answers -e udp.payload
+tcpdump -nn -r dns-fields.pcap 'ip and udp and port 53 and (udp[10] &amp; 0x80 != 0)'</code></pre>
+<p>TShark는 해석된 필드와 UDP 데이터를 나란히 출력합니다. tcpdump의 <code>-nn</code>은 이름·서비스 이름 변환을 피하고, <code>-r</code>은 파일을 읽습니다. <code>udp[10]</code>은 UDP 헤더 시작점을 기준으로 한 10번 바이트이고 <code>&amp; 0x80</code>은 그 바이트의 가장 높은 비트만 남기는 마스크입니다. 남은 값이 0이 아니면 QR이 켜져 있습니다. 주어진 IPv4 UDP 파일의 경우 두 도구에서 응답 후보는 2번과 6번입니다.</p>
+<div class="table-wrap" tabindex="0"><table><caption>합성 DNS 예제에서 플래그와 레코드 수의 비교</caption><thead><tr><th scope="col">프레임</th><th scope="col">플래그 / QR</th><th scope="col">질문 / 답 수</th><th scope="col">해석</th></tr></thead><tbody>
+<tr><th scope="row">1번</th><td><code>01 00</code> / 0</td><td>1 / 0</td><td>하나를 묻는 요청입니다.</td></tr>
+<tr><th scope="row">2번</th><td><code>81 80</code> / 1</td><td>1 / 2</td><td>정상 교육용 응답에서 답이 두 개 있습니다.</td></tr>
+<tr><th scope="row">3번</th><td><code>01 00</code> / 0</td><td>2 / 0</td><td>질문 수가 2여도 응답이 되지 않습니다.</td></tr>
+<tr><th scope="row">4번</th><td><code>01 00</code> / 0</td><td>1 / 1</td><td>답 수가 있지만 QR은 0인 의도적 대조 표본입니다.</td></tr>
+<tr><th scope="row">6번</th><td><code>81 83</code> / 1</td><td>1 / 0</td><td>RCODE 3을 반환한 이름 부재 응답입니다.</td></tr>
+</tbody></table></div>
+<p>4번에서 <code>0x01 &amp; 0x80 = 0</code>입니다. QR 비교가 ANCOUNT의 숫자를 읽지 않는다는 뜻입니다. 반대로 6번에서 플래그의 두 번째 바이트 <code>0x83</code>에 <code>0x0f</code>를 적용하면 <code>0x03</code>만 남습니다. 코드 3이 이름 부재라는 사실과 응답의 전송이 정상이라는 사실을 섞지 마세요. 위 계산은 일반 DNS 헤더의 기본 RCODE 네 비트 예제입니다. EDNS의 확장 오류 값을 볼 때는 OPT에 들어 있는 확장 부분도 함께 읽어야 할 수 있습니다.</p>
+</section>
+<section id="dns-fallback-and-icmp"><h2>7. 잘린 답과 늦게 도착한 응답을 서로 다르게 조사합니다</h2>
+<p>가상 예제에서 리졸버가 받은 UDP 응답의 첫 플래그 바이트가 <code>0x83</code>이라고 합시다. QR 마스크 <code>0x80</code>와 TC 마스크 <code>0x02</code>를 각각 적용하면 둘 다 값이 남습니다. 응답이고 잘림이 표시됐다는 두 사실을 기록한 뒤, 이어서 TCP에 같은 질문이 나타나는지 봅니다. TCP의 DNS 메시지 길이 앞부분이 <code>00 30</code>이면 메시지는 십진수 48바이트, 접두사를 포함한 스트림 구간은 <code>2 + 48 = 50바이트</code>입니다. 앞의 UDP 응답과 IP 주소·질문·시간은 비교할 수 있지만 포트와 트랜잭션 ID는 재시도 과정에서 달라질 수 있습니다.</p>
+<p>다른 상황도 봅시다. 어떤 답이 늦게 도착한 뒤 출발 단말에서 ICMPv4 포트 도달 불가가 돌아옵니다. 오류 메시지는 원인이 된 패킷의 IP 및 일부 상위 계층 헤더를 인용할 수 있습니다. 바깥 ICMP의 주소만 읽지 말고, 인용부의 원래 출발·목적 주소와 UDP 포트를 늦게 온 DNS 응답과 맞춰 보세요. 가상 사례에서 응답이 <code>192.0.2.53:53 → 192.0.2.25:53007</code>이라면 인용부도 그 방향을 가리키는지 확인합니다. 캡처가 인용부까지 잘렸다면 동일 응답임을 입증하는 근거가 하나 줄어듭니다.</p>
+<p>이 오류에서 알 수 있는 건 특정 응답이 처리되지 않았을 가능성입니다. 앞선 답이 수락됐는지, 소켓이 이미 닫혔는지, 경로 장비가 오류를 만들었는지는 추가 근거가 필요해요. 리졸버의 쿼리·캐시 로그를 확인하고, 오류 메시지를 낸 호스트의 관측 위치와 방화벽 기록을 비교합니다. 이 장면은 직접 구성한 판독 문제이며 운영 DNS나 외부 네트워크에 시험 패킷을 보내지 않습니다.</p>
+<dl class="glossary"><dt>TCP 53이 보이면 UDP 응답의 잘림이 원인이었나요?</dt><dd>직전 UDP의 TC와 뒤이어 보인 동일 질문을 대조합니다. TCP는 평상시에도 쓰이므로 포트만으로 재시도 이유를 알 수 없습니다.</dd><dt>답 두 개가 있는데 QR이 0이면 답이라고 세어야 하나요?</dt><dd>두 필드가 말하는 값을 따로 기록합니다. 표의 4번처럼 비정상 조합을 보여 주는 대조에서 답 레코드 수를 QR의 대용으로 쓰면 빗나갑니다.</dd><dt>ICMP 오류가 없으면 늦은 응답이 채택됐나요?</dt><dd>그 결론은 리졸버 내부 기록과 후속 동작으로 확인합니다. ICMP의 수집·발송 정책과 파일 범위 때문에 오류를 보지 못할 수 있습니다.</dd></dl>
+<p>2026-12-04에 <a href="https://www.rfc-editor.org/rfc/rfc1035.html">DNS 헤더</a>, <a href="https://www.rfc-editor.org/rfc/rfc7766.html">TCP 위의 DNS</a>, <a href="https://www.rfc-editor.org/rfc/rfc6891.html">EDNS</a>, <a href="https://www.rfc-editor.org/rfc/rfc792.html">ICMP 오류 형식</a>을 확인했습니다.</p>
+</section>
+<section id="dns-edns-transport-audit"><h2>8. 같은 질문을 UDP와 TCP에서 볼 때 길이와 플래그를 다시 계산합니다</h2>
+<p>가상의 질의가 “UDP로 최대 1,232바이트까지 받겠다”고 알렸다고 합시다. EDNS의 OPT 레코드에 있는 UDP 페이로드 크기 1,232는 DNS 메시지 영역의 한도입니다. IPv4 옵션이 없는 예에서 UDP 헤더 8과 IPv4 헤더 20을 더하면 네트워크 계층의 전체 길이는 <code>1,232 + 8 + 20 = 1,260바이트</code>가 됩니다. IPv6 기본 헤더만 있으면 같은 DNS 메시지에 <code>1,232 + 8 + 40 = 1,280바이트</code>가 됩니다. UDP나 IP의 값에 이미 헤더가 포함되어 있는지 모르고 더하면 같은 헤더를 두 번 셀 수 있어요.</p>
+<p>실제 환경에서는 터널, 확장 헤더와 추가 경로 조건 때문에 계산에 더해지는 바이트가 있을 수 있습니다. 이 예제의 수를 모든 환경에 그대로 적용하기보다 메시지 단위와 실제 경로를 확인하세요. 센서가 일부만 저장하는 설정을 쓰면 패킷은 정상 길이를 주장해도 바이트는 일부뿐일 수 있습니다. 이때는 포트나 DNS 결과를 기록하기 전에 저장 길이와 헤더에서 주장한 전체 길이를 대조합니다.</p>
+<p>플래그도 목적을 나눠 읽어야 합니다. 예를 들어 응답의 TC가 설정됐고 EDNS의 DO가 설정돼 있다고 합시다. TC는 이 메시지에서 잘림을 뜻하고, DO는 DNSSEC 데이터를 요청·수용하는 데 쓰이는 해당 플래그입니다. 둘을 보고 “DNSSEC 검증 성공”이라고 합산하지 않습니다. 응답의 AD 및 리졸버의 검증 상태, 신뢰 기준을 따로 확인합니다. 부재를 인증하는 DNSSEC 레코드가 있어도 리졸버가 서명과 위임을 검증했는지까지 확인해야 합니다.</p>
+<div class="table-wrap" tabindex="0"><table><caption>질문이 같을 때 어떤 열을 맞추면 될까요?</caption><thead><tr><th scope="col">관측한 변형</th><th scope="col">비교할 증거</th><th scope="col">쉽게 생기는 오해</th></tr></thead><tbody>
+<tr><th scope="row">UDP에 TC, 이후 TCP 성공</th><td>질문 이름·유형, 클라이언트·리졸버 역할, 시각과 전송별 메시지 경계</td><td>TCP에서도 ID와 포트가 항상 같으리라는 가정</td></tr>
+<tr><th scope="row">큰 DNS 데이터인데 TCP가 없음</th><td>EDNS 광고, 수집 범위, 실제 메시지 길이와 플래그</td><td>크기가 512를 넘으면 무조건 TCP라는 단정</td></tr>
+<tr><th scope="row">처음부터 암호화된 리졸버 연결</th><td>종단·리졸버의 승인 로그, 연결 속성, 관측 가능한 시각</td><td>443이나 853만으로 DNS 질문 이름을 재구성했다는 판단</td></tr>
+</tbody></table></div>
+<p>관측치를 보고할 때는 “같은 이름의 질의가 UDP 응답의 잘림 뒤에 TCP에서 다시 보였다”처럼 확인한 근거를 문장에 넣습니다. TCP 쪽 연결이 누락됐으면 “잘림 표시는 보였다”까지가 관측입니다. 원래 파일에서 더 오래 관측했는지, 방화벽에서 TCP 53이 허용된 적이 있는지, 리졸버가 다른 대상이나 다른 전송으로 재시도했는지를 조건에 따라 확인합니다.</p>
+</section>
 <section id="review"><h2>복습과 해설</h2><dl class="glossary">
 <dt>1. UDP 시작에서 DNS 플래그의 첫 바이트는?</dt><dd>UDP의 8바이트에 DNS ID 2바이트를 더해 오프셋 10입니다. DNS 버퍼만 볼 때는 오프셋 2입니다.</dd>
 <dt>2. <code>0x83 &amp; 0x82</code>의 결과는?</dt><dd>0x82입니다. QR과 TC는 남고 RD는 마스크에서 선택하지 않았으므로 없어집니다.</dd>
