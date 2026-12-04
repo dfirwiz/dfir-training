@@ -30,53 +30,50 @@
   "source_scope": {
     "volume": 4,
     "printed_pages": [
-      5,
-      22
+      23,
+      37
     ],
     "pdf_pages": [
-      7,
-      24
+      25,
+      39
     ],
     "actually_read_printed": [
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16,
-      17,
-      18,
-      19,
-      20,
-      21,
-      22
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
     ],
     "read_ahead_printed": [
-      23,
-      24
+      38,
+      39
     ],
-    "workbook_vm_scope": "4권 인쇄 5~22쪽 경보 분류 전부와 인쇄 23~24쪽 전환을 확인했다. 공개 자료는 합성 JSON이며 별도 워크북·위키·VM·원본 경보·PCAP은 확인 경로에서 확보하지 못했다."
+    "workbook_vm_scope": "4권 인쇄 23~37쪽의 인식·기억과 조사 및 인쇄 38~39쪽의 전환을 확인했다. 본문 실습은 합성 JSON이며 별도 원본 워크북·실습 환경·로그·패킷은 확보하지 못했다."
   },
   "next_scope": {
     "day": 4,
-    "lesson": 3,
-    "lesson_id": "d4-02",
-    "topic": "인식·기억·판단이 조사에 미치는 영향",
+    "lesson": 5,
+    "lesson_id": "d4-03",
+    "topic": "보안 분석을 돕는 모델과 개념",
     "volume": 4,
-    "printed_start": 23,
-    "pdf_start": 25,
+    "printed_start": 38,
+    "pdf_start": 40,
     "status": "planned_requires_source_read",
     "batch_lessons": [
-      3,
-      4
+      5,
+      6
     ],
-    "numbering_note": "경보 분류 단원을 넷째 날 1·2강으로 나눴으므로 인식·기억은 3강부터 새로 해당 범위를 읽는다."
+    "numbering_note": "인식·기억 단원을 3·4강으로 나눴으므로 분석 모델은 넷째 날 5강부터 실제 원문 순서대로 진행한다."
   },
   "workflow": "User authorized direct website authoring and publication without a chat draft from lesson 3 onward. Preserve detailed explanations, examples, diagrams, tables, immediate review explanations and current primary-source supplements. Do not expose third-party course identifiers in public content. User requested menu reorganization first and sequential authoring from day one on 2026-11-03. Do not continue day-two lesson seven before day-one lessons. Hourly heartbeat automation-2 is active: continue the next two lessons per run, resuming unfinished work and preserving depth.",
   "build": "python scripts/build_network_security.py",
@@ -188,60 +185,42 @@
     ],
     "4": [
       1,
-      2
+      2,
+      3,
+      4
     ]
   },
   "menu_reorganized": true,
   "completed_lessons_note": "Legacy numeric IDs are day-two original IDs, not display numbers after splits. New subdivisions use string IDs. Use completed_by_day for displayed numbers.",
-  "active_batch": {
-    "lesson_ids": [
-      "d4-02",
-      "d4-02b"
-    ],
+  "active_batch": null,
+  "automation_id": "automation-2",
+  "last_publication": {
+    "commit": "d697adb7c9e1191afc2ceb90bb7089fb74b3f8e9",
     "day": 4,
     "lessons": [
       3,
       4
     ],
-    "status": "publication_pending",
-    "volume": 4,
-    "printed_pages": [
-      23,
-      37
-    ],
-    "pdf_pages": [
-      25,
-      39
-    ]
-  },
-  "automation_id": "automation-2",
-  "last_publication": {
-    "commit": "655cf1c3ead2e7c51d2fc1367e34532f4aa1daf1",
-    "day": 4,
-    "lessons": [
-      1,
-      2
-    ],
     "lesson_ids": [
-      "d4-01",
-      "d4-01b"
+      "d4-02",
+      "d4-02b"
     ],
     "deployment": "success",
-    "actions_run": 47306888284,
-    "public_files_checked": 116,
+    "actions_run": 47316534793,
+    "public_files_checked": 118,
     "public_content_match": true,
     "new_figures": 6,
     "new_review_questions": 32,
     "download_files": 4,
-    "html_pages_checked": 102,
-    "previous_bodies_preserved": 98,
+    "html_pages_checked": 104,
+    "previous_bodies_preserved": 100,
     "new_sections": 12,
-    "new_paragraphs": 64,
-    "new_tables": 5,
-    "browser_visual_qa": "Chrome 320·390·1440px에서 목차·SVG·내부 스크롤·페이지 너비. 390px에서 분류 흐름과 집계 단계도 확인.",
-    "synthetic_calculations": "합성 CLI 16회. 자산 유효 구간·누락·겹침·독립 근거·승인, 행과 사건·세션·자산의 분모 및 시간 경계. 입력 4개 해시 유지.",
-    "official_sources_checked": "2026-12-04 NIST SP 800-61 Rev. 3·800-207, Lockheed Martin·Mandiant, Snort 3, Apache Log4j·Microsoft Netlogon·Microsoft 365 Apps.",
-    "product_execution": "합성 Python 실습. 실제 센서·VM·패킷·원본 워크북 미실행.",
+    "new_paragraphs": 69,
+    "new_tables": 4,
+    "browser_visual_qa": "Chrome 320·390·1440px에서 목차·SVG·내부 스크롤·페이지 너비. 390px에서 최초 해석과 세션 범위 그림 확인.",
+    "synthetic_calculations": "합성 CLI 15회. 필터·종료 경계·UTC 변환, 세션 범위·누락·참조 상태와 오류. 입력 4개 해시 유지.",
+    "official_sources_checked": "2026-12-04 Heuer, Simons·Chabris, Cowan, Kahneman·Klein과 NIST SP 800-61 Rev. 3.",
+    "product_execution": "합성 Python 실습. 실제 관제 제품·VM·패킷·별도 워크북 및 인지 실험의 재현 없음.",
     "execution_environment": "local"
   },
   "completed_lesson_ids_day1": [
@@ -627,6 +606,8 @@
   },
   "completed_lesson_ids_day4": [
     "d4-01",
-    "d4-01b"
+    "d4-01b",
+    "d4-02",
+    "d4-02b"
   ]
 }
