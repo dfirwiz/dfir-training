@@ -30,41 +30,73 @@
   "source_scope": {
     "volume": 3,
     "printed_pages": [
-      124,
-      129
+      131,
+      168
     ],
     "pdf_pages": [
-      126,
-      131
+      133,
+      170
     ],
     "actually_read_printed": [
-      124,
-      125,
-      126,
-      127,
-      128,
-      129
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168
     ],
     "read_ahead_printed": [
-      130,
-      132
+      169,
+      171
     ],
-    "workbook_vm_scope": "지정 교재 인쇄 124~129쪽과 인쇄 130~132쪽의 전환을 확인했다. 별도 워크북·SIEM 위키·VM·원본 로그는 확인 경로에서 확보하지 못해 학습 목표를 가상 JSON으로 구현하고 검증했다."
+    "workbook_vm_scope": "지정 교재 인쇄 131~168쪽의 텍스트와 인쇄 169~171쪽의 복습·워크북 연결을 확인했다. 다음 실습 별도 원본은 확인 경로에서 확보하지 못했다. 두 강의는 자체 가상 바이트와 증거 장부로 검증했다."
   },
   "next_scope": {
     "day": 3,
-    "lesson": 45,
-    "lesson_id": "d3-09",
-    "topic": "파일의 내용과 형식 식별",
+    "lesson": 47,
+    "lesson_id": "d3-11",
+    "topic": "셋째 날 종합 복습",
     "volume": 3,
-    "printed_start": 131,
-    "pdf_start": 133,
+    "printed_start": 169,
+    "pdf_start": 171,
     "status": "planned_requires_source_read",
     "batch_lessons": [
-      45,
-      46
+      47,
+      48
     ],
-    "numbering_note": "인쇄 131쪽 파일의 내용과 형식 식별부터 교재의 세부 항목에 따라 다음 두 강의를 이어간다."
+    "numbering_note": "인쇄 169~170쪽의 전환·정리를 47강으로 이어가고 인쇄 171쪽 파일 식별 워크북 과제를 확인해 48강을 작성한다."
   },
   "workflow": "User authorized direct website authoring and publication without a chat draft from lesson 3 onward. Preserve detailed explanations, examples, diagrams, tables, immediate review explanations and current primary-source supplements. Do not expose third-party course identifiers in public content. User requested menu reorganization first and sequential authoring from day one on 2026-11-03. Do not continue day-two lesson seven before day-one lessons. Hourly heartbeat automation-2 is active: continue the next two lessons per run, resuming unfinished work and preserving depth.",
   "build": "python scripts/build_network_security.py",
@@ -168,60 +200,42 @@
       41,
       42,
       43,
-      44
+      44,
+      45,
+      46
     ]
   },
   "menu_reorganized": true,
   "completed_lessons_note": "Legacy numeric IDs are day-two original IDs, not display numbers after splits. New subdivisions use string IDs. Use completed_by_day for displayed numbers.",
-  "active_batch": {
-    "lesson_ids": [
-      "d3-09",
-      "d3-10"
-    ],
+  "active_batch": null,
+  "automation_id": "automation-2",
+  "last_publication": {
+    "commit": "dd6df82801f6e52b6cb8c75b0f384b8575a211f1",
     "day": 3,
     "lessons": [
       45,
       46
     ],
-    "status": "publication_pending",
-    "volume": 3,
-    "printed_pages": [
-      131,
-      168
-    ],
-    "pdf_pages": [
-      133,
-      170
-    ]
-  },
-  "automation_id": "automation-2",
-  "last_publication": {
-    "commit": "69dc76c5e28fc41803a0378b90a5b105194df7c3",
-    "day": 3,
-    "lessons": [
-      43,
-      44
-    ],
     "lesson_ids": [
-      "d3-07c",
-      "d3-08"
+      "d3-09",
+      "d3-10"
     ],
     "deployment": "success",
-    "actions_run": 47273113035,
-    "public_files_checked": 110,
+    "actions_run": 47280220897,
+    "public_files_checked": 112,
     "public_content_match": true,
     "new_figures": 6,
     "new_review_questions": 32,
     "download_files": 4,
-    "html_pages_checked": 96,
-    "previous_bodies_preserved": 92,
-    "new_sections": 17,
-    "new_paragraphs": 86,
-    "new_tables": 4,
-    "browser_visual_qa": "로컬 Chrome 320·390·1440px에서 목차·SVG·표와 코드 내부 스크롤 및 페이지 너비를 확인했다. 390px 수명주기와 인증 집계 차트를 눈으로 확인했다.",
-    "synthetic_calculations": "합성 CLI 14회. 보존 경계·정책·UTC 오프셋, 인증 중복·충돌·미확인·할당 경계·집계 변경 및 SVG와 수치를 비교. 입력 해시 4개 유지.",
-    "official_sources_checked": "2026-12-04 Elastic 데이터 계층·ILM·Lens·ECS, Splunk Enterprise 9.4 시간 범위, Microsoft Sentinel Workbooks, NIST SP 800-92 2006 최종판.",
-    "product_execution": "가상 JSON 분석만 수행. 실제 SIEM 제품, 워크북 원본, VM과 원본 로그는 미실행.",
+    "html_pages_checked": 98,
+    "previous_bodies_preserved": 94,
+    "new_sections": 16,
+    "new_paragraphs": 76,
+    "new_tables": 5,
+    "browser_visual_qa": "로컬 Chrome 320·390·1440px에서 목차 앵커·SVG 로딩·내부 스크롤·페이지 너비. 390px에서 형식 판별 흐름과 단말 시간선 확인.",
+    "synthetic_calculations": "합성 CLI 14회. 형식 표식·오프셋·절단, 최소 길이·인코딩, SHA-256 동일 바이트·줄바꿈·파일명, 비교 범위. 입력 4개 해시 유지.",
+    "official_sources_checked": "2026-12-04 W3C PNG 제3판, Unicode 17.0, Microsoft PE/COFF·Office·PowerShell 7.6·Sigcheck 2.93, NIST SP 800-83 Rev. 1, GNU Binutils·file·util-linux, VirusTotal v3와 Adobe Flash 지원 종료.",
+    "product_execution": "합성 Python 실습. 실제 의심 파일, VM·PCAP, 별도 워크북, 외부 평판 조회, GNU 명령·PowerShell·서명 도구의 예시 구문 실행 없음.",
     "execution_environment": "local"
   },
   "completed_lesson_ids_day1": [
@@ -495,6 +509,8 @@
     "d3-07a",
     "d3-07b",
     "d3-07c",
-    "d3-08"
+    "d3-08",
+    "d3-09",
+    "d3-10"
   ]
 }
