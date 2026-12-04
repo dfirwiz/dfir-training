@@ -1,7 +1,7 @@
 {
   "title": "네트워크 트래픽 분석과 위협 탐지",
   "part": "기초 네트워크 분석",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "lessons": [
     {
       "id": 1,
@@ -755,7 +755,7 @@
       "id": 52,
       "slug": "52-alert-log-triage",
       "title": "경보 로그를 집계하고 조사 순서를 정하기",
-      "description": "Snort와 Suricata 등의 경보를 읽고 가상 기록을 규칙·목적지·흐름별로 집계합니다.",
+      "description": "경보 줄·이벤트·흐름을 나누어 집계하고, HTTP 프레임과 프록시 기록으로 조사 결론을 검증합니다.",
       "day": 3,
       "day_lesson": 13,
       "printed_pages": [
@@ -763,15 +763,15 @@
         141
       ],
       "status": "published",
-      "updated": "2026-11-20",
-      "minutes": 50,
+      "updated": "2026-12-04",
+      "minutes": 85,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 53,
       "slug": "53-capture-protocol-research",
       "title": "저장된 캡처에서 연결과 프로토콜 확인하기",
-      "description": "SYN과 SYN/ACK의 방향, 저장 파일 필터, 응용 메시지와 서버 기록을 연결합니다.",
+      "description": "정상 합성 PCAP에서 같은 포트의 세 연결을 비교하고 TCP·HTTP·서버 처리 증거를 단계별로 확인합니다.",
       "day": 3,
       "day_lesson": 14,
       "printed_pages": [
@@ -779,15 +779,15 @@
         148
       ],
       "status": "published",
-      "updated": "2026-11-20",
-      "minutes": 50,
+      "updated": "2026-12-04",
+      "minutes": 85,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 54,
       "slug": "54-smb-share-trace",
       "title": "SMB 공유에서 요청과 응답 짝짓기",
-      "description": "SMB2 Tree Connect를 직접 찾아 Message ID, 방향, NTSTATUS와 공유 경로를 짝짓습니다.",
+      "description": "SMB2 공유 연결 뒤 파일 열기와 읽기를 추적하고, 반환된 데이터 범위와 파일 핸들을 검산합니다.",
       "day": 3,
       "day_lesson": 15,
       "printed_pages": [
@@ -795,15 +795,15 @@
         161
       ],
       "status": "published",
-      "updated": "2026-12-02",
-      "minutes": 65,
+      "updated": "2026-12-04",
+      "minutes": 90,
       "editorial_status": "detailed_revision"
     },
     {
       "id": 55,
       "slug": "55-rpc-endpoint-correlation",
       "title": "RPC 매핑과 후속 호출을 하나의 흐름으로 읽기",
-      "description": "EPM 바인드와 매핑 응답에서 서비스 인터페이스와 후속 동적 포트를 추적합니다.",
+      "description": "EPM 매핑에서 반환된 끝점과 후속 RPC 바인드·호출을 비교하고 응답이 달라질 때 판단을 조정합니다.",
       "day": 3,
       "day_lesson": 16,
       "printed_pages": [
@@ -811,8 +811,8 @@
         167
       ],
       "status": "published",
-      "updated": "2026-12-02",
-      "minutes": 65,
+      "updated": "2026-12-04",
+      "minutes": 85,
       "editorial_status": "detailed_revision"
     },
     {

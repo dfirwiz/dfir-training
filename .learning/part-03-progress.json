@@ -2,7 +2,7 @@
   "part": "03",
   "day": 3,
   "status": "completed",
-  "updated": "2026-12-02",
+  "updated": "2026-12-04",
   "completed_lesson_ids": [
     40,
     41,
@@ -139,5 +139,15 @@
       "review": ".learning/reviews/day-three-workbooks-20261202.md"
     }
   },
-  "original_capture_verification": "pending_source_access"
+  "original_capture_verification": "pending_source_access",
+  "depth_revision": {
+    "lesson_ids": [
+      52,
+      53,
+      54,
+      55
+    ],
+    "status": "publication_pending",
+    "review": ".learning/reviews/day-three-depth-13-16-20261204.md"
+  }
 }

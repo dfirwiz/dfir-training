@@ -14,10 +14,10 @@
 </section>
 <section id="filter"><h2>3. 먼저 저장 파일에서 후보를 좁힙니다</h2>
 <p>TCP 헤더의 플래그 바이트는 TCP의 시작을 0으로 셌을 때 13번입니다. 예제의 비트 마스크 <code>0x3f</code>는 하위 6비트를 남기고 나머지를 비교에서 제외합니다. <code>0x02</code>는 그 범위의 SYN, <code>0x12</code>는 SYN 0x02와 ACK 0x10을 합친 값입니다. 예를 들어 <code>0xc2</code>는 상위 비트와 SYN이 켜져 있어도 <code>0xc2 &amp; 0x3f</code>가 0x02입니다. 하위 비트만 비교했으므로 모든 플래그가 정확히 SYN 하나라는 설명은 피해야 합니다.</p>
-<pre tabindex="0"><code>tcpdump -nn -r sample-connections.pcap 'ip and tcp and (tcp[13] &amp; 0x3f = 0x02)'
-tcpdump -nn -r sample-connections.pcap 'ip and tcp and (tcp[13] &amp; 0x3f = 0x12)'
-tcpdump -r sample-connections.pcap -w only-8088.pcap 'tcp port 8088'
-tshark -r sample-connections.pcap -Y 'tcp.port == 8088' -w only-8088.pcapng</code></pre>
+<pre tabindex="0"><code>tcpdump -nn -r protocol-correlation.pcap 'ip and tcp and (tcp[13] &amp; 0x3f = 0x02)'
+tcpdump -nn -r protocol-correlation.pcap 'ip and tcp and (tcp[13] &amp; 0x3f = 0x12)'
+tcpdump -r protocol-correlation.pcap -w only-8088.pcap 'tcp port 8088'
+tshark -r protocol-correlation.pcap -Y 'tcp.port == 8088' -w only-8088.pcapng</code></pre>
 <p><code>-r</code>은 저장 파일을 읽고 <code>-nn</code>은 주소와 포트를 숫자로 보여 줍니다. <code>ip and tcp</code>로 시작한 첫 두 줄은 이 예제에서 IPv4 TCP 후보를 봅니다. <code>tcp[13]</code>은 TCP 헤더 기준 바이트이고, <code>&amp;</code>는 마스크와의 비트 AND입니다. PCAP에 TCP 헤더가 충분히 있어야 하며, IPv6 확장 헤더·조각이나 손상된 입력에 이 오프셋 식을 일반화하면 안 됩니다.</p>
 <p><code>-w</code>는 화면 대신 새 캡처 파일에 기록합니다. libpcap의 <code>tcp port 8088</code>은 TCP의 출발 또는 목적 포트 8088을, TShark의 <code>-Y</code>는 Wireshark 표시 필터를 적용합니다. 포트로 뽑은 파일만 보면 다른 연결이나 선행 DNS·프록시 흐름을 놓치므로 원본과 추출 조건을 보존하세요. 파일을 시간이나 프레임 번호로 자를 때는 <code>editcap</code>을 사용할 수 있고, 시간으로 잘라도 연결 시작이 보존되는지는 따로 확인해야 합니다. 여기서는 패킷을 송신하지 않고 저장 데이터를 읽는 예만 보여 줍니다.</p>
 </section>
@@ -25,6 +25,35 @@ tshark -r sample-connections.pcap -Y 'tcp.port == 8088' -w only-8088.pcapng</cod
 <p>일부 프로토콜에는 평문 명령이나 응답 코드가 나옵니다. 예를 들어 SMTP는 메일 전송 대화, IMAP·POP는 메일함 접근, FTP는 명령 연결과 데이터 연결, Syslog는 로그 메시지에 관한 구조가 있습니다. Telnet에서도 사람이 읽을 수 있는 부분이 보일 수 있지만 협상 바이트가 섞일 수 있습니다. 읽기 쉬운 일부 문자열만으로 형식 전체를 정하지 마세요. SMTP처럼 연결 중에 TLS로 바뀌는 경우에는 전환 이후에 보이는 범위가 달라집니다. 반대로 평문으로 보이지 않는 바이트라도 암호화가 아닌 이진 프로토콜일 수 있습니다.</p>
 <p>가상 A에서는 <code>GET /health HTTP/1.1</code> 요청과 반대 방향의 <code>HTTP/1.1 200 OK</code>가 같은 흐름에 있는지 확인합니다. 요청 대상과 응답으로 HTTP/1.1 가설을 지지합니다. 한 줄이 단순히 다른 로그 데이터에 포함될 수도 있으므로 메시지 경계와 여러 교환의 일관성을 확인하세요. Wireshark 자동 해석이 비어 있으면 승인된 오프라인 파일에서 재조립 상태와 <em>Decode As</em>의 가정을 기록하고 표준 형식에 대조합니다. 강제로 해석했을 때 필드가 만들어지는 것만으로는 프로토콜의 증거가 충분하지 않습니다.</p>
 <p>최종 보고에는 관측 시각과 구간, 연결과 응용 확인 수준, 해석하지 못한 이유를 적습니다. 예를 들어 “A에서 평문 HTTP 형식과 200을 관측했다. 업무상 상태 점검인지는 서버 라우팅 및 단말 프로세스 기록에서 확인한다”라고 남깁니다. B에서 응답이 없으면 방화벽과 서버의 접속 기록을 비교해 실제 미응답과 수집 누락을 나눕니다. 포트 목록만으로 검색 목적이나 침해 여부를 판정하지 않습니다.</p>
+</section>
+<section id="protocol-lab"><h2>5. 같은 서버와 포트에서 요청 두 개를 나눠 봅니다</h2>
+<p>“8088이 열려 있다”는 보고 한 줄을 받았다고 합시다. 지금 궁금한 건 문이 열렸느냐, 실제로 무슨 요청이 들어갔느냐, 서버가 그 요청을 처리했느냐입니다. 상점에 비유하면 문이 열린 것, 주문서가 접수된 것, 상품을 받은 것은 서로 다른 사건이죠. 실제 패킷에서는 같은 연결 안에도 여러 주문이 있을 수 있으니 TCP 연결부터 좁힌 뒤 응용의 요청과 응답을 짝짓습니다.</p>
+<p><a href="../assets/packet-analysis/day03-workbook/protocol-correlation.pcap" download>정상 합성 PCAP 내려받기</a>. 문서용 주소만 담은 작은 Ethernet/IPv4 캡처입니다. 세 사례 모두 출발 단말은 <code>192.0.2.40</code>, 서버는 <code>198.51.100.20</code>입니다. 같은 주소를 재사용하므로 <strong>출발 포트</strong>까지 보아야 분리할 수 있어요. <a href="52-alert-log-triage.html#triage-case">13강의 가상 경보</a>에서 <code>51001</code>을 보았다면 두 번째 연결에 집중합니다.</p>
+<h3>1단계 · 방향에서 먼저 서비스 후보를 찾습니다</h3>
+<p>Wireshark에서 파일을 열고 <code>tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0</code>을 표시 필터로 넣습니다. SYN은 시작 교환을 위한 플래그이고 ACK는 확인 번호가 유효하다는 플래그입니다. <code>==</code>는 같음, <code>&amp;&amp;</code>는 두 조건을 모두 만족한다는 뜻입니다. SYN이 있으면서 ACK가 없는 행을 먼저 보므로 초기 요청 방향을 좁힐 수 있습니다. 그다음 <code>tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 1</code>로 응답 후보를 따로 봅니다.</p>
+<div class="table-wrap" tabindex="0"><table><caption>원본 파일에서 볼 세 연결 후보와 프레임 번호</caption><thead><tr><th scope="col">클라이언트 → 서버 포트</th><th scope="col">첫 SYN</th><th scope="col">SYN/ACK</th><th scope="col">후속 패킷과 해석</th></tr></thead><tbody>
+<tr><th scope="row">51000 → 8088</th><td>1번, 0ms</td><td>2번, 6ms</td><td>3번에서 시작 교환을 마칩니다. 4번 요청에 5번 <code>200</code> 응답이 있습니다.</td></tr>
+<tr><th scope="row">51001 → 8088</th><td>7번, 100ms</td><td>8번, 106ms</td><td>9번에서 시작 교환을 마칩니다. 10번 요청에 11번 <code>503</code> 응답이 있습니다.</td></tr>
+<tr><th scope="row">51002 → 8443</th><td>13번, 200ms</td><td>관측 없음</td><td>14번, 1,200ms에 같은 시작 순서 번호로 SYN이 반복됩니다.</td></tr></tbody></table></div>
+<p>시각은 파일 첫 프레임인 12:00:00 UTC를 0으로 둔 밀리초입니다. 처음 두 행은 서버 응답의 <strong>출발 포트</strong>가 8088입니다. 세 번째 행의 간격은 <code>1,200 − 200 = 1,000ms</code>이고, 양쪽 주소·포트와 순서 번호가 같으므로 파일에서 같은 연결의 재시도 후보로 묶습니다. 캡처 관측만으로 8443에서 실제로 대기 중인 서비스가 있었는지 판단할 수 없습니다.</p>
+<h3>2단계 · 앱이 실제로 말한 것을 읽습니다</h3>
+<p>10번 프레임으로 가서 TCP 대화를 따라가면 요청과 응답의 텍스트를 확인할 수 있습니다. 8088에서 HTTP가 자동으로 해석되지 않으면 TCP 스트림을 먼저 읽고 HTTP/1.1의 시작줄과 헤더 끝을 확인하세요. 이 합성 파일에서는 Wireshark의 <em>Decode As</em>로 TCP 포트 8088을 HTTP로 해석해 보거나 아래 명령을 쓸 수 있습니다. 해석기를 직접 골랐다는 사실도 조사 장부에 써 두면 다른 분석자가 같은 설정을 재현할 수 있습니다.</p>
+<pre tabindex="0"><code>tshark -r protocol-correlation.pcap -d tcp.port==8088,http \
+  -Y 'http.request || http.response' -T fields \
+  -e frame.number -e tcp.srcport -e tcp.dstport \
+  -e http.request.method -e http.request.uri -e http.response.code</code></pre>
+<p><code>-r</code> 다음은 읽을 파일명입니다. <code>-d</code>는 8088의 TCP 대화를 HTTP 해석기에 넘기도록 지정합니다. <code>-Y</code>는 해석 후 표시 필터이며 <code>||</code>는 두 조건 중 하나를 만족한다는 뜻입니다. <code>-T fields</code>는 필드별 출력을 선택하고, 각 <code>-e</code>로 열을 추가합니다. <code>frame.number</code>는 이 원본 파일 안의 번호라 일부만 다른 파일에 저장하면 번호가 변할 수 있습니다. 요청 행에 상태 코드가 비고 응답 행에 메서드가 비는 건 한 행에 두 종류를 함께 출력했기 때문입니다.</p>
+<div class="table-wrap" tabindex="0"><table><caption>HTTP 데이터가 보이는 두 연결의 비교</caption><thead><tr><th scope="col">요청 → 응답</th><th scope="col">응용 메시지</th><th scope="col">본문과 응답 간격</th><th scope="col">보고에 남길 결론</th></tr></thead><tbody>
+<tr><th scope="row">4번 → 5번</th><td><code>GET /health</code> → <code>200 OK</code>, <code>demo-health</code></td><td><code>OK</code>, 2바이트. <code>29 − 15 = 14ms</code></td><td>이 상태 확인 요청은 200 응답을 받았습니다.</td></tr>
+<tr><th scope="row">10번 → 11번</th><td><code>GET /reports/daily</code> → <code>503</code>, <code>demo-503</code></td><td><code>Retry</code>, 5바이트. <code>129 − 115 = 14ms</code></td><td>TCP에서 교환했고, 보고서 요청에는 503이 반환됐습니다.</td></tr>
+</tbody></table></div>
+<p>이 파일에서 위 명령을 TShark 4.4.19로 실행해 4·5·10·11번을 확인했습니다. tcpdump 4.99.5의 초기 SYN 필터는 네 줄을 반환했습니다. 8443으로 간 두 줄이 하나의 연결 시도 후보인 이유는 주소·포트뿐 아니라 처음 사용한 순서 번호도 같기 때문입니다.</p>
+<p>첫 상태 확인이 성공했어도 보고서 업무가 정상이라는 뜻까지는 아닙니다. 요청 경로가 다르고, 프록시 뒤에서 다른 작업을 할 수 있기 때문입니다. 503을 오류 시간대의 프록시 접근 로그와 맞춘 뒤, 응용 요청 ID와 서버 오류 기록에서 실패 원인을 좁혀 보세요. <code>demo-503</code>은 이 사례의 가상 식별자입니다. 실제 서비스에 식별자가 없으면 시간 범위와 방향을 기록하고 가능한 요청을 복수 후보로 두는 편이 정확합니다.</p>
+</section>
+<section id="protocol-variants"><h2>6. 캡처가 한쪽만 남으면 조사 문장도 바뀝니다</h2>
+<p>예를 들어 11번이 없고 10번만 남았다고 합시다. 확인한 문장은 “보고서 HTTP 요청을 관측했다”입니다. 503이 실제로 반환됐는지는 프록시 또는 서버 쪽 기록을 확인합니다. 다른 예로 포트 추출본에 8088만 남기면 8443의 미응답 사례는 검색 결과에서 사라집니다. 이는 추출 조건의 결과입니다. 조사 시각 앞뒤의 DNS나 인증 흐름을 다시 찾을 수 있게 원본과 추출 기준을 같이 보존하세요.</p>
+<dl class="glossary"><dt>포트 8088의 첫 3프레임으로 HTTP라고 말할 수 있나요?</dt><dd>TCP 연결이 성립한 것은 보입니다. HTTP의 시작줄이나 분석기 필드가 확인되는 시점은 그 뒤입니다. 같은 포트가 다른 프로토콜을 운반할 수도 있어요.</dd><dt>서버가 503을 보냈다면 TCP도 실패했나요?</dt><dd>응용 응답이 연결을 통해 돌아왔습니다. 이 요청의 응용 결과는 실패지만, 패킷에서 관측한 TCP 전달과 서로 다른 단계입니다.</dd><dt>8443은 두 SYN 중 하나만 보이면요?</dt><dd>관측한 연결 시도는 한 줄입니다. 재전송 여부는 남은 한 줄로 검증할 수 없으므로 시야나 누락부터 확인합니다.</dd></dl>
+<p>2026-12-04에 <a href="https://www.wireshark.org/docs/man-pages/tshark.html">TShark 옵션 매뉴얼</a>과 <a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-503-service-unavailable">HTTP 503 응답의 표준 정의</a>를 확인했습니다.</p>
 </section>
 <section id="review"><h2>복습과 해설</h2><dl class="glossary">
 <dt>1. 최초 SYN에서 어느 포트가 서비스 후보인가요?</dt><dd>이 방향의 목적 포트입니다. 뒤따르는 SYN/ACK에서는 반대로 출발 포트가 후보입니다.</dd>
