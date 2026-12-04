@@ -1020,14 +1020,22 @@
       "day": 3,
       "number": 43,
       "title": "로그 저장·보존과 수명주기",
-      "status": "planned"
+      "short_title": "로그 저장·보존과 수명주기",
+      "slug": "day-03-43-log-storage-retention",
+      "description": "셋째 날 43강. 로그의 보존, 검색 가능한 계층과 아카이브의 조사 범위를 비교합니다.",
+      "status": "published",
+      "updated": "2026-12-04"
     },
     {
       "id": "d3-08",
       "day": 3,
       "number": 44,
       "title": "로그 보강과 시각화 실습",
-      "status": "planned"
+      "short_title": "로그 보강과 시각화 실습",
+      "slug": "day-03-44-log-enrichment-visualization",
+      "description": "셋째 날 44강. 가상 로그인 관측에서 자산 유효 구간, 중복과 버킷 분모를 검산합니다.",
+      "status": "published",
+      "updated": "2026-12-04"
     },
     {
       "id": "d3-09",
@@ -1407,6 +1415,6 @@
       ]
     }
   ],
-  "next_lesson": "d3-07c",
-  "planning_note": "3권 인쇄 116~120쪽은 41강 비정형·구조화 로그·CEF/LEEF·파싱·색인, 121~123쪽은 42강 보강·상관·필드/범주 정규화다. 인쇄 124쪽 저장·보존부터 이어간다."
+  "next_lesson": "d3-09",
+  "planning_note": "3권 인쇄 124~128쪽은 43강 수명주기·저장·보존과 수집 단원 정리, 129~130쪽은 44강 보강·시각화 실습 연결. 인쇄 131쪽 파일 내용과 식별부터 이어간다."
 }

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="565" viewBox="0 0 400 565" role="img" aria-labelledby="title desc">
+<title id="title">5분 단위 가상 인증 관측</title>
+<desc id="desc">03:00은 성공 2, 실패 1, 미확인 0. 03:05는 1, 2, 1. 03:10은 1, 0, 0.</desc>
+<rect x="2" y="2" width="396" height="561" rx="18" fill="#221c30" stroke="#6d597e"/>
+<g font-family="Malgun Gothic, sans-serif" font-size="16" fill="#f3edf8">
+<text x="200" y="45" font-weight="bold" font-size="20" text-anchor="middle">5분 단위 가상 인증 관측</text>
+<text x="42" y="112">고유 관측 건수 ↑</text>
+<path d="M42 363H379" stroke="#61536c" stroke-width="1"/><text x="32" y="368" text-anchor="end">0</text><path d="M42 264H379" stroke="#61536c" stroke-width="1"/><text x="32" y="269" text-anchor="end">1</text><path d="M42 165H379" stroke="#61536c" stroke-width="1"/><text x="32" y="170" text-anchor="end">2</text><g data-bucket="03:00" data-counts="2,1,0"><rect x="63" y="165" width="22" height="198" fill="#d6f48c" rx="3"/><text x="74" y="158" text-anchor="middle">2</text><rect x="90" y="264" width="22" height="99" fill="#ffa7bc" rx="3"/><text x="101" y="257" text-anchor="middle">1</text><text x="128" y="356" text-anchor="middle">0</text><text x="101" y="394" text-anchor="middle">03:00</text></g><g data-bucket="03:05" data-counts="1,2,1"><rect x="173" y="264" width="22" height="99" fill="#d6f48c" rx="3"/><text x="184" y="257" text-anchor="middle">1</text><rect x="200" y="165" width="22" height="198" fill="#ffa7bc" rx="3"/><text x="211" y="158" text-anchor="middle">2</text><rect x="227" y="264" width="22" height="99" fill="#c9baff" rx="3"/><text x="238" y="257" text-anchor="middle">1</text><text x="211" y="394" text-anchor="middle">03:05</text></g><g data-bucket="03:10" data-counts="1,0,0"><rect x="283" y="264" width="22" height="99" fill="#d6f48c" rx="3"/><text x="294" y="257" text-anchor="middle">1</text><text x="321" y="356" text-anchor="middle">0</text><text x="348" y="356" text-anchor="middle">0</text><text x="321" y="394" text-anchor="middle">03:10</text></g>
+<text x="200" y="426" text-anchor="middle">UTC 버킷 시작 →</text>
+<rect x="70" y="466" width="14" height="14" rx="2" fill="#d6f48c"/>
+<text x="91" y="479">성공</text>
+<rect x="164" y="466" width="14" height="14" rx="2" fill="#ffa7bc"/>
+<text x="185" y="479">실패</text>
+<rect x="250" y="466" width="14" height="14" rx="2" fill="#c9baff"/>
+<text x="271" y="479">미확인</text>
+<text x="200" y="528" text-anchor="middle">각 구간은 시작 포함 · 종료 제외</text>
+</g></svg>

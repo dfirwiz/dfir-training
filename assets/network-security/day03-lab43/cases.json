@@ -1,0 +1,52 @@
+{
+  "policy": {
+    "fw": {
+      "hot_days": 2,
+      "warm_days": 7,
+      "end_days": 30
+    },
+    "ids": {
+      "hot_days": 7,
+      "warm_days": 30,
+      "end_days": 90
+    }
+  },
+  "logs": [
+    {
+      "id": "FW43-1",
+      "dataset": "fw",
+      "time": "2026-12-03T12:00:00Z"
+    },
+    {
+      "id": "FW43-7",
+      "dataset": "fw",
+      "time": "2026-11-27T12:00:00Z"
+    },
+    {
+      "id": "IDS43-7",
+      "dataset": "ids",
+      "time": "2026-11-27T12:00:00Z"
+    },
+    {
+      "id": "FW43-30",
+      "dataset": "fw",
+      "time": "2026-11-04T12:00:00Z"
+    },
+    {
+      "id": "FW43-H",
+      "dataset": "fw",
+      "time": "2026-11-03T12:00:00Z",
+      "hold": true
+    },
+    {
+      "id": "PX43-U",
+      "dataset": "proxy",
+      "time": "2026-11-20T12:00:00Z"
+    },
+    {
+      "id": "IDS43-F",
+      "dataset": "ids",
+      "time": "2026-12-04T12:00:01Z"
+    }
+  ]
+}
