@@ -1,0 +1,4 @@
+frame.number	quic.stream.stream_id	http3.headers.method	http3.headers.path	http3.headers.status
+9	0,4	GET,GET	/report,/ready	
+11	4			200
+13	0			503

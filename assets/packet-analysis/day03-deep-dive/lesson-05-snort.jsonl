@@ -1,0 +1,7 @@
+{"run": "설정·경보", "pkt_num": 1, "rule": "1:1003441:1", "proto": "UDP", "src_ap": "192.0.2.10:54001", "dst_ap": "192.0.2.20:47030", "action": "allow"}
+{"run": "설정·경보", "pkt_num": 2, "rule": "1:1003441:1", "proto": "UDP", "src_ap": "192.0.2.10:54002", "dst_ap": "192.0.2.20:47030", "action": "allow"}
+{"run": "설정·경보", "pkt_num": 3, "rule": "1:1003441:1", "proto": "UDP", "src_ap": "192.0.2.10:54003", "dst_ap": "192.0.2.20:47030", "action": "allow"}
+{"run": "설정·경보", "pkt_num": 4, "rule": "1:1003441:1", "proto": "UDP", "src_ap": "192.0.2.10:54004", "dst_ap": "192.0.2.20:47030", "action": "allow"}
+{"run": "설정·경보", "pkt_num": 5, "rule": "1:1003441:1", "proto": "UDP", "src_ap": "192.0.2.10:54005", "dst_ap": "192.0.2.20:47030", "action": "allow"}
+{"run": "설정·경보", "pkt_num": 6, "rule": "1:1003441:1", "proto": "UDP", "src_ap": "192.0.2.10:54006", "dst_ap": "192.0.2.20:47030", "action": "allow"}
+{"run": "설정·경보", "pkt_num": 7, "rule": "1:1003441:1", "proto": "UDP", "src_ap": "192.0.2.10:54007", "dst_ap": "192.0.2.20:47030", "action": "allow"}

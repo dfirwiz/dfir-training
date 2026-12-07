@@ -1,7 +1,7 @@
 {
   "title": "네트워크 트래픽 분석과 위협 탐지",
   "part": "기초 네트워크 분석",
-  "updated": "2026-12-04",
+  "updated": "2026-12-07",
   "lessons": [
     {
       "id": 1,
@@ -571,7 +571,7 @@
         13
       ],
       "status": "published",
-      "updated": "2026-12-04",
+      "updated": "2026-12-07",
       "minutes": 85,
       "editorial_status": "detailed_revision"
     },
@@ -587,7 +587,7 @@
         25
       ],
       "status": "published",
-      "updated": "2026-12-04",
+      "updated": "2026-12-07",
       "minutes": 90,
       "editorial_status": "detailed_revision"
     },
@@ -603,7 +603,7 @@
         35
       ],
       "status": "published",
-      "updated": "2026-12-04",
+      "updated": "2026-12-07",
       "minutes": 90,
       "editorial_status": "detailed_revision"
     },
@@ -619,7 +619,7 @@
         50
       ],
       "status": "published",
-      "updated": "2026-12-04",
+      "updated": "2026-12-07",
       "minutes": 95,
       "editorial_status": "detailed_revision"
     },
@@ -635,7 +635,7 @@
       ],
       "day": 3,
       "status": "published",
-      "updated": "2026-12-04",
+      "updated": "2026-12-07",
       "minutes": 90,
       "editorial_status": "detailed_revision"
     },
@@ -651,7 +651,7 @@
       ],
       "day": 3,
       "status": "published",
-      "updated": "2026-12-04",
+      "updated": "2026-12-07",
       "minutes": 90,
       "editorial_status": "detailed_revision"
     },
@@ -667,7 +667,7 @@
       ],
       "day": 3,
       "status": "published",
-      "updated": "2026-12-04",
+      "updated": "2026-12-07",
       "minutes": 100,
       "editorial_status": "detailed_revision"
     },
@@ -683,7 +683,7 @@
       ],
       "day": 3,
       "status": "published",
-      "updated": "2026-12-04",
+      "updated": "2026-12-07",
       "minutes": 100,
       "editorial_status": "detailed_revision"
     },
@@ -699,7 +699,7 @@
       ],
       "day": 3,
       "status": "published",
-      "updated": "2026-12-04",
+      "updated": "2026-12-07",
       "minutes": 90,
       "editorial_status": "detailed_revision"
     },
@@ -715,7 +715,7 @@
       ],
       "day": 3,
       "status": "published",
-      "updated": "2026-12-04",
+      "updated": "2026-12-07",
       "minutes": 95,
       "editorial_status": "detailed_revision"
     },
@@ -731,7 +731,7 @@
         123
       ],
       "status": "published",
-      "updated": "2026-12-04",
+      "updated": "2026-12-07",
       "minutes": 90,
       "editorial_status": "detailed_revision"
     },
@@ -747,7 +747,7 @@
         136
       ],
       "status": "published",
-      "updated": "2026-12-04",
+      "updated": "2026-12-07",
       "minutes": 100,
       "editorial_status": "detailed_revision"
     },
@@ -763,7 +763,7 @@
         141
       ],
       "status": "published",
-      "updated": "2026-12-04",
+      "updated": "2026-12-07",
       "minutes": 100,
       "editorial_status": "detailed_revision"
     },
@@ -779,7 +779,7 @@
         148
       ],
       "status": "published",
-      "updated": "2026-12-04",
+      "updated": "2026-12-07",
       "minutes": 100,
       "editorial_status": "detailed_revision"
     },
@@ -795,7 +795,7 @@
         161
       ],
       "status": "published",
-      "updated": "2026-12-04",
+      "updated": "2026-12-07",
       "minutes": 105,
       "editorial_status": "detailed_revision"
     },
@@ -811,7 +811,7 @@
         167
       ],
       "status": "published",
-      "updated": "2026-12-04",
+      "updated": "2026-12-07",
       "minutes": 100,
       "editorial_status": "detailed_revision"
     },

@@ -178,5 +178,112 @@
     ],
     "status": "publication_pending",
     "review": ".learning/reviews/day-three-full-depth-20261204.md"
+  },
+  "applied_revision": {
+    "lesson_ids": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55
+    ],
+    "mean_chars_rounded": 18218,
+    "median_chars": 18168.0,
+    "minimum_chars": 18058,
+    "maximum_chars": 18853,
+    "comparison": [
+      {
+        "lesson": 1,
+        "before": 17343,
+        "after": 18853
+      },
+      {
+        "lesson": 2,
+        "before": 14551,
+        "after": 18221
+      },
+      {
+        "lesson": 3,
+        "before": 11802,
+        "after": 18193
+      },
+      {
+        "lesson": 4,
+        "before": 12255,
+        "after": 18146
+      },
+      {
+        "lesson": 5,
+        "before": 10341,
+        "after": 18242
+      },
+      {
+        "lesson": 6,
+        "before": 9459,
+        "after": 18115
+      },
+      {
+        "lesson": 7,
+        "before": 11763,
+        "after": 18098
+      },
+      {
+        "lesson": 8,
+        "before": 12467,
+        "after": 18263
+      },
+      {
+        "lesson": 9,
+        "before": 9621,
+        "after": 18266
+      },
+      {
+        "lesson": 10,
+        "before": 8775,
+        "after": 18099
+      },
+      {
+        "lesson": 11,
+        "before": 9044,
+        "after": 18190
+      },
+      {
+        "lesson": 12,
+        "before": 10232,
+        "after": 18093
+      },
+      {
+        "lesson": 13,
+        "before": 10131,
+        "after": 18117
+      },
+      {
+        "lesson": 14,
+        "before": 9021,
+        "after": 18136
+      },
+      {
+        "lesson": 15,
+        "before": 11739,
+        "after": 18058
+      },
+      {
+        "lesson": 16,
+        "before": 11287,
+        "after": 18394
+      }
+    ],
+    "review": ".learning/reviews/day-three-analysis-depth-20261207.md"
   }
 }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090e18"><meta name="description" content="동일한 DNS ID의 질의를 포트·이름으로 짝짓고 응답 출처와 리졸버가 실제로 채택한 값을 구별합니다."><title>셋째 날 11강 DNS 응답을 수집 위치와 바이트로 읽기 | DFIR Training</title><link rel="canonical" href="https://dfirwiz.github.io/dfir-training/notes/50-dns-resolution-wire-format.html"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/notes.css?v=20261207-course-navigation"></head><body><a class="skip" href="#content">본문으로 건너뛰기</a><header class="shell nav"><a class="brand" href="../index.html"><span class="mark">D</span>DFIR TRAINING</a><nav class="navlinks" aria-label="주요 메뉴"><a href="../index.html#courses">교육 과정</a><a href="../index.html#lesson">학습 노트</a></nav><a class="navbtn" href="../index.html#lesson">전체 목차 ↗</a></header><div class="note-layout"><aside class="course-sidebar packet-sidebar"><details class="course-menu" open><summary>기초 네트워크 분석 · 전체 목차</summary><div class="course-days"><details class="course-day" name="packet-analysis-days"><summary><span>첫째 날 · 기초 네트워크 분석</span><span class="course-day-count">22강</span></summary><ol tabindex="0" aria-label="첫째 날 · 기초 네트워크 분석 강의 목록"><li><a href="01-why-packets.html"><span class="num">01</span><span>보안 장비가 있는데도 패킷을 공부하는 이유</span></a></li><li><a href="02-alert-triage.html"><span class="num">02</span><span>경고 이름보다 중요한 패킷의 맥락</span></a></li><li><a href="03-network-models.html"><span class="num">03</span><span>TCP/IP 계층과 캡슐화</span></a></li><li><a href="04-bits-and-bytes.html"><span class="num">04</span><span>비트와 바이트를 읽는 방법</span></a></li><li><a href="05-normal-traffic.html"><span class="num">05</span><span>정상 통신을 판단하는 기준</span></a></li><li><a href="06-wireshark-start.html"><span class="num">06</span><span>Wireshark로 패킷 읽기</span></a></li><li><a href="07-wireshark-analysis.html"><span class="num">07</span><span>Wireshark 통계로 조사 범위 정하기</span></a></li><li><a href="08-wireshark-streams.html"><span class="num">08</span><span>TCP 스트림과 HTTP 객체 분석</span></a></li><li><a href="09-link-layer.html"><span class="num">09</span><span>링크 계층과 이더넷</span></a></li><li><a href="10-arp.html"><span class="num">10</span><span>주소 해석과 ARP</span></a></li><li><a href="11-arp-defense.html"><span class="num">11</span><span>ARP 캐시 오염과 방어 검증</span></a></li><li><a href="12-ipv4-header.html"><span class="num">12</span><span>IPv4 헤더 읽기</span></a></li><li><a href="13-ipv4-analysis.html"><span class="num">13</span><span>IPv4 분석과 검증</span></a></li><li><a href="14-fragmentation.html"><span class="num">14</span><span>IPv4 단편화의 원리</span></a></li><li><a href="15-fragmentation-fields.html"><span class="num">15</span><span>단편의 길이와 오프셋 계산</span></a></li><li><a href="16-fragmentation-analysis.html"><span class="num">16</span><span>단편화 트래픽 분석</span></a></li><li><a href="17-vpn-fragmentation.html"><span class="num">17</span><span>VPN과 단편화 문제 해결</span></a></li><li><a href="18-shell-workflow.html"><span class="num">18</span><span>명령줄 분석 워크플로</span></a></li><li><a href="19-packet-streams.html"><span class="num">19</span><span>패킷 스트림과 검색 도구</span></a></li><li><a href="20-regex-review.html"><span class="num">20</span><span>정규표현식의 기초와 일치 범위</span></a></li><li><a href="21-regex-boundaries.html"><span class="num">21</span><span>정규표현식의 경계와 종합 복습</span></a></li><li><a href="22-day-one-practice.html"><span class="num">22</span><span>첫째 날 실습과 IPv6 분석</span></a></li></ol></details><details class="course-day" name="packet-analysis-days"><summary><span>둘째 날 · 필터와 전송 프로토콜</span><span class="course-day-count">17강</span></summary><ol tabindex="0" aria-label="둘째 날 · 필터와 전송 프로토콜 강의 목록"><li><a href="23-display-filter-basics.html"><span class="num">01</span><span>수많은 패킷 속에서 필요한 것만 찾기</span></a></li><li><a href="24-filter-evidence.html"><span class="num">02</span><span>필터를 만들고 사건의 증거를 묶는 방법</span></a></li><li><a href="25-bpf-offset-mask.html"><span class="num">03</span><span>BPF의 기준점과 비트 마스크</span></a></li><li><a href="26-bpf-three-tests.html"><span class="num">04</span><span>정확히 같음·모두 포함·하나라도 포함</span></a></li><li><a href="27-tcp-sequence-ack.html"><span class="num">05</span><span>TCP의 두 방향과 순서·확인 번호</span></a></li><li><a href="28-tcp-flags-handshake.html"><span class="num">06</span><span>TCP 플래그와 연결 시작을 읽는 순서</span></a></li><li><a href="29-tcp-close-retries.html"><span class="num">07</span><span>TCP 종료·재전송·수신 공백 분석</span></a></li><li><a href="30-tcp-length-window-checksum.html"><span class="num">08</span><span>TCP 길이·윈도·체크섬을 검산하기</span></a></li><li><a href="31-tcp-options.html"><span class="num">09</span><span>TCP 옵션으로 성능과 수신 범위를 이해하기</span></a></li><li><a href="32-tcp-response.html"><span class="num">10</span><span>같은 SYN에 다른 응답이 돌아오는 이유</span></a></li><li><a href="33-udp-traceroute.html"><span class="num">11</span><span>UDP 헤더와 경로 추적을 연결하기</span></a></li><li><a href="34-icmp-echo.html"><span class="num">12</span><span>ICMP Echo에서 요청과 응답을 맞추기</span></a></li><li><a href="35-icmp-errors.html"><span class="num">13</span><span>ICMP 오류 안의 원래 패킷 읽기</span></a></li><li><a href="36-ipv6-header-address.html"><span class="num">14</span><span>IPv6 주소·기본 헤더·확장 헤더 읽기</span></a></li><li><a href="37-ipv6-neighbor-router.html"><span class="num">15</span><span>IPv6 이웃과 라우터는 어떻게 찾을까요?</span></a></li><li><a href="38-day-two-investigation.html"><span class="num">16</span><span>둘째 날 종합: 패킷에서 서비스 지도로</span></a></li><li><a href="39-day-two-workbook.html"><span class="num">17</span><span>둘째 날 워크북: 네 실습의 판단 과정</span></a></li></ol></details><details class="course-day" name="packet-analysis-days"><summary><span>셋째 날 · 시그니처 기반 탐지</span><span class="course-day-count">16강</span></summary><ol tabindex="0" aria-label="셋째 날 · 시그니처 기반 탐지 강의 목록"><li><a href="40-first-signature-test.html"><span class="num">01</span><span>탐지 규칙을 믿기 전에 패킷으로 검증하기</span></a></li><li><a href="41-capture-copy-checksums.html"><span class="num">02</span><span>저장된 캡처를 바꾸면 체크섬은 어떻게 달라질까요?</span></a></li><li><a href="42-wireshark-object-extraction.html"><span class="num">03</span><span>Wireshark에서 파일을 꺼내고 원본과 대조하기</span></a></li><li><a href="43-wireshark-incident-timeline.html"><span class="num">04</span><span>Wireshark에서 사건의 시간순서를 재구성하기</span></a></li><li><a href="44-snort-sensor-alerts.html"><span class="num">05</span><span>Snort 센서는 패킷을 어떻게 경보로 바꿀까요?</span></a></li><li><a href="45-snort-rule-anatomy.html"><span class="num">06</span><span>Snort 규칙의 머리말과 검사 조건 읽기</span></a></li><li><a href="46-snort-content-search.html"><span class="num">07</span><span>Snort에서 콘텐츠 검색 범위를 바이트로 읽기</span></a></li><li><a href="47-snort-stream-alert-validation.html"><span class="num">08</span><span>TCP 재조립과 Snort 경보를 검증하기</span></a></li><li><a href="48-http-message-detection.html"><span class="num">09</span><span>HTTP/1.1 요청과 응답에서 탐지 조건 찾기</span></a></li><li><a href="49-http2-http3-visibility.html"><span class="num">10</span><span>HTTP/2와 HTTP/3의 스트림은 어디까지 보일까요?</span></a></li><li><a href="50-dns-resolution-wire-format.html" aria-current="page"><span class="num">11</span><span>DNS 응답을 수집 위치와 바이트로 읽기</span></a></li><li><a href="51-dns-transport-byte-test.html"><span class="num">12</span><span>DNS 수송과 잘림 표시를 검증하기</span></a></li><li><a href="52-alert-log-triage.html"><span class="num">13</span><span>경보 로그를 집계하고 조사 순서를 정하기</span></a></li><li><a href="53-capture-protocol-research.html"><span class="num">14</span><span>저장된 캡처에서 연결과 프로토콜 확인하기</span></a></li><li><a href="54-smb-share-trace.html"><span class="num">15</span><span>SMB 공유에서 요청과 응답 짝짓기</span></a></li><li><a href="55-rpc-endpoint-correlation.html"><span class="num">16</span><span>RPC 매핑과 후속 호출을 하나의 흐름으로 읽기</span></a></li></ol></details><details class="course-day" name="packet-analysis-days"><summary><span>넷째 날 · 이상 징후와 행동 분석</span><span class="course-day-count">18강</span></summary><ol tabindex="0" aria-label="넷째 날 · 이상 징후와 행동 분석 강의 목록"><li><a href="56-ids-ips-placement.html"><span class="num">01</span><span>IDS와 IPS를 어디에 배치할까요?</span></a></li><li><a href="57-tap-span-traffic-collection.html"><span class="num">02</span><span>TAP과 스위치 미러로 양방향 트래픽 모으기</span></a></li><li><a href="58-full-packet-capture-retention.html"><span class="num">03</span><span>대용량 패킷을 보존하고 필요한 흐름 찾기</span></a></li><li><a href="59-tls-starttls-observation.html"><span class="num">04</span><span>TLS 연결과 STARTTLS 전환 해석하기</span></a></li><li><a href="60-tls-inspection-governance.html"><span class="num">05</span><span>TLS 복호화 프록시와 가시성 선택하기</span></a></li><li><a href="61-zeek-event-cluster-architecture.html"><span class="num">06</span><span>Zeek의 이벤트와 클러스터 구조 이해하기</span></a></li><li><a href="62-zeek-logs-uid-pivot.html"><span class="num">07</span><span>Zeek 로그와 UID로 조사 흐름 연결하기</span></a></li><li><a href="63-zeek-site-policy-signatures.html"><span class="num">08</span><span>Zeek 사이트 정책과 시그니처 검증하기</span></a></li><li><a href="64-zeek-event-driven-scripting.html"><span class="num">09</span><span>Zeek 이벤트 기반 스크립팅 시작하기</span></a></li><li><a href="65-behavior-chain-threat-model.html"><span class="num">10</span><span>행동 연쇄로 위협 모델 만들기</span></a></li><li><a href="66-zeek-stateful-correlation.html"><span class="num">11</span><span>Zeek 상태로 행동 연쇄 이어 붙이기</span></a></li><li><a href="67-behavior-baseline-stream-monitoring.html"><span class="num">12</span><span>행위 기준선과 진행 중인 흐름 관찰하기</span></a></li><li><a href="68-spicy-custom-protocol-analysis.html"><span class="num">13</span><span>Spicy로 낯선 프로토콜 구조화하기</span></a></li><li><a href="69-sensor-endpoint-reassembly.html"><span class="num">14</span><span>센서와 종단의 재조립 차이 검증하기</span></a></li><li><a href="70-tcp-state-alert-validation.html"><span class="num">15</span><span>TCP 상태와 경보 누락 검증하기</span></a></li><li><a href="71-application-parsing-detection-validation.html"><span class="num">16</span><span>응용 필드와 탐지 결과 검증하기</span></a></li><li><a href="72-target-aware-inspection.html"><span class="num">17</span><span>종단에 맞춰 패킷 재조립 검증하기</span></a></li><li><a href="73-zeek-investigation-capstone.html"><span class="num">18</span><span>Zeek 로그 상관분석 종합 실습</span></a></li></ol></details></div></details></aside><main class="note" id="content"><p class="breadcrumb"><a href="../index.html#courses">네트워크 트래픽 분석과 위협 탐지</a> / 기초</p><header class="note-header"><div class="eyebrow">DAY 03 / LESSON 11</div><h1>셋째 날 11강 · DNS 응답을 수집 위치와 바이트로 읽기</h1><p class="description">동일한 DNS ID의 질의를 포트·이름으로 짝짓고 응답 출처와 리졸버가 실제로 채택한 값을 구별합니다.</p><div class="meta"><span>셋째 날 11강</span><span>약 90분</span><span>업데이트 2026-12-04</span></div></header><nav class="toc" aria-label="이 노트의 목차"><strong>이 노트에서 배우는 내용</strong><ul class="toc-list" role="list"><li><a href="#resolution">1. 주소가 필요해진 순간부터 수집 위치를 나눕니다</a></li><li><a href="#message">2. 고정 머리말과 그 뒤에 오는 네 구역을 읽습니다</a></li><li><a href="#example">3. 가상 응답을 바이트 단위로 따라가 봅니다</a></li><li><a href="#investigation">4. 답이 비어 있을 때 DNS 상황을 나눠 기록합니다</a></li><li><a href="#workbook-lab">실습 3.7 · DNS 터널 의심 신호와 응답 진위 조사하기</a></li><li><a href="#dns-pairing-keys">5. 트랜잭션 ID가 같아도 질문과 응답을 두 쌍으로 나눕니다</a></li><li><a href="#dns-boundaries">6. 센서에 답이 보이는 것과 리졸버가 답을 수락한 것을 구별합니다</a></li><li><a href="#dns-wire-workbench">7. 이름 압축 포인터를 읽고 주소 목록을 과하게 해석하지 않습니다</a></li><li><a href="#review">복습과 해설</a></li><li><a href="#sources">공식 자료와 확인일</a></li></ul></nav><div class="callout"><span class="label">학습 범위</span><p>셋째 날 11강에서는 이름 조회가 어디서 끝났는지 찾고, DNS의 네 구역과 이름 압축을 한 바이트씩 읽습니다. 주소·도메인·바이트열은 모두 독립적인 교육 예제입니다.</p></div>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090e18"><meta name="description" content="동일한 DNS ID의 질의를 포트·이름으로 짝짓고 응답 출처와 리졸버가 실제로 채택한 값을 구별합니다."><title>셋째 날 11강 DNS 응답을 수집 위치와 바이트로 읽기 | DFIR Training</title><link rel="canonical" href="https://dfirwiz.github.io/dfir-training/notes/50-dns-resolution-wire-format.html"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/notes.css?v=20261207-course-navigation"></head><body><a class="skip" href="#content">본문으로 건너뛰기</a><header class="shell nav"><a class="brand" href="../index.html"><span class="mark">D</span>DFIR TRAINING</a><nav class="navlinks" aria-label="주요 메뉴"><a href="../index.html#courses">교육 과정</a><a href="../index.html#lesson">학습 노트</a></nav><a class="navbtn" href="../index.html#lesson">전체 목차 ↗</a></header><div class="note-layout"><aside class="course-sidebar packet-sidebar"><details class="course-menu" open><summary>기초 네트워크 분석 · 전체 목차</summary><div class="course-days"><details class="course-day" name="packet-analysis-days"><summary><span>첫째 날 · 기초 네트워크 분석</span><span class="course-day-count">22강</span></summary><ol tabindex="0" aria-label="첫째 날 · 기초 네트워크 분석 강의 목록"><li><a href="01-why-packets.html"><span class="num">01</span><span>보안 장비가 있는데도 패킷을 공부하는 이유</span></a></li><li><a href="02-alert-triage.html"><span class="num">02</span><span>경고 이름보다 중요한 패킷의 맥락</span></a></li><li><a href="03-network-models.html"><span class="num">03</span><span>TCP/IP 계층과 캡슐화</span></a></li><li><a href="04-bits-and-bytes.html"><span class="num">04</span><span>비트와 바이트를 읽는 방법</span></a></li><li><a href="05-normal-traffic.html"><span class="num">05</span><span>정상 통신을 판단하는 기준</span></a></li><li><a href="06-wireshark-start.html"><span class="num">06</span><span>Wireshark로 패킷 읽기</span></a></li><li><a href="07-wireshark-analysis.html"><span class="num">07</span><span>Wireshark 통계로 조사 범위 정하기</span></a></li><li><a href="08-wireshark-streams.html"><span class="num">08</span><span>TCP 스트림과 HTTP 객체 분석</span></a></li><li><a href="09-link-layer.html"><span class="num">09</span><span>링크 계층과 이더넷</span></a></li><li><a href="10-arp.html"><span class="num">10</span><span>주소 해석과 ARP</span></a></li><li><a href="11-arp-defense.html"><span class="num">11</span><span>ARP 캐시 오염과 방어 검증</span></a></li><li><a href="12-ipv4-header.html"><span class="num">12</span><span>IPv4 헤더 읽기</span></a></li><li><a href="13-ipv4-analysis.html"><span class="num">13</span><span>IPv4 분석과 검증</span></a></li><li><a href="14-fragmentation.html"><span class="num">14</span><span>IPv4 단편화의 원리</span></a></li><li><a href="15-fragmentation-fields.html"><span class="num">15</span><span>단편의 길이와 오프셋 계산</span></a></li><li><a href="16-fragmentation-analysis.html"><span class="num">16</span><span>단편화 트래픽 분석</span></a></li><li><a href="17-vpn-fragmentation.html"><span class="num">17</span><span>VPN과 단편화 문제 해결</span></a></li><li><a href="18-shell-workflow.html"><span class="num">18</span><span>명령줄 분석 워크플로</span></a></li><li><a href="19-packet-streams.html"><span class="num">19</span><span>패킷 스트림과 검색 도구</span></a></li><li><a href="20-regex-review.html"><span class="num">20</span><span>정규표현식의 기초와 일치 범위</span></a></li><li><a href="21-regex-boundaries.html"><span class="num">21</span><span>정규표현식의 경계와 종합 복습</span></a></li><li><a href="22-day-one-practice.html"><span class="num">22</span><span>첫째 날 실습과 IPv6 분석</span></a></li></ol></details><details class="course-day" name="packet-analysis-days"><summary><span>둘째 날 · 필터와 전송 프로토콜</span><span class="course-day-count">17강</span></summary><ol tabindex="0" aria-label="둘째 날 · 필터와 전송 프로토콜 강의 목록"><li><a href="23-display-filter-basics.html"><span class="num">01</span><span>수많은 패킷 속에서 필요한 것만 찾기</span></a></li><li><a href="24-filter-evidence.html"><span class="num">02</span><span>필터를 만들고 사건의 증거를 묶는 방법</span></a></li><li><a href="25-bpf-offset-mask.html"><span class="num">03</span><span>BPF의 기준점과 비트 마스크</span></a></li><li><a href="26-bpf-three-tests.html"><span class="num">04</span><span>정확히 같음·모두 포함·하나라도 포함</span></a></li><li><a href="27-tcp-sequence-ack.html"><span class="num">05</span><span>TCP의 두 방향과 순서·확인 번호</span></a></li><li><a href="28-tcp-flags-handshake.html"><span class="num">06</span><span>TCP 플래그와 연결 시작을 읽는 순서</span></a></li><li><a href="29-tcp-close-retries.html"><span class="num">07</span><span>TCP 종료·재전송·수신 공백 분석</span></a></li><li><a href="30-tcp-length-window-checksum.html"><span class="num">08</span><span>TCP 길이·윈도·체크섬을 검산하기</span></a></li><li><a href="31-tcp-options.html"><span class="num">09</span><span>TCP 옵션으로 성능과 수신 범위를 이해하기</span></a></li><li><a href="32-tcp-response.html"><span class="num">10</span><span>같은 SYN에 다른 응답이 돌아오는 이유</span></a></li><li><a href="33-udp-traceroute.html"><span class="num">11</span><span>UDP 헤더와 경로 추적을 연결하기</span></a></li><li><a href="34-icmp-echo.html"><span class="num">12</span><span>ICMP Echo에서 요청과 응답을 맞추기</span></a></li><li><a href="35-icmp-errors.html"><span class="num">13</span><span>ICMP 오류 안의 원래 패킷 읽기</span></a></li><li><a href="36-ipv6-header-address.html"><span class="num">14</span><span>IPv6 주소·기본 헤더·확장 헤더 읽기</span></a></li><li><a href="37-ipv6-neighbor-router.html"><span class="num">15</span><span>IPv6 이웃과 라우터는 어떻게 찾을까요?</span></a></li><li><a href="38-day-two-investigation.html"><span class="num">16</span><span>둘째 날 종합: 패킷에서 서비스 지도로</span></a></li><li><a href="39-day-two-workbook.html"><span class="num">17</span><span>둘째 날 워크북: 네 실습의 판단 과정</span></a></li></ol></details><details class="course-day" name="packet-analysis-days"><summary><span>셋째 날 · 시그니처 기반 탐지</span><span class="course-day-count">16강</span></summary><ol tabindex="0" aria-label="셋째 날 · 시그니처 기반 탐지 강의 목록"><li><a href="40-first-signature-test.html"><span class="num">01</span><span>탐지 규칙을 믿기 전에 패킷으로 검증하기</span></a></li><li><a href="41-capture-copy-checksums.html"><span class="num">02</span><span>저장된 캡처를 바꾸면 체크섬은 어떻게 달라질까요?</span></a></li><li><a href="42-wireshark-object-extraction.html"><span class="num">03</span><span>Wireshark에서 파일을 꺼내고 원본과 대조하기</span></a></li><li><a href="43-wireshark-incident-timeline.html"><span class="num">04</span><span>Wireshark에서 사건의 시간순서를 재구성하기</span></a></li><li><a href="44-snort-sensor-alerts.html"><span class="num">05</span><span>Snort 센서는 패킷을 어떻게 경보로 바꿀까요?</span></a></li><li><a href="45-snort-rule-anatomy.html"><span class="num">06</span><span>Snort 규칙의 머리말과 검사 조건 읽기</span></a></li><li><a href="46-snort-content-search.html"><span class="num">07</span><span>Snort에서 콘텐츠 검색 범위를 바이트로 읽기</span></a></li><li><a href="47-snort-stream-alert-validation.html"><span class="num">08</span><span>TCP 재조립과 Snort 경보를 검증하기</span></a></li><li><a href="48-http-message-detection.html"><span class="num">09</span><span>HTTP/1.1 요청과 응답에서 탐지 조건 찾기</span></a></li><li><a href="49-http2-http3-visibility.html"><span class="num">10</span><span>HTTP/2와 HTTP/3의 스트림은 어디까지 보일까요?</span></a></li><li><a href="50-dns-resolution-wire-format.html" aria-current="page"><span class="num">11</span><span>DNS 응답을 수집 위치와 바이트로 읽기</span></a></li><li><a href="51-dns-transport-byte-test.html"><span class="num">12</span><span>DNS 수송과 잘림 표시를 검증하기</span></a></li><li><a href="52-alert-log-triage.html"><span class="num">13</span><span>경보 로그를 집계하고 조사 순서를 정하기</span></a></li><li><a href="53-capture-protocol-research.html"><span class="num">14</span><span>저장된 캡처에서 연결과 프로토콜 확인하기</span></a></li><li><a href="54-smb-share-trace.html"><span class="num">15</span><span>SMB 공유에서 요청과 응답 짝짓기</span></a></li><li><a href="55-rpc-endpoint-correlation.html"><span class="num">16</span><span>RPC 매핑과 후속 호출을 하나의 흐름으로 읽기</span></a></li></ol></details><details class="course-day" name="packet-analysis-days"><summary><span>넷째 날 · 이상 징후와 행동 분석</span><span class="course-day-count">18강</span></summary><ol tabindex="0" aria-label="넷째 날 · 이상 징후와 행동 분석 강의 목록"><li><a href="56-ids-ips-placement.html"><span class="num">01</span><span>IDS와 IPS를 어디에 배치할까요?</span></a></li><li><a href="57-tap-span-traffic-collection.html"><span class="num">02</span><span>TAP과 스위치 미러로 양방향 트래픽 모으기</span></a></li><li><a href="58-full-packet-capture-retention.html"><span class="num">03</span><span>대용량 패킷을 보존하고 필요한 흐름 찾기</span></a></li><li><a href="59-tls-starttls-observation.html"><span class="num">04</span><span>TLS 연결과 STARTTLS 전환 해석하기</span></a></li><li><a href="60-tls-inspection-governance.html"><span class="num">05</span><span>TLS 복호화 프록시와 가시성 선택하기</span></a></li><li><a href="61-zeek-event-cluster-architecture.html"><span class="num">06</span><span>Zeek의 이벤트와 클러스터 구조 이해하기</span></a></li><li><a href="62-zeek-logs-uid-pivot.html"><span class="num">07</span><span>Zeek 로그와 UID로 조사 흐름 연결하기</span></a></li><li><a href="63-zeek-site-policy-signatures.html"><span class="num">08</span><span>Zeek 사이트 정책과 시그니처 검증하기</span></a></li><li><a href="64-zeek-event-driven-scripting.html"><span class="num">09</span><span>Zeek 이벤트 기반 스크립팅 시작하기</span></a></li><li><a href="65-behavior-chain-threat-model.html"><span class="num">10</span><span>행동 연쇄로 위협 모델 만들기</span></a></li><li><a href="66-zeek-stateful-correlation.html"><span class="num">11</span><span>Zeek 상태로 행동 연쇄 이어 붙이기</span></a></li><li><a href="67-behavior-baseline-stream-monitoring.html"><span class="num">12</span><span>행위 기준선과 진행 중인 흐름 관찰하기</span></a></li><li><a href="68-spicy-custom-protocol-analysis.html"><span class="num">13</span><span>Spicy로 낯선 프로토콜 구조화하기</span></a></li><li><a href="69-sensor-endpoint-reassembly.html"><span class="num">14</span><span>센서와 종단의 재조립 차이 검증하기</span></a></li><li><a href="70-tcp-state-alert-validation.html"><span class="num">15</span><span>TCP 상태와 경보 누락 검증하기</span></a></li><li><a href="71-application-parsing-detection-validation.html"><span class="num">16</span><span>응용 필드와 탐지 결과 검증하기</span></a></li><li><a href="72-target-aware-inspection.html"><span class="num">17</span><span>종단에 맞춰 패킷 재조립 검증하기</span></a></li><li><a href="73-zeek-investigation-capstone.html"><span class="num">18</span><span>Zeek 로그 상관분석 종합 실습</span></a></li></ol></details></div></details></aside><main class="note" id="content"><p class="breadcrumb"><a href="../index.html#courses">네트워크 트래픽 분석과 위협 탐지</a> / 기초</p><header class="note-header"><div class="eyebrow">DAY 03 / LESSON 11</div><h1>셋째 날 11강 · DNS 응답을 수집 위치와 바이트로 읽기</h1><p class="description">동일한 DNS ID의 질의를 포트·이름으로 짝짓고 응답 출처와 리졸버가 실제로 채택한 값을 구별합니다.</p><div class="meta"><span>셋째 날 11강</span><span>약 90분</span><span>업데이트 2026-12-07</span></div></header><nav class="toc" aria-label="이 노트의 목차"><strong>이 노트에서 배우는 내용</strong><ul class="toc-list" role="list"><li><a href="#resolution">1. 주소가 필요해진 순간부터 수집 위치를 나눕니다</a></li><li><a href="#message">2. 고정 머리말과 그 뒤에 오는 네 구역을 읽습니다</a></li><li><a href="#example">3. 가상 응답을 바이트 단위로 따라가 봅니다</a></li><li><a href="#investigation">4. 답이 비어 있을 때 DNS 상황을 나눠 기록합니다</a></li><li><a href="#workbook-lab">실습 3.7 · DNS 터널 의심 신호와 응답 진위 조사하기</a></li><li><a href="#dns-pairing-keys">5. 트랜잭션 ID가 같아도 질문과 응답을 두 쌍으로 나눕니다</a></li><li><a href="#dns-boundaries">6. 센서에 답이 보이는 것과 리졸버가 답을 수락한 것을 구별합니다</a></li><li><a href="#dns-wire-workbench">7. 이름 압축 포인터를 읽고 주소 목록을 과하게 해석하지 않습니다</a></li><li><a href="#applied-1">DNS 실습 · 같은 거래 번호를 가진 요청을 따로 읽습니다</a></li><li><a href="#applied-2">응답 관측과 리졸버 수락을 조사합니다</a></li><li><a href="#applied-3">실습 파일의 여섯 가지 DNS 결과를 비교합니다</a></li><li><a href="#applied-4">긴 이름의 정상 대조군을 둡니다</a></li><li><a href="#applied-5">DNS 답변과 후속 연결의 관계를 입증합니다</a></li><li><a href="#applied-6">DNS 거래 키를 한 행씩 복원하는 검산</a></li><li><a href="#applied-7">단말 질문과 재귀 서버 내부 처리를 비교합니다</a></li><li><a href="#review">복습과 해설</a></li><li><a href="#sources">공식 자료와 확인일</a></li></ul></nav><div class="callout"><span class="label">학습 범위</span><p>셋째 날 11강에서는 이름 조회가 어디서 끝났는지 찾고, DNS의 네 구역과 이름 압축을 한 바이트씩 읽습니다. 주소·도메인·바이트열은 모두 독립적인 교육 예제입니다.</p></div>
 
 <section id="resolution"><h2>1. 주소가 필요해진 순간부터 수집 위치를 나눕니다</h2>
 <p>운영팀에서 <code>status.example</code>에 접속할 수 없다는 신고를 받았다고 해 보세요. 단말에서 이름 질의는 보이는데, 리졸버 외부 링크에서는 그 이름을 찾을 수 없습니다. 그럼 질의가 버려졌을까요? 리졸버가 이전에 저장해 둔 답을 바로 사용했다면 상위 서버로 나가는 질의는 생기지 않습니다.</p>
@@ -94,6 +94,193 @@ ID·플래그·구역 수   1a 2b 81 80 00 01 00 01 00 00 00 00
 <p>이제 가상 A 답 레코드의 <code>RDLENGTH</code>가 4이고 데이터가 <code>c0 00 02 50</code>라고 합시다. 주소 데이터 영역에서는 이 네 바이트가 각각 192, 0, 2, 80이므로 <code>192.0.2.80</code>입니다. 우연히 첫 바이트가 <code>c0</code>이라고 해서 포인터일 필요가 없습니다. 포인터 해석은 이름 필드에서만 하는 검사예요. 응답 레코드를 손으로 읽을 때는 이름을 먼저 해결하고 타입, 클래스, TTL, RDLENGTH를 지나야 데이터가 어떤 형식인지 알 수 있습니다.</p>
 <p>같은 이름이 반복해서 답에 나타난다고 해서 매번 목적지에 연결했다고 생각하기도 쉽습니다. 예를 들어 답에 <code>192.0.2.80</code>과 <code>192.0.2.81</code>이 함께 있었는데 후속 TCP가 .81로만 보였다면, 두 주소에 모두 접속했다는 기록은 만들 수 없습니다. 리졸버가 알려 준 후보 주소와 클라이언트가 사용한 목적지를 따로 적으세요. IPv6의 AAAA까지 응답이 왔다면 접속이 어느 주소 계열로 갔는지도 확인합니다. 센서가 이름 해석과 실제 접속을 모두 관측하는 위치인지도 중요합니다.</p>
 <dl class="glossary"><dt>뒤 레코드의 RDLENGTH 4를 주소가 네 개라는 뜻으로 읽나요?</dt><dd>이 A 레코드 하나의 데이터 길이 4바이트입니다. 답 레코드의 총개수는 다른 필드인 ANCOUNT에서 읽습니다.</dd><dt>수집 지점에서 TTL 60을 보았으니 이 주소는 60초 후 변경되나요?</dt><dd>그 구간에서 전달된 캐시 수명의 표현입니다. 다음 답이 변경될지, 이후 연결이 이미 캐시를 쓰는지는 별도 관측으로 확인합니다.</dd></dl>
+</section>
+<section id="applied-1"><h2>DNS 실습 · 같은 거래 번호를 가진 요청을 따로 읽습니다</h2>
+<p>두 단말이 사무실 리졸버에 질문을 보내고 거래 번호가 우연히 같았습니다. 번호만으로 짝지으면 다른 단말에 답을 연결할 수 있습니다. 앞 실습의 DNS 캡처에서 먼저 두 요청을 열어 출발 단말·포트, 리졸버 위치, 질문명, 타입, 클래스, 거래 번호를 기록합니다. 응답에서 방향이 뒤집히고 같은 질문을 담고 있는지 확인합니다. 번호가 일치해도 소켓과 질문이 다르면 다른 거래로 처리합니다.</p>
+<pre tabindex="0"><code>tshark -r dns-client.pcap -Y dns -T fields -e frame.number -e ip.src -e udp.srcport -e ip.dst -e udp.dstport -e dns.id -e dns.flags.response -e dns.qry.name -e dns.qry.type -e dns.response_to
+</code></pre>
+<div class="table-wrap" tabindex="0" role="region" aria-label="DNS 실습 · 같은 거래 번호를 가진 요청을 따로 읽습니다"><table>
+<thead>
+<tr>
+<th>확인할 행</th>
+<th>먼저 비교할 값</th>
+<th>짝을 찾은 뒤 확인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>질문 1</td>
+<td>단말 포트와 질문</td>
+<td>응답 4의 반대 방향과 이름</td>
+</tr>
+<tr>
+<td>질문 2</td>
+<td>별도 소켓과 질문</td>
+<td>응답 3의 반대 방향과 이름</td>
+</tr>
+<tr>
+<td>질문 없는 응답 후보</td>
+<td>파일의 시간과 수집 범위</td>
+<td>다른 캡처에 질문이 있는지</td>
+</tr>
+<tr>
+<td>같은 질문을 여러 번 보냄</td>
+<td>주소·포트와 거래 번호 변화</td>
+<td>재질의와 독립된 질의 구분</td>
+</tr>
+<tr>
+<td>응답에 여러 주소</td>
+<td>레코드 형식과 각 TTL</td>
+<td>어떤 주소를 실제로 연결했는지</td>
+</tr>
+</tbody>
+</table></div>
+<p>리졸버가 외부 네임서버로 보내는 교환은 단말 메시지와 다른 거래 번호를 사용할 수 있습니다. 단말 캡처와 리졸버의 외부 인터페이스 캡처를 한 장부에서 곧바로 번호로 조인하지 않습니다. 두 흐름의 질의명·시간과 리졸버의 처리 기록을 맞춰 확인할 수 있습니다. TCP로 전송하는 경우에는 같은 TCP 세션에서 질문과 응답의 진행도 추가합니다.</p>
+</section>
+<section id="applied-2"><h2>응답 관측과 리졸버 수락을 조사합니다</h2>
+<p>센서에 응답 둘이 보였습니다. 한 답에는 예상 주소, 한 답에는 다른 주소가 있습니다. 두 답이 질의의 주소·포트, ID, 질문과 정말 맞는지 먼저 검증합니다. 같은 질문처럼 보이는 답도 별개의 요청으로 갈 수 있습니다. 점점 조사 범위를 넓혀 클라이언트 표에 무엇이 남았는지, 이후 어떤 주소로 연결했는지 찾습니다. 먼저 보인 답이 실제로 채택됐다고 판단하려면 리졸버의 기록이나 단말의 관측이 필요합니다.</p>
+<p>단말이 두 A 레코드 중 하나로 연결했습니다. 캡처만으로 다른 주소가 사용되지 않았다고 단정하기 어렵습니다. 별도 응용이 이전 캐시의 주소를 사용했을 수 있고, 파일 종료 후 추가 접속이 있을 수 있습니다. ‘이 파일에 주소 X로의 TCP 연결이 관측됐다’라고 범위를 적고 DNS 결과와 연결 과정의 시간차를 기록합니다. 목적이 업무 원인 검증이라면 DNS 이후의 접속 성공 또는 인증 결과까지 이어 확인합니다.</p>
+<p>레코드의 DNS TTL과 IPv4 헤더의 TTL을 같은 숫자로 읽지 않습니다. DNS TTL은 캐시가 해당 레코드를 재사용하는 시간 기준이고, IPv4 TTL은 라우터가 전달하는 동안 감소합니다. DNS 레코드의 값이 짧다면 다른 시점과 다른 리졸버의 응답을 비교해 정책을 확인하고, IP 헤더의 값이 낮다면 관측 위치와 전송 경로를 살펴봅니다. 어느 쪽을 봤는지 기록에 먼저 씁니다.</p>
+<h3>포인터와 그 뒤의 값을 나눠 읽습니다</h3>
+<p>레코드 이름이 c0 0c라면 상위 두 비트는 포인터를 알리고 나머지 값은 DNS 메시지의 오프셋 12입니다. Ethernet 프레임 첫 바이트에서 12를 세면 다른 필드를 읽습니다. 해당 위치에서 레이블의 길이와 글자를 해석한 뒤 원래 포인터 뒤로 돌아와 타입, 클래스, TTL과 RDLENGTH를 읽습니다. 주소가 두 개인 경우 구간을 하나로 붙여 큰 주소로 해석하지 않습니다. 각 레코드가 가진 길이로 경계를 확인하고 무슨 이름과 타입에 대응하는지 기록합니다.</p>
+</section>
+<section id="applied-3"><h2>실습 파일의 여섯 가지 DNS 결과를 비교합니다</h2>
+<p>DNS 주소를 묻는 데 실패했다는 신고를 받으면 질의 형식, 결과 코드, 답변 레코드, 다음에 일어난 연결을 따로 읽습니다. 같은 합성 파일에서 앞부분 1~16번을 표시하고 다음 표를 가린 채 각 묶음의 의미를 먼저 적습니다. 특정 주소가 나오는 행을 검색하면 CNAME 또는 PTR에서 그 이름을 본 상황도 함께 걸릴 수 있습니다. 행 하나의 이름만 보지 말고 최초에 어떤 타입을 질문했고 응답 안에서 어떤 이름과 타입을 읽었는지 확인합니다.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="실습 파일의 여섯 가지 DNS 결과를 비교합니다"><table>
+<thead>
+<tr>
+<th>구간</th>
+<th>최초 질문</th>
+<th>응답에서 검토할 값</th>
+<th>판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1·4</td>
+<td>portal.example.com A</td>
+<td>CNAME edge.example.com, 뒤의 A 두 개</td>
+<td>원 이름과 별칭, 최종 후보 주소를 구분</td>
+</tr>
+<tr>
+<td>2·3</td>
+<td>files.example.net AAAA</td>
+<td>IPv6 주소 2001:db8::20</td>
+<td>같은 ID라도 앞의 A 질문과 무관</td>
+</tr>
+<tr>
+<td>5·6</td>
+<td>80.113.0.203.in-addr.arpa PTR</td>
+<td>edge.example.com</td>
+<td>주소를 표현한 역방향 이름에서 이름 레코드를 받음</td>
+</tr>
+<tr>
+<td>7·8</td>
+<td>empty.example.com AAAA</td>
+<td>NOERROR, 답 없음, 권한 구역 SOA</td>
+<td>이름 부재라고 쓰기 전에 요청 타입의 데이터 부재 검토</td>
+</tr>
+<tr>
+<td>9·10</td>
+<td>missing.example.com A</td>
+<td>NXDOMAIN, 권한 구역 SOA</td>
+<td>응답 서버가 이름을 존재하지 않는 것으로 응답</td>
+</tr>
+<tr>
+<td>11·12</td>
+<td>처음 이름의 재조회</td>
+<td>같은 별칭과 두 주소, TTL 180</td>
+<td>1·4번의 TTL 300과 비교</td>
+</tr>
+<tr>
+<td>13·14</td>
+<td>같은 이름을 외부 자료의 다른 리졸버에 조회</td>
+<td>답의 개수와 이름 구성 차이</td>
+<td>정책·캐시·관측 위치에 관한 추가 근거 필요</td>
+</tr>
+<tr>
+<td>15·16</td>
+<td>unanswered.example.org A 재요청</td>
+<td>출력 구간에 대응 응답 없음</td>
+<td>재시도 후보와 파일에서 못 본 응답을 구분</td>
+</tr>
+</tbody>
+</table></div>
+<p>첫 응답 4번에서 A의 소유 이름을 찾아보세요. 질문의 portal 이름을 그대로 소유자로 삼은 레코드와 최종 주소의 소유 이름은 다릅니다. 열 화면에서 이름을 하나만 표시하면 중간 CNAME 체인이 접힐 수 있습니다. DNS 상세 구역이나 개별 레코드 필드를 열어 A 레코드로부터 소유 이름을 다시 읽습니다. CNAME은 이름을 다른 이름에 연결합니다. 그 결과 주소 후보가 두 개여도 클라이언트가 둘 다 사용하는지는 후속 TCP·UDP 흐름이나 단말 기록으로 확인해야 합니다. 이 질문의 응답에는 CNAME 한 개와 A 두 개가 있고, 질문은 한 개입니다. 답변 수의 ‘3’을 세 주소로 읽지 않습니다.</p>
+<p>5·6번 PTR 결과에서 edge.example.com이 보였다고 합시다. DNS가 주소에 대한 이름 데이터를 제공했다는 사실은 남길 수 있습니다. 다른 클라이언트가 연결을 시작할 때 어떤 이름을 사용했는지 알려 주는 값은 아닙니다. TLS 또는 HTTP 요청과 연결하려면 그 연결의 이름 필드나 프록시 로그를 봅니다. 역방향 이름과 정방향 CNAME 결과가 비슷해 보여도 이후 증거 없이 소유자나 실제 사용자까지 확정하지 않습니다.</p>
+<p>8번과 10번은 두 경우 모두 A 또는 AAAA 주소가 하나도 보이지 않습니다. 8번은 NOERROR와 AAAA 답변 없음이며 SOA가 따로 있습니다. 10번은 NXDOMAIN입니다. 권한 구역의 SOA를 공유한다고 이전 상태가 같은 것은 아닙니다. 보고서에서 ‘주소를 찾지 못했다’라는 문장 하나로 두 경우를 묶으면 질의 유형을 잘못 선택했을 때와 해당 이름 자체가 없는 상태를 구분할 수 없습니다. 파일에서 어떤 RCODE가 어느 질문의 응답인지 먼저 명시합니다.</p>
+<p>응답 4번과 12번의 상대 시각은 0.050초와 120.020초입니다. 간격은 119.970초이며 TTL은 300에서 180으로 120초 내려갑니다. 같은 리졸버의 캐시 감소와 양립하는 결과입니다. 직접 확인한 것은 일련의 주소와 TTL이 그렇게 반환됐다는 점입니다. 캐시 적중 횟수를 확정하려면 리졸버 내부의 이벤트 또는 외부 질의의 유무를 봅니다. CNAME과 최종 A 레코드의 TTL이 서로 다른 경우에도 처음 세 레코드 모두에서 값을 복사한 뒤 각각 비교해야 합니다.</p>
+<p>13번은 같은 질문을 다른 리졸버로 보냈고, 돌아온 14번은 주소 한 개를 직접 줍니다. 이후 서버가 달라졌다는 가설을 적을 수 있지만, 캡처에서 확인한 서비스 이름 구조가 달라졌다는 사실과 회사가 관리 권한을 변경했다는 주장은 별개의 자료가 필요합니다. 조사자는 리졸버의 설정과 가능한 지역·시간 차이를 확인합니다. 주소와 이름은 문서용이므로 인터넷에서 실제 조회할 필요가 없습니다.</p>
+<p>15·16번은 1초 간격으로 같은 출발 소켓에서 동일한 ID와 같은 질문명이 보입니다. 그래서 독립 요청 두 건이라는 판단보다 재시도를 우선 가설로 놓습니다. 이후 파일에 적절한 응답이 없다는 것을 확인한 다음 ‘관찰한 구간에서는 답을 보지 못했다’라고 적습니다. 해당 단말이 앱 자체 타임아웃을 어떻게 처리했는지는 단말 로그를 구해야 판단할 수 있습니다.</p>
+</section>
+<section id="applied-4"><h2>긴 이름의 정상 대조군을 둡니다</h2>
+<p>TXT가 자주 나타나고 이름도 길면 조사 대상에 올릴 수 있습니다. 같은 PCAP에서 collect.example.net 아래의 반복 TXT 질의와 check.security.example.com 아래의 TXT 질의를 나눠 보세요. 둘은 모두 긴 레이블을 갖지만 단말, 이름의 하위 구조, 반환 TXT, 반복 패턴이 다릅니다. 필터는 원하는 이름들을 모으는 도구입니다. 두 이름에 대한 업무 소유자와 주기, 프로세스, 라우팅을 확인해야 이 중 어느 흐름을 추가 조사할 결정인지 설명할 수 있습니다.</p>
+<pre tabindex="0"><code>tshark -r dns-client.pcap -Y 'dns.flags.response == 0 &amp;&amp; dns.qry.type == 16' -T fields -e frame.number -e frame.time_relative -e ip.src -e dns.qry.name
+</code></pre>
+<p>먼저 정상 기준으로 비교할 질문을 하나 고르고 프레임 번호, 출발 단말, 레이블 개수, 대략적인 간격, 응답 여부를 기록합니다. 짧은 구간에서 긴 레이블을 반복했다는 것만으로 전달된 데이터의 의도나 앱 행동을 확정할 수 없습니다. 반복이 같은 요청의 재시도인지, 여러 번호로 진행된 다른 질의인지 ID와 질문을 함께 봅니다. 상황을 설명할 때 URL 전체 길이와 DNS QNAME을 섞지 않고, 관측한 레이블 또는 질문에 한정합니다.</p>
+<p>DNS 이름에 특정 리졸버를 거쳤다는 사실은 남길 수 있습니다. 이 흐름의 프로세스가 공격자에 의해 만들어졌는지 조사하려면 종단 쪽 프로세스, 합법적인 서비스 소유자, 알려진 업무 일정이 더 필요합니다. 분석 노트에는 ‘출발 단말 A에서 130~137초에 동일 리졸버로 반복 TXT 질의가 보임. 질의의 업무 소유자와 프로세스 확인 필요’처럼 측정한 시각 범위와 다음 증거를 붙입니다. 그 방식으로 정상 대조군이 제외된 이유도 재검증할 수 있습니다.</p>
+</section>
+<section id="applied-5"><h2>DNS 답변과 후속 연결의 관계를 입증합니다</h2>
+<p>DNS를 표시한 뒤 TCP의 목적지로 주소를 검색할 수 있습니다. 질문과 응답이 짝지어진 사실, 주소에 단말이 연결한 사실, 그 연결에서 바로 그 답을 사용한 사실을 구분합니다. 앞 두 문장은 패킷 각각으로 확인할 수 있습니다. 마지막을 더 정확히 알려면 단말 또는 앱의 기록이 필요합니다. 주소가 이전부터 캐시에 있었거나, 같은 서버가 다른 업무에서도 사용됐을 수 있습니다.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="DNS 답변과 후속 연결의 관계를 입증합니다"><table>
+<thead>
+<tr>
+<th>후속 패킷</th>
+<th>작성할 관측</th>
+<th>추가 자료</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>203.0.113.80으로 TCP SYN</td>
+<td>단말이 해당 주소로 연결 시도</td>
+<td>이름·경로와 해당 앱의 요청 정보</td>
+</tr>
+<tr>
+<td>203.0.113.81 UDP</td>
+<td>같은 응답에 든 별개 주소가 목적지</td>
+<td>다른 응용인지 확인할 단말 기록</td>
+</tr>
+<tr>
+<td>답에 없었던 주소로 연결</td>
+<td>현재 질문의 답과 일치하지 않음</td>
+<td>다른 DNS 교환이나 캐시·주소 변환</td>
+</tr>
+<tr>
+<td>연결 관측 없음</td>
+<td>파일의 범위 안에서 후보 미관측</td>
+<td>센서 위치·파일 끝과 응용 재시도</td>
+</tr>
+<tr>
+<td>다른 단말이 같은 주소를 사용</td>
+<td>다른 출발 단말에서 같은 목적지</td>
+<td>프록시 또는 주소 변환이 있는지</td>
+</tr>
+</tbody>
+</table></div>
+<p>DNS QNAME에서 검색 접미사가 추가됐다면 화면상 같은 도메인처럼 보여도 실제 요청한 이름이 다를 수 있습니다. 질문을 보여 주는 전체 문자열과 원본 형식을 같이 적습니다. IDNA 변환의 ASCII 표기에는 xn-- 접두어가 붙을 수 있습니다. PCAP의 37·38번을 직접 열어 도구가 보여 준 이름을 확인하고, 원래 사용자의 유니코드 문자열까지 동일하다고 단정하기 전에 변환 기준과 단말 기록을 확인합니다. 이름이 눈에 익숙하다고 정상 여부를 넘겨짚지 않습니다.</p>
+<h3>질문 수와 답변의 구조를 다시 씁니다</h3>
+<p>응답 4와 12를 열고 질문과 답변의 수를 확인한 뒤, 레코드마다 이름과 타입·TTL·RDLENGTH를 표에 옮깁니다. 한 행에 TTL 세 값이 쉼표로 출력돼도 CNAME과 A의 실제 트리를 확인해야 어느 값이 어느 이름에 대응하는지 확실합니다. 서로 다른 필드를 위치만 보고 짝지으면 값 하나가 비었을 때 전체가 밀릴 수 있습니다. 필드 배열과 상세 구역을 대조한 뒤 레코드별로 다른 줄에 씁니다.</p>
+<pre tabindex="0"><code>tshark -r dns-client.pcap -Y 'frame.number == 4 || frame.number == 12 || frame.number == 14' -T fields -e frame.number -e dns.flags.rcode -e dns.count.queries -e dns.count.answers -e dns.resp.name -e dns.resp.type -e dns.resp.ttl -e dns.a
+</code></pre>
+<p>같은 서버가 여러 답을 주는 이유로 서버 분산, 장애 대비, 이름 관리와 리졸버 차이가 있을 수 있습니다. 답의 개수가 달라졌다고 위조부터 단정하면 안 됩니다. 어느 리졸버가 언제 돌려주었고 어떤 정책과 일치하는지 비교합니다. 그 다음 결과를 실제로 리졸버가 채택했는지는 처리 로그와 단말의 최종 연결로 확인합니다.</p>
+</section>
+<section id="applied-6"><h2>DNS 거래 키를 한 행씩 복원하는 검산</h2>
+<p>1번의 거래 번호 0x1001만 따로 적으면 2번과 3번도 같은 숫자입니다. 요청 포트 53001과 질문명 portal.example.com을 함께 기록하는 순간 4번 응답 후보를 찾게 됩니다. 2번의 53002와 files.example.net, AAAA는 동일 ID를 가진 3번에 대응합니다. 두 응답이 처음 질문과 역순으로 들어왔으므로 출력 창에서 위부터 한 줄씩 붙이면 잘못됩니다. 주소 방향과 질문 타입이 바뀐 것도 보고서에 명시합니다.</p>
+<p>다음은 5번의 역방향 PTR을 조사합니다. IPv4 주소 203.0.113.80에서 역방향 조회 이름은 80.113.0.203.in-addr.arpa입니다. 관측한 질문은 역순으로 배열된 네 레이블과 정해진 접미사를 갖습니다. 응답에서 받은 PTR의 값은 그 주소에 대해 DNS가 돌려준 이름입니다. 이것을 원래 클라이언트가 HTTP 요청의 Host로 사용했다는 의미로 써서는 안 됩니다. HTTP 또는 TLS의 이름과 앱 로그는 따로 확인해야 합니다.</p>
+<h3>질문-답의 길이와 섹션을 직접 표시합니다</h3>
+<p>와이어의 헤더에는 QDCOUNT, ANCOUNT, NSCOUNT, ARCOUNT가 있습니다. 응답 8번에서 ANCOUNT 0과 NSCOUNT의 SOA를 보기 전에는 내용이 얼마나 있었는지 단정하지 않습니다. 질문명과 질문 타입 다음에 나타나는 기록들을 모두 질문으로 세는 실수를 피하기 위해 Message Details에서 질문 영역, 응답 영역, 권한 영역, 추가 영역을 따로 볼 수 있습니다. 바이트를 수동으로 따라갈 때는 그 이름과 타입이 어느 영역에 들어 있는지 적고, PTR과 CNAME의 데이터가 가리킬 이름을 각각 확인합니다.</p>
+<pre tabindex="0"><code>tshark -r dns-client.pcap -Y 'frame.number == 8 || frame.number == 10' -T fields -e frame.number -e dns.flags.rcode -e dns.count.queries -e dns.count.answers -e dns.count.auth_rr -e dns.qry.name -e dns.qry.type
+</code></pre>
+<p>출력 결과의 답변 수는 두 응답 모두 0입니다. 이름이 없다는 표현은 RCODE가 NXDOMAIN인 질문에 적용합니다. 타입의 데이터가 없다는 판단은 질문 타입, NOERROR, 권한 영역, 같은 이름의 다른 레코드가 있는지를 종합해 씁니다. 관련된 정상 쿼리를 다른 타임라인에서 비교할 수 있으면 사용자 앱에 보인 메시지를 구체적으로 해석할 수 있습니다.</p>
+<h3>정상 대조와 추가 증거를 요청하는 문장</h3>
+<p>‘앞 파일의 긴 이름을 확인했습니다. 문의한 단말과 리졸버에서 일정 시각에 TXT가 반복됐고, 다른 업무에 해당하는 긴 TXT도 대조했습니다. 해당 프로세스와 승인된 서비스 이름의 관계를 확인해야 합니다.’ 이렇게 전달하면 다음 담당자는 요청명 전체 하나만 받아 임의 조회를 할 필요가 없습니다. 문제로 보는 앱이 필요한 결과를 받았는지 판단하려면 승인된 업무 기록과 프로세스의 실행 시각을 가져옵니다. 파일에서 어떤 주소가 몇 번 반환됐는지를 먼저 확인했으므로 새로운 자료가 들어와도 질문 범위를 유지할 수 있습니다.</p>
+</section>
+<section id="applied-7"><h2>단말 질문과 재귀 서버 내부 처리를 비교합니다</h2>
+<p>단말이 스텁 리졸버를 통해 재귀 리졸버에 질문하고, 재귀 리졸버가 필요한 경우 외부로 다시 묻는다고 가정합니다. 단말 쪽에서는 질문과 직후 응답을 볼 수 있습니다. 재귀 서버 내부에서는 캐시 적중 또는 외부의 권한 서버 교환이 있을 수 있습니다. 단말 쪽에서 즉시 답이 왔다고 외부 요청이 없다고 단정할 수 없고, 외부 포트 53이 안 보이는 위치의 센서로는 왜 답이 빨리 왔는지 검증할 수 없습니다. 관측 위치를 그림에 두 군데 표시하고 각 패킷이 어느 구간을 재현하는지 적습니다.</p>
+<p>리졸버 로그에 cache hit가 표시되는 자료를 받으면 같은 질문명과 타입 및 단말 시각을 확인합니다. 다른 클라이언트가 같은 이름을 물었을 수 있으므로 처음 질문의 전체 소켓과 로그의 내부 ID 같은 별도 키를 찾습니다. 확인할 수 있는 구간이 짧다면 양쪽 캡처에 동일 이름과 시각이 있다는 가설로 먼저 기록합니다. 뒤의 앱 연결이 응답을 따랐다는 판단도 별도 질문입니다. 세 지점의 관측을 붙이는 과정에서 ID가 달라질 수 있다는 점을 명시합니다.</p>
+<p>연습에서 이름 자체가 바뀌는 CNAME과 레코드의 IP 후보를 종이에 다른 칸으로 분리해 놓습니다. 단말의 요청명, 중간 별칭, 답에 포함된 주소, 실제 접속한 주소는 네 가지 값입니다. 조사 범위가 DNS에만 한정돼 있으면 첫 세 값까지만 확인하고, 후속 연결은 별도 항목으로 둡니다.</p>
+<p>지표에 ‘응답률’을 보고할 때 같은 질의를 여러 번 전송한 상황의 분모를 먼저 정합니다. 프레임 기준으로 세면 재시도의 수가 포함되고, 업무 요청 기준으로 세면 이를 합치는 추가 정보가 필요합니다. 응답이 있는 구간과 없는 구간을 시간대별로 비교하기 전에 캡처의 시야와 값의 기준을 설명하세요. 이 파일의 15·16번처럼 같은 출발 소켓의 두 행이 보이면 각각을 독립적인 이름 해석 실패로 단정하지 않습니다.</p>
 </section>
 <section id="review"><h2>복습과 해설</h2><dl class="glossary">
 <dt>1. 단말은 DNS 답을 받았는데 외부 링크에 같은 질의가 없다면?</dt><dd>캐시·로컬 데이터·별도 전달 경로를 확인합니다. 센서 위치와 리졸버 기록으로 구분하세요.</dd>
