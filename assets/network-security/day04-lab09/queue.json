@@ -1,0 +1,45 @@
+{
+  "alerts": [
+    {
+      "id": "A",
+      "tier": "ordinary",
+      "stage": "attempt",
+      "ongoing": false,
+      "approved": true,
+      "origins": [
+        "edge-log"
+      ]
+    },
+    {
+      "id": "B",
+      "tier": "critical",
+      "stage": "session",
+      "ongoing": false,
+      "approved": false,
+      "origins": [
+        "auth-log"
+      ]
+    },
+    {
+      "id": "C",
+      "tier": "critical",
+      "stage": "effect",
+      "ongoing": true,
+      "approved": false,
+      "origins": [
+        "app-log",
+        "storage-audit"
+      ]
+    },
+    {
+      "id": "D",
+      "tier": "unknown",
+      "stage": "attempt",
+      "ongoing": false,
+      "approved": false,
+      "origins": [
+        "resolver-log"
+      ]
+    }
+  ]
+}
