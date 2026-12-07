@@ -1,6 +1,6 @@
 {
   "course": "network-security",
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "completed_lessons": [
     1,
     2,
@@ -30,40 +30,45 @@
   "source_scope": {
     "volume": 4,
     "printed_pages": [
-      117,
-      121
+      122,
+      132
     ],
     "pdf_pages": [
-      119,
-      123
+      124,
+      134
     ],
     "actually_read_printed": [
-      117,
-      118,
-      119,
-      120,
-      121
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132
     ],
     "read_ahead_printed": [
-      122,
-      123
+      133
     ],
-    "workbook_vm_scope": "제4권 인쇄 117~121쪽을 읽었다. 대응 워크북·VM은 확보하지 못했다. 자체 가상 피싱 단계 및 지급 증거 JSON 두 개를 실행했다."
+    "workbook_vm_scope": "제4권 인쇄 122~132쪽을 직접 열었다. 대응 워크북·VM은 확보하지 못했다. 자체 가상 전달과 공유 범위 JSON을 실행했다."
   },
   "next_scope": {
     "day": 4,
-    "lesson": 19,
-    "lesson_id": "d4-07",
-    "topic": "조사 중 정보 노출과 운영 보안",
+    "lesson": 21,
+    "lesson_id": "d4-07c",
+    "topic": "외부 도구 사용과 대응 중 정보 보호",
     "volume": 4,
-    "printed_start": 122,
-    "pdf_start": 124,
+    "printed_start": 133,
+    "pdf_start": 135,
     "status": "planned_requires_source_read",
     "batch_lessons": [
-      19,
-      20
+      21,
+      22
     ],
-    "numbering_note": "인쇄 122쪽 전환, 123쪽 목차와 124쪽 운영 보안 본문을 직접 열고 정보 노출의 방어와 공유 기준부터 순서대로 범위를 나눈다."
+    "numbering_note": "인쇄 133쪽의 외부 공개 제출과 조사 중 자료 노출 문맥부터 방어 자료 보호를 이어간다. 뒤의 운영 보안 정리와 구조화된 분석 실습 안내는 직접 열어 범위를 정한다."
   },
   "workflow": "User authorized direct website authoring and publication without a chat draft from lesson 3 onward. Preserve detailed explanations, examples, diagrams, tables, immediate review explanations and current primary-source supplements. Do not expose third-party course identifiers in public content. User requested menu reorganization first and sequential authoring from day one on 2026-11-03. Do not continue day-two lesson seven before day-one lessons. Hourly heartbeat automation-2 is active: continue the next two lessons per run, resuming unfinished work and preserving depth.",
   "build": "python scripts/build_network_security.py",
@@ -191,60 +196,42 @@
       15,
       16,
       17,
-      18
+      18,
+      19,
+      20
     ]
   },
   "menu_reorganized": true,
   "completed_lessons_note": "Legacy numeric IDs are day-two original IDs, not display numbers after splits. New subdivisions use string IDs. Use completed_by_day for displayed numbers.",
-  "active_batch": {
-    "lesson_ids": [
-      "d4-07",
-      "d4-07b"
-    ],
+  "active_batch": null,
+  "automation_id": "automation-2",
+  "last_publication": {
+    "commit": "39c74d25ec8e33cfad652d00d2b45af810049af8",
     "day": 4,
     "lessons": [
       19,
       20
     ],
-    "status": "publication_pending",
-    "volume": 4,
-    "printed_pages": [
-      122,
-      132
-    ],
-    "pdf_pages": [
-      124,
-      134
-    ]
-  },
-  "automation_id": "automation-2",
-  "last_publication": {
-    "commit": "4a1192ba6507e96ceccd2c491816041dcac9586b",
-    "day": 4,
-    "lessons": [
-      17,
-      18
-    ],
     "lesson_ids": [
-      "d4-06e",
-      "d4-06f"
+      "d4-07",
+      "d4-07b"
     ],
     "deployment": "success",
-    "actions_run": 47818031637,
-    "public_files_checked": 132,
+    "actions_run": 47827396970,
+    "public_files_checked": 134,
     "public_content_match": true,
     "new_figures": 6,
     "new_review_questions": 24,
     "download_files": 4,
-    "html_pages_checked": 118,
-    "previous_bodies_preserved": 114,
-    "new_sections": 11,
-    "new_paragraphs": 52,
-    "new_tables": 4,
-    "browser_visual_qa": "로컬 Chromium 320·390·1440px에서 내부 탐색, 그림, 페이지 폭과 내부 스크롤을 확인했다.",
-    "synthetic_calculations": "가상 CLI 16개 조건. 검사·POST·제출·인증과 지급·회수 단계, 중복·오류를 대조했다. 두 입력의 SHA-256이 유지됐다.",
-    "official_sources_checked": "2026-12-07 RFC 9110·9846, Bitly 지표, 미국 법무부 공개 자료, Microsoft Purview·Exchange Online·Entra, CISA와 FBI IC3.",
-    "product_execution": "가상 JSON만 실행했다. 실제 제품·사이트·폼·PCAP·워크북·VM·재무 조회는 수행하지 않았다.",
+    "html_pages_checked": 120,
+    "previous_bodies_preserved": 116,
+    "new_sections": 12,
+    "new_paragraphs": 54,
+    "new_tables": 3,
+    "browser_visual_qa": "로컬 Chromium 320·390·1440px에서 탐색, 그림 표시, 표와 코드 내부 스크롤과 페이지 폭을 확인했다.",
+    "synthetic_calculations": "가상 CLI 18개 조건. 전달본 필드·단계, 수신자·채널 확인, TLP 2.0 범위·필요 조건·오류. 두 입력의 SHA-256 무변경.",
+    "official_sources_checked": "2026-12-08 NIST OPSEC·SP 800-61r3, FIRST와 CISA TLP 2.0, MISP PAP, urlscan.io, VirusTotal, Microsoft Defender.",
+    "product_execution": "가상 JSON 비교만 실행했다. 실제 자료 제출, 시스템, 외부 조회·스캔·VM·PCAP·워크북 검증은 수행하지 않았다.",
     "execution_environment": "local"
   },
   "completed_lesson_ids_day1": [
@@ -646,6 +633,8 @@
     "d4-06c",
     "d4-06d",
     "d4-06e",
-    "d4-06f"
+    "d4-06f",
+    "d4-07",
+    "d4-07b"
   ]
 }
