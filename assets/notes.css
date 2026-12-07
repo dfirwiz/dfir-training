@@ -21,6 +21,28 @@
 .course-sidebar .course-day>summary:hover{background:#eee4fb}
 .course-sidebar .course-day>ol{padding:6px;margin:0;max-height:none;overflow:visible}
 .course-sidebar .course-day li:last-child{margin-bottom:0}
+
+/* Keep every day header visible; only the expanded lesson list scrolls. */
+.note-layout .packet-sidebar .course-days {
+  max-height: none;
+  overflow: visible;
+}
+.packet-sidebar .course-day:last-child { margin-bottom: 0; }
+.packet-sidebar .course-day > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+.packet-sidebar .course-day-count {
+  color: var(--muted);
+  font-size: .75rem;
+  white-space: nowrap;
+}
+.packet-sidebar .course-day > ol {
+  max-height: min(18rem, 36vh);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
 /* Reading links: persistent cues without changing navigation or lesson cards. */
 .note :is(section, .references) a[href]:not(.note-card) {
   color: #4d2a9d;
