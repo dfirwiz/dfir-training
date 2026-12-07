@@ -30,47 +30,48 @@
   "source_scope": {
     "volume": 4,
     "printed_pages": [
-      70,
-      82
+      83,
+      95
     ],
     "pdf_pages": [
-      72,
-      84
+      85,
+      97
     ],
     "actually_read_printed": [
-      70,
-      71,
-      72,
-      73,
-      74,
-      75,
-      76,
-      77,
-      78,
-      79,
-      80,
-      81,
-      82
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95
     ],
     "read_ahead_printed": [
-      83
+      96,
+      97
     ],
-    "workbook_vm_scope": "4권 인쇄 70~71쪽 실습 안내와 72~82쪽 구조화 분석을 실제 읽었다. 별도 워크북·VM·위키·원본 실습 경보를 확인 경로에서 확보하지 못해 가상 JSON과 자체 Python 실습을 사용했다."
+    "workbook_vm_scope": "제4권 인쇄 83~95쪽을 직접 확인했다. 이번 범위의 별도 워크북·VM은 확보하지 못했다. 자체 ACH 표 및 사건 시각 범위 JSON만 실행했다."
   },
   "next_scope": {
     "day": 4,
-    "lesson": 11,
-    "lesson_id": "d4-05b",
-    "topic": "경쟁 가설과 증거 평가",
+    "lesson": 13,
+    "lesson_id": "d4-06",
+    "topic": "조사 질문을 세우고 증거 찾기",
     "volume": 4,
-    "printed_start": 83,
-    "pdf_start": 85,
+    "printed_start": 96,
+    "pdf_start": 98,
     "status": "planned_requires_source_read",
     "batch_lessons": [
-      11,
-      12
+      13,
+      14
     ],
-    "numbering_note": "인쇄 83쪽부터 경쟁 가설과 증거 평가 범위를 다시 열어 확인한다. 다음 학습 항목을 이어 읽어 12강 범위를 정한다."
+    "numbering_note": "인쇄 96쪽(PDF 98쪽)은 전환이다. 본문 인쇄 97쪽(PDF 99쪽)부터 직접 읽어 조사 질문·자료·해석 범위를 순서대로 나눈다."
   },
   "workflow": "User authorized direct website authoring and publication without a chat draft from lesson 3 onward. Preserve detailed explanations, examples, diagrams, tables, immediate review explanations and current primary-source supplements. Do not expose third-party course identifiers in public content. User requested menu reorganization first and sequential authoring from day one on 2026-11-03. Do not continue day-two lesson seven before day-one lessons. Hourly heartbeat automation-2 is active: continue the next two lessons per run, resuming unfinished work and preserving depth.",
   "build": "python scripts/build_network_security.py",
@@ -190,60 +191,42 @@
       7,
       8,
       9,
-      10
+      10,
+      11,
+      12
     ]
   },
   "menu_reorganized": true,
   "completed_lessons_note": "Legacy numeric IDs are day-two original IDs, not display numbers after splits. New subdivisions use string IDs. Use completed_by_day for displayed numbers.",
-  "active_batch": {
-    "lesson_ids": [
-      "d4-05b",
-      "d4-05c"
-    ],
+  "active_batch": null,
+  "automation_id": "automation-2",
+  "last_publication": {
+    "commit": "8a546fa20e098420002fbe3f0ea511f5675a9026",
     "day": 4,
     "lessons": [
       11,
       12
     ],
-    "status": "publication_pending",
-    "volume": 4,
-    "printed_pages": [
-      83,
-      95
-    ],
-    "pdf_pages": [
-      85,
-      97
-    ]
-  },
-  "automation_id": "automation-2",
-  "last_publication": {
-    "commit": "dc6d31b8f1db3d6629cc894e0391126e126390d5",
-    "day": 4,
-    "lessons": [
-      9,
-      10
-    ],
     "lesson_ids": [
-      "d4-04",
-      "d4-05"
+      "d4-05b",
+      "d4-05c"
     ],
     "deployment": "success",
-    "actions_run": 47769598276,
-    "public_files_checked": 124,
+    "actions_run": 47778327814,
+    "public_files_checked": 126,
     "public_content_match": true,
     "new_figures": 6,
     "new_review_questions": 24,
     "download_files": 4,
-    "html_pages_checked": 110,
-    "previous_bodies_preserved": 106,
-    "new_sections": 10,
-    "new_paragraphs": 53,
-    "new_tables": 5,
-    "browser_visual_qa": "로컬 Chromium 320·390·1440px에서 두 강의의 그림과 표·코드 스크롤, 페이지 가로 넘침을 확인했다.",
-    "synthetic_calculations": "가상 CLI 15개 조건을 실행했다. 분류 재평가, 원천 중복, 가설 비교와 입력 오류를 확인했다. 입력 파일 두 개의 SHA-256은 변동이 없었다.",
-    "official_sources_checked": "2026-12-07 NIST SP 800-61r3, TLS 1.3 RFC 8446, CIA 분석 기법 자료와 Kahneman 2003 연구.",
-    "product_execution": "가상 JSON 예제에 한했다. 실제 시스템·VM·PCAP·별도 워크북은 검증하지 않았다.",
+    "html_pages_checked": 112,
+    "previous_bodies_preserved": 108,
+    "new_sections": 13,
+    "new_paragraphs": 64,
+    "new_tables": 4,
+    "browser_visual_qa": "로컬 Chromium 320·390·1440px에서 두 강의의 이동, 그림과 내부 스크롤, 페이지 폭을 확인했다. 390px에서 ACH 순서·민감도, 관계 그래프와 시각 범위 표시를 검토했다.",
+    "synthetic_calculations": "가상 JSON CLI 16개 조건. 승인·세션 행 제외, 중복·음성 행과 잘못된 ID, 범위 겹침·맞닿음·선후·입력 오류. 입력 파일의 SHA-256 무변경.",
+    "official_sources_checked": "2026-12-07 Heuer 제8장, 2017년 공개 비평 및 미국 법무부 2018·2021년 발표, UNODC 관리자용 매뉴얼, Maltego Graph, yWorks, CrowdStrike와 RFC 9846·8446.",
+    "product_execution": "가상 JSON 시험만 수행했다. 실제 제품·외부 조회·네트워크 캡처·자료 수신·워크북·VM 실습은 검증하지 않았다.",
     "execution_environment": "local"
   },
   "completed_lesson_ids_day1": [
@@ -637,6 +620,8 @@
     "d4-03c",
     "d4-03d",
     "d4-04",
-    "d4-05"
+    "d4-05",
+    "d4-05b",
+    "d4-05c"
   ]
 }
