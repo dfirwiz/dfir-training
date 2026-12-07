@@ -1240,47 +1240,69 @@
       "day": 4,
       "number": 15,
       "title": "네트워크 계층별 관측과 해석",
+      "status": "published",
+      "short_title": "네트워크 계층별 관측과 해석",
+      "slug": "day-04-15-network-layer-observation",
+      "description": "넷째 날 15강. 주소·포트·TLS와 앱 기록이 각각 설명할 수 있는 범위를 비교합니다.",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "d4-06d",
+      "day": 4,
+      "number": 16,
+      "title": "이메일 첨부와 링크의 증거 읽기",
+      "status": "published",
+      "short_title": "이메일 첨부와 링크의 증거 읽기",
+      "slug": "day-04-16-email-attachment-link-evidence",
+      "description": "넷째 날 16강. 메일 헤더와 첨부, 링크의 실제 목적지와 단말에서 확인한 효과를 구분합니다.",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "d4-06e",
+      "day": 4,
+      "number": 17,
+      "title": "표적형 피싱과 이메일 업무 사기의 영향 확인",
       "status": "planned"
     },
     {
       "id": "d4-07",
       "day": 4,
-      "number": 16,
+      "number": 18,
       "title": "조사 중 정보 노출과 운영 보안",
       "status": "planned"
     },
     {
       "id": "d4-08",
       "day": 4,
-      "number": 17,
+      "number": 19,
       "title": "구조화된 분석 실습",
       "status": "planned"
     },
     {
       "id": "d4-09",
       "day": 4,
-      "number": 18,
+      "number": 20,
       "title": "침입 흔적의 발견과 범위 확인",
       "status": "planned"
     },
     {
       "id": "d4-10",
       "day": 4,
-      "number": 19,
+      "number": 21,
       "title": "사건 종결과 품질 검토",
       "status": "planned"
     },
     {
       "id": "d4-11",
       "day": 4,
-      "number": 20,
+      "number": 22,
       "title": "넷째 날 종합 복습",
       "status": "planned"
     },
     {
       "id": "d4-12",
       "day": 4,
-      "number": 21,
+      "number": 23,
       "title": "조사 정보 수집과 기록 실습",
       "status": "planned"
     },
@@ -1521,6 +1543,8 @@
         "d4-06",
         "d4-06b",
         "d4-06c",
+        "d4-06d",
+        "d4-06e",
         "d4-07",
         "d4-08",
         "d4-09",
@@ -1559,6 +1583,6 @@
       ]
     }
   ],
-  "next_lesson": "d4-06c",
+  "next_lesson": "d4-06e",
   "planning_note": "4권 인쇄 70~71쪽은 9강 경보 분류 실습, 72~82쪽은 10강 구조화 분석과 가설 생성. 다음은 83쪽부터 경쟁 가설 평가."
 }

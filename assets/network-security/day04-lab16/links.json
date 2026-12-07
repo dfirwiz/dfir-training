@@ -1,0 +1,8 @@
+{
+  "records": [
+    {"id": "L1", "original_host": "portal.example.org", "final_host": "files.example.org"},
+    {"id": "L2", "original_host": "portal.example.org", "final_host": "files.example.net"},
+    {"id": "L3", "original_host": "short.example.org", "final_host": null},
+    {"id": "L4", "original_host": "portal.example.org.example.net", "final_host": "portal.example.org.example.net"}
+  ]
+}

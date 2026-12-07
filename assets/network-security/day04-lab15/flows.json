@@ -1,0 +1,9 @@
+{
+  "records": [
+    {"id": "F1", "sensor": "edge", "destination": "198.51.100.18", "transport": "tcp", "destination_port": 443, "observed": "tls"},
+    {"id": "F2", "sensor": "edge", "destination": "198.51.100.18", "transport": "tcp", "destination_port": 443, "observed": "unclassified"},
+    {"id": "F3", "sensor": "proxy", "destination": "198.51.100.18", "transport": "tcp", "destination_port": 443, "observed": "http"},
+    {"id": "F4", "sensor": "edge", "destination": "198.51.100.18", "transport": "udp", "destination_port": 443, "observed": "unclassified"},
+    {"id": "F5", "sensor": "edge", "destination": "198.51.100.18", "transport": "tcp", "destination_port": 8443, "observed": "http"}
+  ]
+}
