@@ -472,6 +472,43 @@ edge.example.com A 203.0.113.81
 <p><a href="../courses/network-security/05-dns-investigation-practice.html">관련 강의 전체 보기</a></p>
 </section>
 
+<section id="workbook-dns-before-connection"><h2>따라 하는 실습 · 앞선 DNS 응답이 관측되지 않은 연결을 찾습니다</h2>
+<p>한 단말이 외부 주소로 TCP 연결을 시작했습니다. 앞서 같은 보호망의 다른 단말에서 그 주소를 받은 DNS 응답을 봤다면 이 단말도 주소를 DNS로 얻었다고 쓸 수 있을까요? 실습에서는 <strong>이 단말이 이 목적지 주소를 연결 전에 유효한 DNS 응답에서 받았는가</strong>를 확인합니다. 출력은 조사의 후보를 알려 줍니다. 그 후보가 실제로 IP를 직접 입력했는지는 별도 단말 자료로 확인합니다.</p>
+<h3>1. 입력과 분석 스크립트를 준비합니다</h3>
+<p><a href="../assets/packet-analysis/day04-workbook/dns-before-connection.pcap" download>DNS 상관 실습 PCAP</a>과 <a href="../assets/packet-analysis/day04-workbook/dns-before-connection.zeek" download>Zeek 분석 스크립트</a>를 같은 폴더에 내려받습니다. 아래 명령은 이 폴더에서 시작합니다. 입력에는 합성 DNS 응답과 TCP 연결만 들어 있습니다. Zeek 8.0.12로 확인한 절차입니다.</p>
+<pre tabindex="0"><code>mkdir -p dns-run
+cd dns-run
+zeek -r ../dns-before-connection.pcap LogAscii::use_json=T ../dns-before-connection.zeek
+jq -r '[.client, .client_port, .remote, .result] | @tsv' dns_before_connection.log</code></pre>
+<p><code>-r</code>로 저장된 패킷을 발생 순서대로 읽습니다. <code>dns.log</code>에서는 응답을, <code>conn.log</code>에서는 연결을 확인합니다. 이 실습이 추가로 쓰는 <code>dns_before_connection.log</code>는 각 연결을 시작할 때 내린 결과를 남깁니다. <code>uid</code>는 DNS 응답이 들어 있는 연결과 이후 TCP 연결에서 서로 다른 값입니다. 두 파일 사이에서 UID 자체를 비교하는 대신 단말 주소, 응답의 주소, 관측 시각을 조합합니다.</p>
+<h3>2. Zeek가 어느 시점의 정보를 썼는지 확인합니다</h3>
+<ol>
+<li><code>dns_request</code>에서 실습용 리졸버에 보낸 A·AAAA 질문을 기록합니다. 같은 DNS 흐름의 UID와 DNS 거래 ID를 사용합니다.</li>
+<li><code>dns_A_reply</code> 또는 <code>dns_AAAA_reply</code>에서 대응하는 성공 응답의 답변 주소를 받습니다. 단말 주소와 답변 주소의 쌍에, 응답 시각과 관측한 TTL로 계산한 유효 종료 시각을 붙입니다.</li>
+<li><code>new_connection</code>에서 보호망 단말이 실습용 외부 대역의 TCP 443으로 연결하면 그 순간의 표를 확인합니다. 관련 응답이 없을 때는 <code>no_prior_answer</code>, 아직 유효하면 <code>answer_in_window</code>, TTL이 지났으면 <code>answer_expired</code>를 씁니다.</li>
+</ol>
+<p>기억하는 범위는 이 실습의 관측 정책으로 한정합니다. 스크립트는 10분을 최대 유효 확인 범위로 두고 오래된 자료를 정리합니다. 짧은 캡처에서 확인을 시작할 때는 파일 앞쪽의 이전 DNS가 들어 있는지 먼저 봅니다. 기록 범위 안에서 응답이 없었다는 결과와 단말이 이름을 해석하지 않았다는 주장은 서로 다른 증거를 요구합니다.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="DNS 연결 분류 결과"><table>
+<thead><tr><th scope="col">출발 포트</th><th scope="col">연결 시작</th><th scope="col">기대 결과</th><th scope="col">풀이</th></tr></thead>
+<tbody>
+<tr><td>53001</td><td>0초</td><td><code>no_prior_answer</code></td><td>같은 단말의 앞선 응답이 관측되지 않음</td></tr>
+<tr><td>53002</td><td>2초</td><td><code>answer_in_window</code></td><td>192.0.2.10이 1.020초에 받은 답의 만료는 5.020초</td></tr>
+<tr><td>53003</td><td>3초</td><td><code>no_prior_answer</code></td><td>같은 목적지에 접속한 단말은 192.0.2.11. 다른 단말의 답은 사용하지 않음</td></tr>
+<tr><td>53004</td><td>6초</td><td><code>answer_expired</code></td><td>같은 단말·주소지만 확인한 TTL 범위 밖</td></tr>
+<tr><td>53005</td><td>7초</td><td><code>no_prior_answer</code></td><td>이 주소를 알려 주는 응답은 그 뒤 8.020초에 관측됨</td></tr>
+<tr><td>53006</td><td>9초</td><td><code>answer_in_window</code></td><td>53005와 같은 대상. 이번 연결 전에는 관련 응답이 이미 존재</td></tr>
+<tr><td>53007</td><td>11초</td><td><code>no_prior_answer</code></td><td>앞서 NXDOMAIN을 봤으나 연결 주소를 제공하는 답은 없었음</td></tr>
+</tbody></table></div>
+<h3>3. 패킷과 로그에서 근거를 대조합니다</h3>
+<pre tabindex="0"><code>tshark -r ../dns-before-connection.pcap -Y 'dns.flags.response == 1' \
+  -T fields -e frame.time_relative -e ip.dst -e dns.qry.name \
+  -e dns.flags.rcode -e dns.a -e dns.resp.ttl
+jq -r '[.client_port, .result, .ts, (.seen_at // "-"), (.valid_until // "-")] | @tsv' \
+  dns_before_connection.log
+jq -r '[.uid, ."id.orig_p", ."id.resp_h", .conn_state] | @tsv' conn.log</code></pre>
+<p>1.020초에 관측한 4초 TTL을 더하면 5.020초입니다. 53002와 53004의 차이는 단말이나 목적지가 아닌 연결 시각입니다. 53003은 만료 전이라도 같은 단말의 관측이 없습니다. 53005와 53006의 차이는 같은 연결 상대에 대한 DNS 응답의 도착 순서입니다. 각 행의 UID로 같은 TCP 연결의 <code>conn.log</code>를 찾아 출발 포트와 목적지를 확인하세요. Zeek가 로그를 생성할 때 부여하는 UID는 다른 실행에서 바뀔 수 있으므로 예시의 정답은 출발 포트로 찾습니다.</p>
+<p><strong>조사 메모 연습.</strong> 53005에 대해 ‘이 센서의 파일에서 연결 이전에 해당 단말·주소의 응답 기록이 없었음. 같은 주소의 응답은 연결 이후 관측됨’이라고 씁니다. 운영 캡처에서 이 결과를 받았다면 파일 시작 전의 캐시, 센서가 보는 리졸버 범위, 암호화 DNS, 단말 이름 해석 로그에서 다음 증거를 찾습니다. 이 합성 PCAP은 IPv4 A 답변 대조를 담습니다. <a href="https://docs.zeek.org/en/v8.0.12/scripts/base/bif/plugins/Zeek_DNS.events.bif.zeek.html">Zeek DNS 이벤트 문서</a></p>
+</section>
 <section id="review"><h2>복습과 해설</h2><dl class="glossary">
 <dt>1. 왜 세 이벤트를 한 함수에서 처리하지 않나요?</dt><dd>메시지, DNS, 연결은 서로 다른 시각과 분석기에서 발생합니다. 필요한 최소 상태를 제한된 기간 보존해 독립 이벤트를 이어야 합니다.</dd>
 <dt>2. A 응답 주소가 집합에 있으면 링크 클릭이 확정되나요?</dt><dd>아닙니다. 주소 일치는 상관 후보입니다. 공유 주소, 캐시, 다른 애플리케이션을 배제하고 단말·프록시 증거를 확인해야 합니다.</dd>

@@ -2,7 +2,7 @@
   "part": "04",
   "day": 4,
   "status": "verification_pending",
-  "updated": "2026-11-25",
+  "updated": "2026-12-07",
   "completed_lesson_ids": [
     56,
     57,
@@ -90,7 +90,7 @@
       4,
       152
     ],
-    "remaining": "Original workbook, associated supplied captures and capstone data/grading verification."
+    "remaining": "Original supplied captures, training VM and capstone data/grading verification. The seven numbered workbook PDFs were reviewed on 2026-12-07."
   },
   "editorial_revision": {
     "date": "2026-12-03",
@@ -199,5 +199,25 @@
     "median_chars": 20081,
     "mean_chars_rounded": 20444,
     "minimum_chars": 18202
+  },
+  "workbook_supplements": {
+    "date": "2026-12-07",
+    "reviewed_workbooks": [
+      "4.1",
+      "4.2",
+      "4.3",
+      "4.4",
+      "4.5",
+      "4.6",
+      "4.7"
+    ],
+    "reviewed_pdf_pages": 71,
+    "new_practice": {
+      "4.1": 60,
+      "4.5": 66,
+      "4.6": 67
+    },
+    "review": ".learning/reviews/day-four-workbook-practice-20261207.md",
+    "practice_data": "assets/packet-analysis/day04-workbook/"
   }
 }

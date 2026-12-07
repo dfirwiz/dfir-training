@@ -371,6 +371,46 @@ tls.handshake.type == 2 and tls.handshake.extensions.supported_version == 0x0304
 <p><a href="../courses/network-security/10-https-tls-visibility.html">관련 강의 전체 보기</a></p>
 </section>
 
+<section id="workbook-tls-offline"><h2>따라 하는 실습 · 같은 TLS 캡처를 복호화 전후로 비교합니다</h2>
+<p>이 실습에서는 정상 상태 페이지 요청 한 건을 만듭니다. 먼저 패킷에서 TLS와 서버 이름이 관측되는지 확인합니다. 이어 같은 파일을 해당 합성 세션의 키로 열어 HTTP/2 요청과 응답을 연결합니다. 이번에 확인할 질문은 “네트워크에서 본 상대방 정보와 실제 요청 경로를 각각 어느 자료에서 읽었나요?”입니다.</p>
+<h3>1. 내 컴퓨터에서만 실습 자료를 생성합니다</h3>
+<p><a href="../assets/packet-analysis/day04-workbook/make-fixtures.py" download>실습 파일 생성기 내려받기</a>. Python 3와 OpenSSL CLI, Wireshark 또는 TShark가 필요합니다. 내려받은 파일이 있는 폴더에서 아래 명령을 실행합니다. 생성기는 Python의 메모리 안에서 TLS 양 끝을 연결하고 그 교환을 합성 TCP 캡처로 저장합니다. 외부 주소로 패킷을 보내는 과정은 없습니다.</p>
+<pre tabindex="0"><code>python3 make-fixtures.py tls tls-lab
+cd tls-lab
+tshark -r tls-http2.pcap -Y 'tcp.stream == 0' -F pcap -w tls-session.pcap</code></pre>
+<p><code>tls-http2.pcap</code>과 <code>tls-session-local.keys</code>가 같은 실행에서 생성됩니다. 생성할 때마다 새 세션이 만들어집니다. 다른 실행의 키를 섞지 않도록 두 파일을 같은 폴더에 둡니다. 생성기가 기존 파일을 발견하면 덮어쓰지 않고 중단합니다. 다시 해 보고 싶다면 처음 명령의 출력 폴더를 새 이름으로 지정하세요. 키 로그는 학습자 컴퓨터에서 생성되는 자료이므로, 보고서나 제출물에는 분석한 필드와 결과를 적고 키는 첨부하지 않습니다.</p>
+<p>마지막 명령은 첫 TCP 스트림 전체를 작업 파일 <code>tls-session.pcap</code>에 저장합니다. Wireshark 표시 필터로 <code>tcp.stream == 0</code>을 적용하는 것과 필터 결과를 새 파일로 내보내는 것은 별개의 단계입니다. 이 예제에서는 앞선 TCP·TLS 핸드셰이크까지 남깁니다. 암호문 몇 프레임만 따로 떼어 내면 복호화에 필요한 연결 정보가 일부 빠질 수 있습니다. 캡처 시간이나 프레임 번호를 보고서에 적을 때는 원본과 작업 파일 중 어느 쪽인지 표시하세요.</p>
+<h3>2. 키를 적용하기 전에 확인할 값을 적습니다</h3>
+<p>Wireshark에서 작업 파일을 열고 <code>tls.handshake.type == 1</code>로 ClientHello를 찾습니다. 서버 이름 <code>status.example.test</code>와 클라이언트가 제안한 ALPN <code>h2</code>를 확인하세요. 이름은 이 연결에서 제시된 서버 이름이고, <code>h2</code>는 클라이언트가 사용하고 싶다고 제안한 애플리케이션 프로토콜입니다. 이 화면에는 요청 경로나 응답 상태가 없습니다. HTTP/2 헤더 필터의 결과를 구하기 전에 TLS의 두 끝점과 데이터가 오간 방향을 먼저 기록합니다.</p>
+<pre tabindex="0"><code>tshark -r tls-session.pcap -o 'tls.keylog_file:' \
+  -Y 'tls.handshake.type == 1' -T fields -e frame.number \
+  -e tls.handshake.extensions_server_name -e tls.handshake.extensions_alpn_str
+tshark -r tls-session.pcap -o 'tls.keylog_file:' \
+  -Y 'http2.headers.method || http2.headers.status' -T fields \
+  -e frame.number -e http2.headers.method -e http2.headers.status</code></pre>
+<p>두 번째 명령은 키를 비운 상태이며, 이 합성 파일에서는 HTTP/2 요청·응답 헤더 행이 나오지 않습니다. 빈 결과와 이미 관측한 TLS 교환을 함께 적습니다. “이 설정에서 응용 헤더를 읽지 못했다”까지가 캡처로 재현할 수 있는 결론입니다.</p>
+<h3>3. 같은 파일에서 요청과 응답을 연결합니다</h3>
+<p>Wireshark의 환경 설정에서 <strong>Protocols → TLS → (Pre)-Master-Secret log filename</strong>에 같은 폴더의 <code>tls-session-local.keys</code>를 지정한 뒤 작업 파일을 다시 엽니다. <code>http2.headers.method || http2.headers.status</code>로 들어가 스트림 1의 두 행을 찾습니다. TShark에서는 다음과 같이 파일별로 옵션을 줄 수 있습니다.</p>
+<pre tabindex="0"><code>tshark -r tls-session.pcap -o tls.keylog_file:tls-session-local.keys \
+  -Y 'http2.headers.method || http2.headers.status' -T fields \
+  -e frame.number -e http2.streamid -e http2.headers.method \
+  -e http2.headers.path -e http2.headers.status</code></pre>
+<div class="table-wrap" tabindex="0" role="region" aria-label="TLS 복호화 전후 관측"><table>
+<thead><tr><th scope="col">판독 단계</th><th scope="col">확인할 값</th><th scope="col">근거</th></tr></thead>
+<tbody>
+<tr><td>TLS만 판독</td><td>SNI <code>status.example.test</code>, ALPN 제안 <code>h2</code></td><td>ClientHello</td></tr>
+<tr><td>복호화 후 요청</td><td>스트림 1, <code>GET /status</code></td><td>클라이언트의 HEADERS</td></tr>
+<tr><td>복호화 후 응답</td><td>스트림 1, 상태 <code>200</code></td><td>서버의 HEADERS. 같은 패킷에 DATA도 포함</td></tr>
+</tbody></table></div>
+<p>TShark가 응답의 스트림 값을 <code>1,1</code>로 표시하면 같은 패킷 안의 HEADERS와 DATA에서 각각 스트림 1을 읽은 것입니다. 서로 다른 두 요청이라는 뜻으로 세지 않습니다. 요청·응답의 증거는 스트림, 방향, 헤더 세 가지를 함께 보고 적습니다. 이 실습은 TLS 1.3의 해당 세션 키 로그를 쓰는 예입니다. 실습이 끝나면 다른 캡처에 영향을 주지 않도록 Wireshark 설정에 입력한 키 로그 경로를 비우거나 실습 전용 프로필을 닫습니다.</p>
+<h3>4. 결과가 비면 원인을 순서대로 확인합니다</h3>
+<ol>
+<li><code>tls</code> 필터에서 양방향 TLS 패킷과 연결 시작이 보이는지 확인합니다.</li>
+<li>키 로그와 PCAP이 같은 실행 폴더의 쌍인지 확인합니다. 실습을 새로 만들었다면 두 파일을 함께 바꿉니다.</li>
+<li><code>http2</code>로 먼저 넓게 확인하고 요청과 상태 헤더가 들어 있는 프레임으로 좁힙니다. 보고서에는 필터에 사용한 필드와 분석기 설정을 적습니다.</li>
+</ol>
+<p><strong>제출 연습.</strong> 키 없이 본 서버 이름과, 키를 적용한 뒤 본 메서드·경로·상태를 각 한 줄로 적습니다. 이어 같은 스트림에서 요청과 응답을 짝지었다는 근거를 남깁니다. 합성 캡처에서 200을 읽었다면 서버가 그 상태를 반환했다는 범위까지 확인한 것입니다. <a href="https://wiki.wireshark.org/TLS/">Wireshark TLS 가이드</a></p>
+</section>
 <section id="review"><h2>복습과 해설</h2><dl class="glossary">
 <dt>1. 종료 프록시는 암호문을 그대로 전달하는 장치인가요?</dt><dd>아닙니다. 클라이언트와 첫 TLS 연결을 끝내고 외부 서버와 별도의 TLS 연결을 만듭니다. 가운데에서 평문을 다루므로 서버 검증과 민감정보 통제가 필요합니다.</dd>
 <dt>2. 프록시 앞뒤의 TCP 순서 번호가 같아야 하나요?</dt><dd>두 TCP 연결은 독립적이므로 같을 필요가 없습니다. 프록시 요청 ID, 시각과 양쪽 로그를 사용해 대응 관계를 확인합니다.</dd>
