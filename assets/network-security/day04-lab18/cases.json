@@ -1,0 +1,40 @@
+{
+  "records": [
+    {
+      "id": "v1",
+      "transaction": "P-52",
+      "source": "mailbox",
+      "event": "rule_created"
+    },
+    {
+      "id": "v2",
+      "transaction": "P-52",
+      "source": "finance",
+      "event": "draft"
+    },
+    {
+      "id": "v3",
+      "transaction": "P-53",
+      "source": "mailbox",
+      "event": "permission_changed"
+    },
+    {
+      "id": "v4",
+      "transaction": "P-53",
+      "source": "finance",
+      "event": "sent"
+    },
+    {
+      "id": "v5",
+      "transaction": "P-53",
+      "source": "bank",
+      "event": "recall_requested"
+    },
+    {
+      "id": "v6",
+      "transaction": "P-54",
+      "source": "approval",
+      "event": "independently_verified"
+    }
+  ]
+}

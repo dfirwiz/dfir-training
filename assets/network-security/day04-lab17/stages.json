@@ -1,0 +1,34 @@
+{
+  "records": [
+    {
+      "id": "e1",
+      "case": "M17",
+      "stage": "delivered"
+    },
+    {
+      "id": "e2",
+      "case": "M17",
+      "stage": "scanner_request"
+    },
+    {
+      "id": "e3",
+      "case": "M17",
+      "stage": "page_request"
+    },
+    {
+      "id": "e4",
+      "case": "M17",
+      "stage": "post_request"
+    },
+    {
+      "id": "e5",
+      "case": "M18",
+      "stage": "delivered"
+    },
+    {
+      "id": "e6",
+      "case": "M18",
+      "stage": "scanner_request"
+    }
+  ]
+}
