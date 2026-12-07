@@ -1,0 +1,10 @@
+{
+  "reference": "10:00:00 UTC",
+  "events": [
+    {"id": "D1", "message_id": "m-42", "account": "jisu@example.org", "second": 5, "kind": "delivery"},
+    {"id": "S1", "message_id": "m-42", "account": "jisu@example.org", "second": 6, "kind": "scanner"},
+    {"id": "U1", "message_id": "m-42", "account": "jisu@example.org", "second": 38, "kind": "user_allowed"},
+    {"id": "B1", "message_id": "m-42", "account": "jisu@example.org", "second": 40, "kind": "browser"},
+    {"id": "U2", "message_id": "m-42", "account": "min@example.org", "second": 47, "kind": "user_allowed"}
+  ]
+}
