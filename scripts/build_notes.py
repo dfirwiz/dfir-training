@@ -28,6 +28,7 @@ def day_title(day):
         2: '둘째 날 · 필터와 전송 프로토콜',
         3: '셋째 날 · 시그니처 기반 탐지',
         4: '넷째 날 · 이상 징후와 행동 분석',
+        5: '다섯째 날 · 네트워크 포렌식과 데이터 분석',
     }.get(day, f'{day}일차')
 
 def lesson_label(item):
@@ -110,7 +111,7 @@ day_groups = []
 for day, cards in cards_by_day.items():
     count = sum(item.get('day', 1) == day and item['status'] == 'published' for item in lessons)
     day_groups.append(
-        f'<details class="catalog-day"><summary>{escape(day_title(day))}'
+        f'<details class="catalog-day" id="packet-day-{day}"><summary>{escape(day_title(day))}'
         f'<span class="day-count">{count}강 공개</span></summary>'
         f'<div class="catalog-grid">{"".join(cards)}</div></details>'
     )

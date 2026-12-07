@@ -1,0 +1,15 @@
+{
+  "part": "05",
+  "day": 5,
+  "status": "in_progress",
+  "updated": "2026-12-07",
+  "completed_lesson_ids": [74],
+  "completed_day_lessons": [1],
+  "completed_printed_through": 11,
+  "next_lesson_id": 75,
+  "next_day_lesson": 2,
+  "next_printed_page": 12,
+  "review": ".learning/reviews/day-five-01-20261207.md",
+  "workbook_status": "not_available",
+  "practice_data": "assets/packet-analysis/day05-forensics/network-forensics-lab.zip"
+}

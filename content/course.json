@@ -1102,6 +1102,22 @@
       "updated": "2026-12-03",
       "minutes": 105,
       "editorial_status": "detailed_revision"
+    },
+    {
+      "id": 74,
+      "slug": "74-network-forensics-workflow",
+      "title": "경보에서 증거로 이어가는 네트워크 포렌식",
+      "description": "외부 경보에서 시작해 흐름, NAT, PCAP, Zeek와 호스트 로그로 보고서 요청과 재시도를 추적합니다.",
+      "day": 5,
+      "day_lesson": 1,
+      "printed_pages": [
+        4,
+        11
+      ],
+      "status": "published",
+      "updated": "2026-12-07",
+      "minutes": 100,
+      "editorial_status": "detailed_revision"
     }
   ]
 }
