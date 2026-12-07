@@ -1,7 +1,7 @@
 {
   "title": "블루팀 필수 지식: 보안 운영과 분석",
   "slug": "network-security",
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "lessons": [
     {
       "id": "d1-01",
@@ -1284,40 +1284,62 @@
       "day": 4,
       "number": 19,
       "title": "조사 중 정보 노출과 운영 보안",
+      "status": "published",
+      "short_title": "조사 중 정보 노출과 운영 보안",
+      "slug": "day-04-19-incident-operations-security",
+      "description": "넷째 날 19강. 조사 자료를 보호하고 초안·전송·게시·실제 접근을 구별합니다.",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "d4-07b",
+      "day": 4,
+      "number": 20,
+      "title": "조사 정보의 공유 범위와 외부 조회 판단",
+      "status": "published",
+      "short_title": "조사 정보의 공유 범위와 외부 조회 판단",
+      "slug": "day-04-20-sharing-and-lookup-controls",
+      "description": "넷째 날 20강. TLP와 PAP를 구분하고 기록 검색과 새 제출의 정보 흐름을 비교합니다.",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "d4-07c",
+      "day": 4,
+      "number": 21,
+      "title": "외부 도구 사용과 대응 중 정보 보호",
       "status": "planned"
     },
     {
       "id": "d4-08",
       "day": 4,
-      "number": 20,
+      "number": 22,
       "title": "구조화된 분석 실습",
       "status": "planned"
     },
     {
       "id": "d4-09",
       "day": 4,
-      "number": 21,
+      "number": 23,
       "title": "침입 흔적의 발견과 범위 확인",
       "status": "planned"
     },
     {
       "id": "d4-10",
       "day": 4,
-      "number": 22,
+      "number": 24,
       "title": "사건 종결과 품질 검토",
       "status": "planned"
     },
     {
       "id": "d4-11",
       "day": 4,
-      "number": 23,
+      "number": 25,
       "title": "넷째 날 종합 복습",
       "status": "planned"
     },
     {
       "id": "d4-12",
       "day": 4,
-      "number": 24,
+      "number": 26,
       "title": "조사 정보 수집과 기록 실습",
       "status": "planned"
     },
@@ -1562,6 +1584,8 @@
         "d4-06e",
         "d4-06f",
         "d4-07",
+        "d4-07b",
+        "d4-07c",
         "d4-08",
         "d4-09",
         "d4-10",
@@ -1599,6 +1623,6 @@
       ]
     }
   ],
-  "next_lesson": "d4-07",
+  "next_lesson": "d4-07c",
   "planning_note": "4권 인쇄 70~71쪽은 9강 경보 분류 실습, 72~82쪽은 10강 구조화 분석과 가설 생성. 다음은 83쪽부터 경쟁 가설 평가."
 }

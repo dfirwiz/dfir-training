@@ -1,0 +1,39 @@
+{
+  "required": [
+    "case_id",
+    "time"
+  ],
+  "exports": [
+    {
+      "id": "X1",
+      "stage": "draft",
+      "fields": [
+        "case_id",
+        "time"
+      ],
+      "recipient_verified": true,
+      "channel_approved": true
+    },
+    {
+      "id": "X2",
+      "stage": "draft",
+      "fields": [
+        "case_id",
+        "internal_host"
+      ],
+      "recipient_verified": true,
+      "channel_approved": true
+    },
+    {
+      "id": "X3",
+      "stage": "published",
+      "fields": [
+        "case_id",
+        "time",
+        "customer_id"
+      ],
+      "recipient_verified": false,
+      "channel_approved": false
+    }
+  ]
+}

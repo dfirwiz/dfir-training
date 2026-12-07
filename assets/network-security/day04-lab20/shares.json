@@ -1,0 +1,40 @@
+{
+  "shares": [
+    {
+      "id": "S1",
+      "label": "TLP:RED",
+      "recipient": "participant",
+      "need_to_know": true
+    },
+    {
+      "id": "S2",
+      "label": "TLP:AMBER",
+      "recipient": "client",
+      "need_to_know": true
+    },
+    {
+      "id": "S3",
+      "label": "TLP:AMBER+STRICT",
+      "recipient": "client",
+      "need_to_know": true
+    },
+    {
+      "id": "S4",
+      "label": "TLP:GREEN",
+      "recipient": "peer",
+      "need_to_know": false
+    },
+    {
+      "id": "S5",
+      "label": "TLP:GREEN",
+      "recipient": "public",
+      "need_to_know": false
+    },
+    {
+      "id": "S6",
+      "label": "TLP:CLEAR",
+      "recipient": "public",
+      "need_to_know": false
+    }
+  ]
+}
