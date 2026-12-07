@@ -44,7 +44,35 @@ def build_triage_structured(assets):
                                    ['차이가 3인가', '2 · 4 · 6 에서 거짓'],
                                    ['관측을 얻어 비교', '판정의 범위를 적음']],
                                   ['↓ 구별할 입력 선택', '↓ 같은 입력의 다른 예측', '↓ 실제 값으로 가설 검토'],
-                                  '단위: 교육용 정수 세 개\n화살표는 평가 순서']}
+                                  '단위: 교육용 정수 세 개\n화살표는 평가 순서'],
+                'day04-11-ach-process': ['같은 증거로 후보 비교',
+                                        [['하나의 질문과 여러 후보', '요청 R-82의 승인 문맥'],
+                                         ['증거 행을 가로로 읽음', '같은 기준으로 각 후보 평가'],
+                                         ['진단력과 근거를 검토', '결론을 바꾸는 증거 확인'],
+                                         ['잠정 판단과 대안 기록', '다시 확인할 조건을 인계']],
+                                        ['↓ 시간과 대상을 좁힘', '↓ 양립 · 충돌 · 보류', '↓ 민감도와 가정 확인'],
+                                        '단위: 가상 요청 한 건\n화살표는 검토 순서'],
+                'day04-11-ach-evidence': ['같은 요청의 근거를 대조',
+                                         [['경계 방화벽', '연결 허용을 관측'],
+                                          ['앱과 인증 원본', '요청 R-82와 세션 s-21'],
+                                          ['별도 승인 장부', '세션·객체·시간 확인'],
+                                          ['해석을 기록', '승인 범위와 업무 결과를 분리']],
+                                         ['↓ 요청과 방향 확인', '↓ 같은 인증 문맥 확인', '↓ 적용 내역을 대조'],
+                                         '단위: 가상 요청 R-82\n화살표는 비교 순서'],
+                'day04-11-ach-sensitivity': ['승인 근거를 빼서 비교',
+                                            [['증거 네 행 반영', 'H2의 충돌이 최소'],
+                                             ['승인 행 E3을 보류', '세션 연결이 미검증이라면'],
+                                             ['충돌 수를 다시 계산', 'H2와 H3가 함께 남음'],
+                                             ['결론에 조건 추가', 'E3의 원천을 먼저 확인']],
+                                            ['↓ 조건 한 가지 변경', '↓ 나머지 표는 유지', '↓ 재검토 조건을 기록'],
+                                            '단위: 가상 증거 한 행\n화살표는 재평가 순서'],
+                'day04-12-investigation-record': ['검토 가능한 기록 만들기',
+                                                 [['원천과 식별자 기록', '장비·계정·이벤트'],
+                                                  ['관계와 시간 정리', '행마다 원문 위치 연결'],
+                                                  ['빈 칸을 질문으로 변환', '담당과 확인 상태를 지정'],
+                                                  ['동료와 대조하고 갱신', '변경 시각과 근거 보존']],
+                                                 ['↓ 시각 기준을 적음', '↓ 점선은 추가 확인', '↓ 기록과 도식을 함께 수정'],
+                                                 '단위: 가상 조사 한 건\n화살표는 기록 순서']}
 
     palette = {
         "#0e1927": "#251e34",
@@ -54,13 +82,55 @@ def build_triage_structured(assets):
         "#deeee9": "#f9f4ff",
         "#a8c9d5": "#e3d7f1",
     }
+    images = {}
     for key, (title, nodes, labels, legend) in diagrams.items():
         boxes = [(40, 60 + index * 125, 320, 68, lines) for index, lines in enumerate(nodes)]
         arrows = [
             (f"70,{128 + index * 125} 70,{185 + index * 125}", label, 245, 160 + index * 125)
             for index, label in enumerate(labels)
         ]
-        svg = drawing(title, boxes, arrows, legend, 565)
+        images[key] = drawing(title, boxes, arrows, legend, 565)
+    images["day04-12-link-graph"] = link_graph()
+    images["day04-12-event-intervals"] = event_intervals()
+    for key, svg in images.items():
         for before, after in palette.items():
             svg = svg.replace(before, after)
         (assets / f"{key}.svg").write_text(svg, encoding="utf-8")
+
+
+def link_graph():
+    svg = drawing(
+        "관측된 관계와 보류한 연결",
+        [(20, 92, 125, 68, ["세션", "s-42"]),
+         (255, 92, 125, 68, ["보고서", "doc-7"]),
+         (20, 278, 125, 68, ["경계", "프록시"]),
+         (255, 278, 125, 68, ["외부 주소", "198.51.100.27"])],
+        [("145,126 254,126", "열람", 200, 106),
+         ("145,312 254,312", "송신 관측", 200, 292)],
+        "실선: 관측과 관계 방향\n점선: 원문 식별자 대조가 필요한 연결",
+        430,
+    )
+    return svg.replace(
+        "</svg>",
+        '<path d="M318 160 V278" fill="none" stroke="#a8c9d5" stroke-width="2" stroke-dasharray="7 5"/>'
+        '<text class="label" x="299" y="224" text-anchor="end">두 관측이 같은 흐름인가?</text></svg>',
+    )
+
+
+def event_intervals():
+    svg = drawing("사건이 일어났을 수 있는 범위", [], [],
+                  "축: 09:00:00 UTC 이후 초\n막대: 가능 시각 · 겹치면 순서 보류", 340)
+    axis = '<path d="M63 66 H364" stroke="#a8c9d5" marker-end="url(#arrow)"/>'
+    ticks = []
+    for second in range(0, 61, 10):
+        x = 63 + second * 4.8
+        ticks.append(f'<path d="M{x:g} 66 V245" stroke="#426c7c" opacity=".6"/>'
+                     f'<text class="label" x="{x:g}" y="56" text-anchor="middle">{second}</text>')
+    rows = []
+    for index, (lower, upper) in enumerate(((0, 10), (22, 38), (34, 54), (44, 50)), 1):
+        y = 64 + index * 40
+        x = 63 + lower * 4.8
+        width = (upper - lower) * 4.8
+        rows.append(f'<text x="18" y="{y + 6}">E{index}</text>'
+                    f'<rect x="{x:g}" y="{y - 9}" width="{width:g}" height="18" rx="4" fill="#78e3c5"/>')
+    return svg.replace("</svg>", axis + "".join(ticks + rows) + "</svg>")

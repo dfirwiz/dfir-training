@@ -195,7 +195,27 @@
   },
   "menu_reorganized": true,
   "completed_lessons_note": "Legacy numeric IDs are day-two original IDs, not display numbers after splits. New subdivisions use string IDs. Use completed_by_day for displayed numbers.",
-  "active_batch": null,
+  "active_batch": {
+    "lesson_ids": [
+      "d4-05b",
+      "d4-05c"
+    ],
+    "day": 4,
+    "lessons": [
+      11,
+      12
+    ],
+    "status": "publication_pending",
+    "volume": 4,
+    "printed_pages": [
+      83,
+      95
+    ],
+    "pdf_pages": [
+      85,
+      97
+    ]
+  },
   "automation_id": "automation-2",
   "last_publication": {
     "commit": "dc6d31b8f1db3d6629cc894e0391126e126390d5",
