@@ -30,44 +30,45 @@
   "source_scope": {
     "volume": 4,
     "printed_pages": [
-      96,
-      105
+      106,
+      116
     ],
     "pdf_pages": [
-      98,
-      107
+      108,
+      118
     ],
     "actually_read_printed": [
-      96,
-      97,
-      98,
-      99,
-      100,
-      101,
-      102,
-      103,
-      104,
-      105
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116
     ],
     "read_ahead_printed": [
-      106
+      117
     ],
-    "workbook_vm_scope": "제4권 인쇄 96~105쪽을 직접 확인했다. 워크북·VM은 확보하지 못했다. 자체 메일 로그와 수집 창 JSON을 실행했다."
+    "workbook_vm_scope": "제4권 인쇄 106~116쪽을 직접 읽었다. 동일 범위 워크북·VM은 확보하지 못했다. 자체 가상 흐름과 이메일 호스트 JSON으로 확인했다."
   },
   "next_scope": {
     "day": 4,
-    "lesson": 15,
-    "lesson_id": "d4-06c",
-    "topic": "네트워크 계층별 관측과 해석",
+    "lesson": 17,
+    "lesson_id": "d4-06e",
+    "topic": "표적형 피싱과 이메일 업무 사기의 영향 확인",
     "volume": 4,
-    "printed_start": 106,
-    "pdf_start": 108,
+    "printed_start": 117,
+    "pdf_start": 119,
     "status": "planned_requires_source_read",
     "batch_lessons": [
-      15,
-      16
+      17,
+      18
     ],
-    "numbering_note": "인쇄 106쪽의 네트워크 이벤트 시작부터 실제 본문을 열고, 주소·포트·TLS·애플리케이션 관측과 이후 이메일 범위를 순서대로 나눈다."
+    "numbering_note": "인쇄 117쪽의 표적형 여부부터 직접 읽고 클릭·입력 여부와 이메일 업무 사기 단원을 순서대로 이어간다."
   },
   "workflow": "User authorized direct website authoring and publication without a chat draft from lesson 3 onward. Preserve detailed explanations, examples, diagrams, tables, immediate review explanations and current primary-source supplements. Do not expose third-party course identifiers in public content. User requested menu reorganization first and sequential authoring from day one on 2026-11-03. Do not continue day-two lesson seven before day-one lessons. Hourly heartbeat automation-2 is active: continue the next two lessons per run, resuming unfinished work and preserving depth.",
   "build": "python scripts/build_network_security.py",
@@ -191,60 +192,42 @@
       11,
       12,
       13,
-      14
+      14,
+      15,
+      16
     ]
   },
   "menu_reorganized": true,
   "completed_lessons_note": "Legacy numeric IDs are day-two original IDs, not display numbers after splits. New subdivisions use string IDs. Use completed_by_day for displayed numbers.",
-  "active_batch": {
-    "lesson_ids": [
-      "d4-06c",
-      "d4-06d"
-    ],
+  "active_batch": null,
+  "automation_id": "automation-2",
+  "last_publication": {
+    "commit": "8c656e530afdca77a4d2a8c698bd2f17b45cc0c6",
     "day": 4,
     "lessons": [
       15,
       16
     ],
-    "status": "publication_pending",
-    "volume": 4,
-    "printed_pages": [
-      106,
-      116
-    ],
-    "pdf_pages": [
-      108,
-      118
-    ]
-  },
-  "automation_id": "automation-2",
-  "last_publication": {
-    "commit": "7bea0ba8c5dcb12ce0296e09056843b9ac68ad49",
-    "day": 4,
-    "lessons": [
-      13,
-      14
-    ],
     "lesson_ids": [
-      "d4-06",
-      "d4-06b"
+      "d4-06c",
+      "d4-06d"
     ],
     "deployment": "success",
-    "actions_run": 47786617263,
-    "public_files_checked": 128,
+    "actions_run": 47797862439,
+    "public_files_checked": 130,
     "public_content_match": true,
     "new_figures": 6,
     "new_review_questions": 24,
     "download_files": 4,
-    "html_pages_checked": 114,
-    "previous_bodies_preserved": 110,
-    "new_sections": 12,
-    "new_paragraphs": 59,
-    "new_tables": 5,
+    "html_pages_checked": 116,
+    "previous_bodies_preserved": 112,
+    "new_sections": 13,
+    "new_paragraphs": 58,
+    "new_tables": 2,
     "browser_visual_qa": "로컬 Chromium 320·390·1440px에서 두 강의의 링크, 그림, 내부 스크롤과 페이지 폭을 확인했다.",
-    "synthetic_calculations": "가상 CLI 17개 조건. 계정과 시간, 중복·충돌 행·차단, 확보 범위와 공백·오류. 배포 입력의 SHA-256은 유지됐다.",
-    "official_sources_checked": "2026-12-07 Microsoft Safe Links·UrlClickEvents·4688·Sysmon·Autoruns, VirusTotal Private Scanning, urlscan.io, TLS 1.3 RFC 9846.",
-    "product_execution": "가상 JSON만 사용했다. 실제 제품·외부 조회·메일·PCAP·워크북·VM은 실행하거나 분석하지 않았다.",
+    "synthetic_calculations": "가상 CLI 18개 조건. 관측 지점, 주소·포트·전송 방식과 호스트 정책 경계·누락·오류 비교. 입력 SHA-256 무변경.",
+    "official_sources_checked": "2026-12-07 IANA·RFC 9846·9849·9989, Zeek·Suricata·Arkime·JA3, Microsoft Office 및 MS13-096, FTC와 Bitly 공식 안내.",
+    "product_execution": "가상 JSON만 사용했다. 실제 제품·외부 조회·메일 첨부·PCAP·워크북·VM은 실행하거나 분석하지 않았다.",
     "execution_environment": "local"
   },
   "completed_lesson_ids_day1": [
@@ -642,6 +625,8 @@
     "d4-05b",
     "d4-05c",
     "d4-06",
-    "d4-06b"
+    "d4-06b",
+    "d4-06c",
+    "d4-06d"
   ]
 }
