@@ -1150,6 +1150,38 @@
       "updated": "2026-12-09",
       "minutes": 105,
       "editorial_status": "detailed_revision"
+    },
+    {
+      "id": 77,
+      "slug": "77-silk-repository-and-statistics",
+      "title": "SiLK 저장소 조회와 프로토콜·볼륨 집계",
+      "description": "저장소 파일과 레코드 필터를 구분하고 프로토콜, 목적지 포트, 시간 창별 흐름을 합성 데이터로 검산합니다.",
+      "day": 5,
+      "day_lesson": 4,
+      "printed_pages": [
+        23,
+        31
+      ],
+      "status": "published",
+      "updated": "2026-12-09",
+      "minutes": 100,
+      "editorial_status": "detailed_revision"
+    },
+    {
+      "id": 78,
+      "slug": "78-silk-tcp-flags-and-flow-investigation",
+      "title": "SiLK TCP 플래그 판독과 저장소 조사 실습",
+      "description": "첫 TCP 플래그와 누적 플래그를 해석하고 합성 저장소에서 고유 주소와 최대 단일 흐름을 구합니다.",
+      "day": 5,
+      "day_lesson": 5,
+      "printed_pages": [
+        32,
+        39
+      ],
+      "status": "published",
+      "updated": "2026-12-09",
+      "minutes": 110,
+      "editorial_status": "detailed_revision"
     }
   ]
 }

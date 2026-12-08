@@ -27,5 +27,20 @@
       75,
       76
     ]
+  },
+  "publication_pending": {
+    "lesson_ids": [
+      77,
+      78
+    ],
+    "day_lessons": [
+      4,
+      5
+    ],
+    "printed_through": 39,
+    "next_lesson_id": 79,
+    "next_day_lesson": 6,
+    "next_printed_page": 40,
+    "review": ".learning/reviews/day-five-04-05-20261209.md"
   }
 }
