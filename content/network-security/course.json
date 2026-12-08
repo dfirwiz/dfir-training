@@ -1306,14 +1306,22 @@
       "day": 4,
       "number": 21,
       "title": "외부 도구 사용과 대응 중 정보 보호",
-      "status": "planned"
+      "status": "published",
+      "short_title": "외부 도구 사용과 대응 중 정보 보호",
+      "slug": "day-04-21-tool-exposure-response",
+      "description": "넷째 날 21강. 외부 도구의 접수·공개·접근과 보호 조치 적용을 각각 확인합니다.",
+      "updated": "2026-12-08"
     },
     {
       "id": "d4-08",
       "day": 4,
       "number": 22,
       "title": "구조화된 분석 실습",
-      "status": "planned"
+      "status": "published",
+      "short_title": "구조화된 분석 실습",
+      "slug": "day-04-22-structured-analysis-practice",
+      "description": "넷째 날 22강. 가상 사건의 시간표와 근거를 대조하고 경쟁 가설과 인계문을 작성합니다.",
+      "updated": "2026-12-08"
     },
     {
       "id": "d4-09",
@@ -1623,6 +1631,6 @@
       ]
     }
   ],
-  "next_lesson": "d4-07c",
+  "next_lesson": "d4-09",
   "planning_note": "4권 인쇄 70~71쪽은 9강 경보 분류 실습, 72~82쪽은 10강 구조화 분석과 가설 생성. 다음은 83쪽부터 경쟁 가설 평가."
 }

@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "id": "U-21",
+      "type": "submission",
+      "events": [
+        "request",
+        "received"
+      ]
+    },
+    {
+      "id": "R-22",
+      "type": "containment",
+      "events": [
+        "requested",
+        "a_applied"
+      ]
+    }
+  ]
+}

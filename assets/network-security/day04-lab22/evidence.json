@@ -1,0 +1,40 @@
+{
+  "evidence": [
+    {
+      "id": "E1",
+      "origin": "change:ticket-71",
+      "state": "verified",
+      "weakens": []
+    },
+    {
+      "id": "E2",
+      "origin": "app:report-8",
+      "state": "verified",
+      "weakens": [
+        "H3"
+      ]
+    },
+    {
+      "id": "E3",
+      "origin": "app:report-8",
+      "state": "copy",
+      "weakens": [
+        "H3"
+      ]
+    },
+    {
+      "id": "E4",
+      "origin": "approval:request-8",
+      "state": "verified",
+      "weakens": [
+        "H2"
+      ]
+    },
+    {
+      "id": "E5",
+      "origin": "server:receipt",
+      "state": "gap",
+      "weakens": []
+    }
+  ]
+}
