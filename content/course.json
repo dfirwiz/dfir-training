@@ -1,7 +1,7 @@
 {
   "title": "네트워크 트래픽 분석과 위협 탐지",
   "part": "기초 네트워크 분석",
-  "updated": "2026-12-07",
+  "updated": "2026-12-09",
   "lessons": [
     {
       "id": 1,
@@ -1117,6 +1117,38 @@
       "status": "published",
       "updated": "2026-12-07",
       "minutes": 100,
+      "editorial_status": "detailed_revision"
+    },
+    {
+      "id": 75,
+      "slug": "75-cyber-kill-chain-incident-timeline",
+      "title": "킬 체인으로 사고 타임라인 재구성하기",
+      "description": "경보에서 시간을 역추적하고 단계마다 관측·가설·후속 증거를 구분합니다.",
+      "day": 5,
+      "day_lesson": 2,
+      "printed_pages": [
+        12,
+        15
+      ],
+      "status": "published",
+      "updated": "2026-12-09",
+      "minutes": 100,
+      "editorial_status": "detailed_revision"
+    },
+    {
+      "id": 76,
+      "slug": "76-netflow-records-and-refresh",
+      "title": "NetFlow 레코드와 집계 구간 읽기",
+      "description": "5-튜플, 방향, 내보내기 형식과 타임아웃을 이해하고 흐름 바이트와 레코드 수를 검산합니다.",
+      "day": 5,
+      "day_lesson": 3,
+      "printed_pages": [
+        16,
+        22
+      ],
+      "status": "published",
+      "updated": "2026-12-09",
+      "minutes": 105,
       "editorial_status": "detailed_revision"
     }
   ]
