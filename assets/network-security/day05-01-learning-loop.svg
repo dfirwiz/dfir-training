@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="446" viewBox="0 0 380 446" role="img" aria-labelledby="title desc">
+<title id="title">업무 지원과 팀의 학습</title><desc id="desc">단위: 가상 팀의 개선 1회. 아래 화살표: 흐름 · 왼쪽: 되먹임. 자료·권한·동료 지원 확인에 필요한 조건 → 다양한 문제 경험 판단과 분석 기술 축적 → 반복 업무 개선 재작업 감소 여부 확인 → 확보한 시간 활용 회고·훈련과 추가 개선</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#dff673"/></marker></defs>
+<style>text{font:18px sans-serif;fill:#f9f4ff;text-anchor:middle}.title{font-size:20px;font-weight:700}.label{font-size:16px;fill:#e3d7f1}</style>
+<rect width="380" height="446" rx="14" fill="#251e34"/>
+<text class="title" x="190" y="33">업무 지원과 팀의 학습</text>
+<path d="M46 334H24V83H43" fill="none" stroke="#dff673" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="48" y="54" width="301" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="198" y="77">자료·권한·동료 지원</text>
+<text class="label" x="198" y="99">확인에 필요한 조건</text>
+<path d="M198 114v19" fill="none" stroke="#dff673" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="48" y="138" width="301" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="198" y="161">다양한 문제 경험</text>
+<text class="label" x="198" y="183">판단과 분석 기술 축적</text>
+<path d="M198 198v19" fill="none" stroke="#dff673" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="48" y="222" width="301" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="198" y="245">반복 업무 개선</text>
+<text class="label" x="198" y="267">재작업 감소 여부 확인</text>
+<path d="M198 282v19" fill="none" stroke="#dff673" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="48" y="306" width="301" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="198" y="329">확보한 시간 활용</text>
+<text class="label" x="198" y="351">회고·훈련과 추가 개선</text>
+<text class="label" x="190" y="394">단위: 가상 팀의 개선 1회</text>
+<text class="label" x="190" y="421">아래 화살표: 흐름 · 왼쪽: 되먹임</text>
+</svg>

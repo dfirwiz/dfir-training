@@ -1416,82 +1416,97 @@
       "day": 5,
       "number": 1,
       "title": "지속 가능한 보안 운영과 개선",
-      "status": "planned"
+      "status": "published",
+      "slug": "day-05-01-sustainable-soc",
+      "short_title": "지속 가능한 보안 운영",
+      "description": "다섯째 날 1강. SOC의 업무 조건과 기술·성장·권한·창의성의 관계를 가상 당직 기록으로 살펴봅니다.",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "d5-01b",
+      "day": 5,
+      "number": 2,
+      "title": "운영 병목과 개선 지표",
+      "status": "published",
+      "slug": "day-05-02-operations-improvement-measures",
+      "short_title": "운영 병목과 개선 지표",
+      "description": "다섯째 날 2강. 반복 작업의 병목을 찾고 변경 전후의 소요 시간·기록 품질·업무 영향을 비교합니다.",
+      "updated": "2026-12-08"
     },
     {
       "id": "d5-02",
       "day": 5,
-      "number": 2,
+      "number": 3,
       "title": "분석에 쓰는 특징과 정보 보강",
       "status": "planned"
     },
     {
       "id": "d5-03",
       "day": 5,
-      "number": 3,
+      "number": 4,
       "title": "새로운 탐지의 설계·시험·공유",
       "status": "planned"
     },
     {
       "id": "d5-04",
       "day": 5,
-      "number": 4,
+      "number": 5,
       "title": "탐지 조정과 오탐 줄이기",
       "status": "planned"
     },
     {
       "id": "d5-05",
       "day": 5,
-      "number": 5,
+      "number": 6,
       "title": "경보 조정 실습",
       "status": "planned"
     },
     {
       "id": "d5-06",
       "day": 5,
-      "number": 6,
+      "number": 7,
       "title": "자동화와 도구 간 작업 연결",
       "status": "planned"
     },
     {
       "id": "d5-07",
       "day": 5,
-      "number": 7,
+      "number": 8,
       "title": "업무 효율과 처리 흐름 개선",
       "status": "planned"
     },
     {
       "id": "d5-08",
       "day": 5,
-      "number": 8,
+      "number": 9,
       "title": "보안 자동화 실습",
       "status": "planned"
     },
     {
       "id": "d5-09",
       "day": 5,
-      "number": 9,
+      "number": 10,
       "title": "확인된 침입의 확산 억제",
       "status": "planned"
     },
     {
       "id": "d5-10",
       "day": 5,
-      "number": 10,
+      "number": 11,
       "title": "침해 대응과 격리 실습",
       "status": "planned"
     },
     {
       "id": "d5-11",
       "day": 5,
-      "number": 11,
+      "number": 12,
       "title": "역량과 경력 개발",
       "status": "planned"
     },
     {
       "id": "d5-12",
       "day": 5,
-      "number": 12,
+      "number": 13,
       "title": "종합 실습 준비",
       "status": "planned"
     },
@@ -1672,6 +1687,7 @@
       "description": "탐지의 품질과 업무 흐름을 개선하고 자동화·대응·학습으로 연결합니다.",
       "lesson_ids": [
         "d5-01",
+        "d5-01b",
         "d5-02",
         "d5-03",
         "d5-04",
@@ -1695,6 +1711,6 @@
       ]
     }
   ],
-  "next_lesson": "d5-01",
+  "next_lesson": "d5-02",
   "planning_note": "4권 인쇄 70~71쪽은 9강 경보 분류 실습, 72~82쪽은 10강 구조화 분석과 가설 생성. 다음은 83쪽부터 경쟁 가설 평가."
 }
