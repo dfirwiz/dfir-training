@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="446" viewBox="0 0 380 446" role="img" aria-labelledby="title desc">
+<title id="title">사건 기록을 작성하는 순서</title><desc id="desc">단위: 가상 요청 1건. 화살표는 검토 순서. 조사 질문 선정 접수·처리·외부 수신 → 조건으로 행을 선택 UTC 구간·사례 참조 → 원천과 단계 구별 복제·누락·승인 확인 → 인계 문장 검토 사실·가설·미확인</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#dff673"/></marker></defs>
+<style>text{font:18px sans-serif;fill:#f9f4ff;text-anchor:middle}.title{font-size:20px;font-weight:700}.label{font-size:16px;fill:#e3d7f1}</style>
+<rect width="380" height="446" rx="14" fill="#251e34"/>
+<text class="title" x="190" y="33">사건 기록을 작성하는 순서</text>
+<rect x="31" y="54" width="318" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="190" y="77">조사 질문 선정</text>
+<text class="label" x="190" y="99">접수·처리·외부 수신</text>
+<path d="M190 114v19" fill="none" stroke="#dff673" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="31" y="138" width="318" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="190" y="161">조건으로 행을 선택</text>
+<text class="label" x="190" y="183">UTC 구간·사례 참조</text>
+<path d="M190 198v19" fill="none" stroke="#dff673" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="31" y="222" width="318" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="190" y="245">원천과 단계 구별</text>
+<text class="label" x="190" y="267">복제·누락·승인 확인</text>
+<path d="M190 282v19" fill="none" stroke="#dff673" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="31" y="306" width="318" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="190" y="329">인계 문장 검토</text>
+<text class="label" x="190" y="351">사실·가설·미확인</text>
+<text class="label" x="190" y="394">단위: 가상 요청 1건</text>
+<text class="label" x="190" y="421">화살표는 검토 순서</text>
+</svg>

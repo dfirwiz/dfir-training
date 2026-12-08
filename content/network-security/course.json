@@ -1394,14 +1394,22 @@
       "day": 4,
       "number": 29,
       "title": "넷째 날 종합 복습",
-      "status": "planned"
+      "status": "published",
+      "slug": "day-04-29-triage-and-analysis-review",
+      "short_title": "넷째 날 종합 복습",
+      "description": "넷째 날 29강. 경보 우선순위부터 근거 대조, 자료 보호, 대응과 종결 검토까지 한 사례에서 복습합니다.",
+      "updated": "2026-12-08"
     },
     {
       "id": "d4-12",
       "day": 4,
       "number": 30,
       "title": "조사 정보 수집과 기록 실습",
-      "status": "planned"
+      "status": "published",
+      "slug": "day-04-30-collect-and-document-incident",
+      "short_title": "조사 정보 수집과 기록 실습",
+      "description": "넷째 날 30강. 가상 사건 기록을 시간과 참조 키로 비교하고 원천·중복·조회 공백을 인계문에 담습니다.",
+      "updated": "2026-12-08"
     },
     {
       "id": "d5-01",
@@ -1687,6 +1695,6 @@
       ]
     }
   ],
-  "next_lesson": "d4-11",
+  "next_lesson": "d5-01",
   "planning_note": "4권 인쇄 70~71쪽은 9강 경보 분류 실습, 72~82쪽은 10강 구조화 분석과 가설 생성. 다음은 83쪽부터 경쟁 가설 평가."
 }

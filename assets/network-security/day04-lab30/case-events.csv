@@ -1,0 +1,10 @@
+record_id,occurred_at,origin_key,reported_by,case_ref,stage,result
+L0,2026-12-07T10:03:00Z,server:previous,app,R42,processing,completed
+L1,2026-12-08T10:00:00Z,dns:18,resolver,R42,name-resolution,answered
+L2,2026-12-08T10:01:00Z,flow:27,firewall,R42,connection,allowed
+L3,2026-12-08T10:02:00Z,app:36,server,R42,receipt,accepted
+L4,2026-12-08T10:02:00Z,app:36,central-copy,R42,receipt,accepted
+L5,2026-12-08T10:03:00Z,endpoint:45,endpoint,R42,process,observed
+L6,2026-12-08T10:05:00Z,approval:54,change-register,R42,approval,other-account
+L7,2026-12-08T10:06:00Z,app:63,server,R43,processing,completed
+L8,2026-12-08T10:12:00Z,app:72,server,R42,processing,completed
