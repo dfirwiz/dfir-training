@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="446" viewBox="0 0 380 446" role="img" aria-labelledby="title desc">
+<title id="title">판단을 다시 검토하는 순서</title><desc id="desc">단위: 가상 분석 1건. 화살표는 검토 순서. 실패를 가정해 보기 각자 가능한 이유를 적음 → 가정을 자료와 대조 독립 원천·공백·반례 → 다른 설명과 비교 결론과 확신도 갱신 → 개선 효과 점검 담당자·시점·다음 표본</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#dff673"/></marker></defs>
+<style>text{font:18px sans-serif;fill:#f9f4ff;text-anchor:middle}.title{font-size:20px;font-weight:700}.label{font-size:16px;fill:#e3d7f1}</style>
+<rect width="380" height="446" rx="14" fill="#251e34"/>
+<text class="title" x="190" y="33">판단을 다시 검토하는 순서</text>
+<rect x="31" y="54" width="318" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="190" y="77">실패를 가정해 보기</text>
+<text class="label" x="190" y="99">각자 가능한 이유를 적음</text>
+<path d="M190 114v19" fill="none" stroke="#dff673" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="31" y="138" width="318" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="190" y="161">가정을 자료와 대조</text>
+<text class="label" x="190" y="183">독립 원천·공백·반례</text>
+<path d="M190 198v19" fill="none" stroke="#dff673" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="31" y="222" width="318" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="190" y="245">다른 설명과 비교</text>
+<text class="label" x="190" y="267">결론과 확신도 갱신</text>
+<path d="M190 282v19" fill="none" stroke="#dff673" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="31" y="306" width="318" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="190" y="329">개선 효과 점검</text>
+<text class="label" x="190" y="351">담당자·시점·다음 표본</text>
+<text class="label" x="190" y="394">단위: 가상 분석 1건</text>
+<text class="label" x="190" y="421">화살표는 검토 순서</text>
+</svg>

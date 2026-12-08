@@ -1372,19 +1372,34 @@
       "day": 4,
       "number": 27,
       "title": "사건 종결과 품질 검토",
-      "status": "planned"
+      "status": "published",
+      "slug": "day-04-27-case-closure-quality",
+      "short_title": "사건 종결과 기록 품질",
+      "description": "넷째 날 27강. 원천 기록과 조치 결과를 연결하고 분류·귀속·시간 지표를 검토합니다.",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "d4-10b",
+      "day": 4,
+      "number": 28,
+      "title": "분석 비평과 동료 검토",
+      "status": "published",
+      "short_title": "분석 비평과 동료 검토",
+      "slug": "day-04-28-peer-review-and-feedback",
+      "description": "넷째 날 28강. 사전 부검·자기 비평·팀 A/B로 판단을 다시 보고 검토 결과를 다음 조사에 반영합니다.",
+      "updated": "2026-12-08"
     },
     {
       "id": "d4-11",
       "day": 4,
-      "number": 28,
+      "number": 29,
       "title": "넷째 날 종합 복습",
       "status": "planned"
     },
     {
       "id": "d4-12",
       "day": 4,
-      "number": 29,
+      "number": 30,
       "title": "조사 정보 수집과 기록 실습",
       "status": "planned"
     },
@@ -1637,6 +1652,7 @@
         "d4-09c",
         "d4-09d",
         "d4-10",
+        "d4-10b",
         "d4-11",
         "d4-12"
       ]
@@ -1671,6 +1687,6 @@
       ]
     }
   ],
-  "next_lesson": "d4-10",
+  "next_lesson": "d4-11",
   "planning_note": "4권 인쇄 70~71쪽은 9강 경보 분류 실습, 72~82쪽은 10강 구조화 분석과 가설 생성. 다음은 83쪽부터 경쟁 가설 평가."
 }
