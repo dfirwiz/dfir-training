@@ -6,41 +6,33 @@
   "completed_lesson_ids": [
     74,
     75,
-    76
+    76,
+    77,
+    78
   ],
   "completed_day_lessons": [
     1,
     2,
-    3
+    3,
+    4,
+    5
   ],
-  "completed_printed_through": 22,
-  "next_lesson_id": 77,
-  "next_day_lesson": 4,
-  "next_printed_page": 23,
-  "review": ".learning/reviews/day-five-02-03-20261209.md",
+  "completed_printed_through": 39,
+  "next_lesson_id": 79,
+  "next_day_lesson": 6,
+  "next_printed_page": 40,
+  "review": ".learning/reviews/day-five-04-05-20261209.md",
   "workbook_status": "nine_day5_pdf_workbooks_available_notebooks_5_3_to_5_6_not_supplied",
   "practice_data": "assets/packet-analysis/day05-forensics/network-forensics-lab.zip",
   "last_verified_deployment": {
-    "commit": "290e80cd00d835955fbb7d53f3cfc4a8a4530b7c",
-    "workflow_run_id": 48180670397,
-    "lesson_ids": [
-      75,
-      76
-    ]
-  },
-  "publication_pending": {
+    "commit": "01c4836041e2da8ca953e92b97626bc6fcb6e161",
+    "workflow_run_id": 48190978157,
     "lesson_ids": [
       77,
       78
-    ],
-    "day_lessons": [
-      4,
-      5
-    ],
-    "printed_through": 39,
-    "next_lesson_id": 79,
-    "next_day_lesson": 6,
-    "next_printed_page": 40,
-    "review": ".learning/reviews/day-five-04-05-20261209.md"
-  }
+    ]
+  },
+  "verified_workbook_labs": [
+    "5.1"
+  ]
 }
