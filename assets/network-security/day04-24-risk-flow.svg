@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="446" viewBox="0 0 380 446" role="img" aria-labelledby="title desc">
+<title id="title">업무 위험에 맞춘 대응</title><desc id="desc">가상 사건 1건. 화살표는 판단 흐름. 현재 영향 확인 진행 피해·안전·업무 의존성 → 승인된 역할과 대조 사건 책임자·운영·안전 팀 → 대응과 자료 보존 진행 피해 억제·독립 기록 → 효과와 공백 검토 새 영향에 따라 판단 갱신</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#dff673"/></marker></defs>
+<style>text{font:18px sans-serif;fill:#f9f4ff;text-anchor:middle}.title{font-size:20px;font-weight:700}.label{font-size:16px;fill:#e3d7f1}</style>
+<rect width="380" height="446" rx="14" fill="#251e34"/>
+<text class="title" x="190" y="33">업무 위험에 맞춘 대응</text>
+<rect x="31" y="54" width="318" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="190" y="77">현재 영향 확인</text>
+<text class="label" x="190" y="99">진행 피해·안전·업무 의존성</text>
+<path d="M190 114v19" fill="none" stroke="#dff673" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="31" y="138" width="318" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="190" y="161">승인된 역할과 대조</text>
+<text class="label" x="190" y="183">사건 책임자·운영·안전 팀</text>
+<path d="M190 198v19" fill="none" stroke="#dff673" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="31" y="222" width="318" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="190" y="245">대응과 자료 보존</text>
+<text class="label" x="190" y="267">진행 피해 억제·독립 기록</text>
+<path d="M190 282v19" fill="none" stroke="#dff673" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="31" y="306" width="318" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="190" y="329">효과와 공백 검토</text>
+<text class="label" x="190" y="351">새 영향에 따라 판단 갱신</text>
+<text class="label" x="190" y="394">가상 사건 1건</text>
+<text class="label" x="190" y="421">화살표는 판단 흐름</text>
+</svg>

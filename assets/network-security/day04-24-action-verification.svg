@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="446" viewBox="0 0 380 446" role="img" aria-labelledby="title desc">
+<title id="title">요청에서 효과 확인까지</title><desc id="desc">가상 조치 1건. 화살표는 확인 순서. 업무와 대상 확인 승인된 조치 요청 → 권한 있는 채널로 전달 요청과 응답을 기록 → 대상에서 적용 기록 확인 단말 또는 서비스 원천 → 효과와 잔여 영향 확인 세션·업무·수집 상태</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#dff673"/></marker></defs>
+<style>text{font:18px sans-serif;fill:#f9f4ff;text-anchor:middle}.title{font-size:20px;font-weight:700}.label{font-size:16px;fill:#e3d7f1}</style>
+<rect width="380" height="446" rx="14" fill="#251e34"/>
+<text class="title" x="190" y="33">요청에서 효과 확인까지</text>
+<rect x="31" y="54" width="318" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="190" y="77">업무와 대상 확인</text>
+<text class="label" x="190" y="99">승인된 조치 요청</text>
+<path d="M190 114v19" fill="none" stroke="#dff673" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="31" y="138" width="318" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="190" y="161">권한 있는 채널로 전달</text>
+<text class="label" x="190" y="183">요청과 응답을 기록</text>
+<path d="M190 198v19" fill="none" stroke="#dff673" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="31" y="222" width="318" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="190" y="245">대상에서 적용 기록 확인</text>
+<text class="label" x="190" y="267">단말 또는 서비스 원천</text>
+<path d="M190 282v19" fill="none" stroke="#dff673" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="31" y="306" width="318" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="190" y="329">효과와 잔여 영향 확인</text>
+<text class="label" x="190" y="351">세션·업무·수집 상태</text>
+<text class="label" x="190" y="394">가상 조치 1건</text>
+<text class="label" x="190" y="421">화살표는 확인 순서</text>
+</svg>

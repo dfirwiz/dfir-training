@@ -1328,26 +1328,48 @@
       "day": 4,
       "number": 23,
       "title": "침입 흔적의 발견과 범위 확인",
+      "status": "published",
+      "short_title": "침입 발견과 범위",
+      "slug": "day-04-23-intrusion-discovery",
+      "updated": "2026-12-08",
+      "description": "넷째 날 23강. 침입 흔적을 발견했을 때 시각·자산·계정·서비스를 독립 원천으로 대조합니다."
+    },
+    {
+      "id": "d4-09b",
+      "day": 4,
+      "number": 24,
+      "title": "업무 위험에 따른 침입 대응 결정",
+      "status": "published",
+      "short_title": "업무 위험과 대응 결정",
+      "slug": "day-04-24-intrusion-response-decisions",
+      "description": "넷째 날 24강. 진행 중인 피해와 관측 공백을 평가하고 조치의 적용과 효과를 구별합니다.",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "d4-09c",
+      "day": 4,
+      "number": 25,
+      "title": "기회형·표적형 침입의 대응 범위",
       "status": "planned"
     },
     {
       "id": "d4-10",
       "day": 4,
-      "number": 24,
+      "number": 26,
       "title": "사건 종결과 품질 검토",
       "status": "planned"
     },
     {
       "id": "d4-11",
       "day": 4,
-      "number": 25,
+      "number": 27,
       "title": "넷째 날 종합 복습",
       "status": "planned"
     },
     {
       "id": "d4-12",
       "day": 4,
-      "number": 26,
+      "number": 28,
       "title": "조사 정보 수집과 기록 실습",
       "status": "planned"
     },
@@ -1596,6 +1618,8 @@
         "d4-07c",
         "d4-08",
         "d4-09",
+        "d4-09b",
+        "d4-09c",
         "d4-10",
         "d4-11",
         "d4-12"
@@ -1631,6 +1655,6 @@
       ]
     }
   ],
-  "next_lesson": "d4-09",
+  "next_lesson": "d4-09c",
   "planning_note": "4권 인쇄 70~71쪽은 9강 경보 분류 실습, 72~82쪽은 10강 구조화 분석과 가설 생성. 다음은 83쪽부터 경쟁 가설 평가."
 }
