@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="446" viewBox="0 0 380 446" role="img" aria-labelledby="title desc">
+<title id="title">주 채널 중단 시 연락</title><desc id="desc">단위: 가상 사건 1건. 화살표는 연락 전달 방향. 사건 담당자 등록된 비상 연락 경로 → 보안·운영 역할 확인 대체 연락과 본인 확인 → 필요한 결정 전달 사건 번호·영향·담당자 → 응답과 재확인 시각 기록 승인된 위치에 근거 보존</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#dff673"/></marker></defs>
+<style>text{font:18px sans-serif;fill:#f9f4ff;text-anchor:middle}.title{font-size:20px;font-weight:700}.label{font-size:16px;fill:#e3d7f1}</style>
+<rect width="380" height="446" rx="14" fill="#251e34"/>
+<text class="title" x="190" y="33">주 채널 중단 시 연락</text>
+<rect x="31" y="54" width="318" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="190" y="77">사건 담당자</text>
+<text class="label" x="190" y="99">등록된 비상 연락 경로</text>
+<path d="M190 114v19" fill="none" stroke="#dff673" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="31" y="138" width="318" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="190" y="161">보안·운영 역할 확인</text>
+<text class="label" x="190" y="183">대체 연락과 본인 확인</text>
+<path d="M190 198v19" fill="none" stroke="#dff673" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="31" y="222" width="318" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="190" y="245">필요한 결정 전달</text>
+<text class="label" x="190" y="267">사건 번호·영향·담당자</text>
+<path d="M190 282v19" fill="none" stroke="#dff673" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="31" y="306" width="318" height="58" rx="10" fill="#36294a" stroke="#9277b2"/>
+<text x="190" y="329">응답과 재확인 시각 기록</text>
+<text class="label" x="190" y="351">승인된 위치에 근거 보존</text>
+<text class="label" x="190" y="394">단위: 가상 사건 1건</text>
+<text class="label" x="190" y="421">화살표는 연락 전달 방향</text>
+</svg>

@@ -1350,26 +1350,41 @@
       "day": 4,
       "number": 25,
       "title": "기회형·표적형 침입의 대응 범위",
-      "status": "planned"
+      "status": "published",
+      "slug": "day-04-25-intrusion-response-scope",
+      "short_title": "기회형·표적형 침입 대응",
+      "description": "넷째 날 25강. 가상 단말·인증·서버 기록으로 기회형과 표적형 침입의 조사·조치 범위를 대조합니다.",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "d4-09d",
+      "day": 4,
+      "number": 26,
+      "title": "대응 실수 예방과 비상 연락",
+      "status": "published",
+      "short_title": "대응 실수와 비상 연락",
+      "slug": "day-04-26-response-coordination",
+      "description": "넷째 날 26강. 소급 검색으로 업무 영향을 가늠하고 대역 외 연락과 조치 검증을 계획합니다.",
+      "updated": "2026-12-08"
     },
     {
       "id": "d4-10",
       "day": 4,
-      "number": 26,
+      "number": 27,
       "title": "사건 종결과 품질 검토",
       "status": "planned"
     },
     {
       "id": "d4-11",
       "day": 4,
-      "number": 27,
+      "number": 28,
       "title": "넷째 날 종합 복습",
       "status": "planned"
     },
     {
       "id": "d4-12",
       "day": 4,
-      "number": 28,
+      "number": 29,
       "title": "조사 정보 수집과 기록 실습",
       "status": "planned"
     },
@@ -1620,6 +1635,7 @@
         "d4-09",
         "d4-09b",
         "d4-09c",
+        "d4-09d",
         "d4-10",
         "d4-11",
         "d4-12"
@@ -1655,6 +1671,6 @@
       ]
     }
   ],
-  "next_lesson": "d4-09c",
+  "next_lesson": "d4-10",
   "planning_note": "4권 인쇄 70~71쪽은 9강 경보 분류 실습, 72~82쪽은 10강 구조화 분석과 가설 생성. 다음은 83쪽부터 경쟁 가설 평가."
 }
