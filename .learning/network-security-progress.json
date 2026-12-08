@@ -30,47 +30,43 @@
   "source_scope": {
     "volume": 4,
     "printed_pages": [
-      159,
-      171
+      172,
+      175
     ],
     "pdf_pages": [
-      161,
-      173
+      174,
+      177
     ],
     "actually_read_printed": [
-      159,
-      160,
-      161,
-      162,
-      163,
-      164,
-      165,
-      166,
-      167,
-      168,
-      169,
-      170,
-      171
+      172,
+      173,
+      174,
+      175
     ],
-    "read_ahead_printed": [
-      172
+    "read_ahead_printed": [],
+    "next_volume_read_ahead_printed": [
+      3,
+      4,
+      5,
+      6,
+      7
     ],
-    "workbook_vm_scope": "제4권 인쇄 159~171쪽의 본문을 확인했다. 원본 워크북·위키·VM을 확보하지 못해 가상 기록과 표본으로 종결 판단과 동료 검토를 연습했다."
+    "workbook_vm_scope": "제4권 인쇄 172~175쪽을 열고 범위를 대조했다. 원본 워크북·위키·VM을 확보하지 못해 독립 가상 기록으로 조사·인계를 연습했다."
   },
   "next_scope": {
-    "day": 4,
-    "lesson": 29,
-    "lesson_id": "d4-11",
-    "topic": "넷째 날 종합 복습",
-    "volume": 4,
-    "printed_start": 172,
-    "pdf_start": 174,
+    "day": 5,
+    "lesson": 1,
+    "lesson_id": "d5-01",
+    "topic": "지속 가능한 보안 운영과 개선",
+    "volume": 5,
+    "printed_start": 3,
+    "pdf_start": 5,
     "status": "planned_requires_source_read",
     "batch_lessons": [
-      29,
-      30
+      1,
+      2
     ],
-    "numbering_note": "인쇄 172쪽의 복습 전환부터 확인한다. 마지막 실습 안내와 접근 가능한 워크북을 확인한 뒤 넷째 날 전체의 대응을 점검한다."
+    "numbering_note": "제5권 인쇄 3~5쪽 과정 구성·개요·전환과 6쪽 운영 기대부터 읽는다. 운영 개선 단원이 길면 아직 게시되지 않은 범위를 나눈다."
   },
   "workflow": "User authorized direct website authoring and publication without a chat draft from lesson 3 onward. Preserve detailed explanations, examples, diagrams, tables, immediate review explanations and current primary-source supplements. Do not expose third-party course identifiers in public content. User requested menu reorganization first and sequential authoring from day one on 2026-11-03. Do not continue day-two lesson seven before day-one lessons. Hourly heartbeat automation-2 is active: continue the next two lessons per run, resuming unfinished work and preserving depth.",
   "build": "python scripts/build_network_security.py",
@@ -208,59 +204,41 @@
       25,
       26,
       27,
-      28
+      28,
+      29,
+      30
     ]
   },
   "menu_reorganized": true,
   "completed_lessons_note": "Legacy numeric IDs are day-two original IDs, not display numbers after splits. New subdivisions use string IDs. Use completed_by_day for displayed numbers.",
-  "active_batch": {
-    "lesson_ids": [
-      "d4-11",
-      "d4-12"
-    ],
+  "active_batch": null,
+  "automation_id": "automation-2",
+  "last_publication": {
+    "commit": "94ab14494ce105d0e112b69cd5632004ad00c48c",
     "day": 4,
     "lessons": [
       29,
       30
     ],
-    "status": "publication_pending",
-    "volume": 4,
-    "printed_pages": [
-      172,
-      175
-    ],
-    "pdf_pages": [
-      174,
-      177
-    ]
-  },
-  "automation_id": "automation-2",
-  "last_publication": {
-    "commit": "a268614aa7602bdd41727ae8b36425459977c19a",
-    "day": 4,
-    "lessons": [
-      27,
-      28
-    ],
     "lesson_ids": [
-      "d4-10",
-      "d4-10b"
+      "d4-11",
+      "d4-12"
     ],
     "deployment": "success",
-    "actions_run": 48000403525,
-    "public_files_checked": 134,
+    "actions_run": 48008966434,
+    "public_files_checked": 138,
     "public_content_match": true,
     "new_figures": 2,
     "new_review_questions": 16,
-    "download_files": 0,
-    "html_pages_checked": 128,
-    "previous_bodies_preserved": 124,
-    "new_sections": 10,
-    "new_tables": 5,
-    "browser_visual_qa": "로컬 Chromium 320·390·1440px에서 목차 링크, 도식, 페이지 폭, 표 내부 스크롤을 확인했다.",
-    "synthetic_calculations": "가상의 배정·억제·복구·탐지 경과 및 표본 비율 계산 6개를 재현했다.",
-    "official_sources_checked": "2026-12-08 NIST SP 800-61 Rev. 3, Lockheed Martin Cyber Kill Chain, MITRE ATT&CK v20, VERIS 공식 스키마, Gary Klein과 CIA 분석 기법.",
-    "product_execution": "가상 시간표·표본 비율로 계산했다. 실제 VM·PCAP·서비스 제어나 계정 변경은 실행하지 않았다.",
+    "download_files": 2,
+    "html_pages_checked": 130,
+    "previous_bodies_preserved": 126,
+    "new_sections": 9,
+    "new_tables": 4,
+    "browser_visual_qa": "로컬 Chromium 320·390·1440px에서 목차 링크, 도식, 페이지 폭, 표와 코드 내부 스크롤을 확인했다.",
+    "synthetic_calculations": "가상 CSV 조회 11조건으로 참조·중복·종료 경계·오프셋·자료 오류를 확인했다.",
+    "official_sources_checked": "2026-12-08 FIRST TLP 2.0, NIST SP 800-61 Rev. 3, RFC 5737, RFC 6761.",
+    "product_execution": "가상 CSV의 로컬 확인만 실행했다. 실제 VM·PCAP·제품·서비스는 사용하지 않았다.",
     "execution_environment": "local"
   },
   "completed_lesson_ids_day1": [
@@ -672,6 +650,22 @@
     "d4-09c",
     "d4-09d",
     "d4-10",
-    "d4-10b"
-  ]
+    "d4-10b",
+    "d4-11",
+    "d4-12"
+  ],
+  "day4_final_coverage_audit": {
+    "volume": 4,
+    "printed_pages": [
+      1,
+      175
+    ],
+    "pdf_pages": [
+      3,
+      177
+    ],
+    "lessons": 30,
+    "result": "본문 범위의 공백을 확인하지 못했다. 원본 워크북·위키·VM 및 채점 결과는 접근하지 못했다.",
+    "review": ".learning/reviews/blue-team-day04-batch15-20261208.md"
+  }
 }
