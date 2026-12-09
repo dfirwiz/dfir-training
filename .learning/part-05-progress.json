@@ -68,7 +68,7 @@
     102
   ],
   "editorial_revision": {
-    "status": "in_progress",
+    "status": "first_pass_completed",
     "target_day_lessons": [
       4,
       5,
@@ -85,34 +85,40 @@
       16
     ],
     "published_day_lessons": [
+      4,
+      5,
+      6,
+      7,
+      8,
       9,
+      10,
+      11,
+      12,
+      13,
       14,
       15,
       16
     ],
-    "publication_pending": {
+    "publication_pending": null,
+    "last_verified_deployment": {
+      "commit": "94c8e3ad40609af66bef2536dd17f809fbfa3f57",
+      "workflow_run_id": 48310258706,
       "day_lessons": [
         4,
         5,
         6,
         7,
         8,
+        9,
         10,
         11,
         12,
-        13
-      ],
-      "review": ".learning/reviews/day-five-detailed-revision-20261209.md"
-    },
-    "last_verified_deployment": {
-      "commit": "4936cbf17f59498c843d3aed811a91bd873809f2",
-      "workflow_run_id": 48308383816,
-      "day_lessons": [
-        9,
+        13,
         14,
         15,
         16
       ]
-    }
+    },
+    "review": ".learning/reviews/day-five-detailed-revision-20261209.md"
   }
 }
