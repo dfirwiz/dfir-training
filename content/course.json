@@ -1342,6 +1342,22 @@
       "title": "플로우와 단말 로그로 피해 범위 좁히기",
       "description": "사용자 신고에서 출발해 합성 플로우로 후보를 좁히고 Windows 로그와 파일 증거를 대조합니다.",
       "minutes": 100
+    },
+    {
+      "id": 89,
+      "day": 5,
+      "day_lesson": 16,
+      "slug": "89-network-investigation-without-alerts",
+      "title": "경보 없는 대규모 트래픽에서 사고 조사하기",
+      "description": "큰 외부 송신을 출발점으로 웹·DNS·내부 인증과 단말 로그를 연계하고 확인된 노출 범위를 판단합니다.",
+      "printed_pages": [
+        101,
+        101
+      ],
+      "minutes": 115,
+      "status": "published",
+      "updated": "2026-12-09",
+      "editorial_status": "detailed_revision"
     }
   ]
 }

@@ -62,5 +62,21 @@
     "5.7",
     "5.8"
   ],
-  "partially_covered_printed_page": 101
+  "partially_covered_printed_page": 101,
+  "publication_pending": {
+    "lesson_ids": [
+      89
+    ],
+    "day_lessons": [
+      16
+    ],
+    "printed_through": 101,
+    "next_lesson_id": null,
+    "next_day_lesson": null,
+    "next_printed_page": null,
+    "review": ".learning/reviews/day-five-16-and-final-20261209.md",
+    "workbook_labs": [
+      "5.9"
+    ]
+  }
 }
