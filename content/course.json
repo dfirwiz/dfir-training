@@ -1182,6 +1182,38 @@
       "updated": "2026-12-09",
       "minutes": 110,
       "editorial_status": "detailed_revision"
+    },
+    {
+      "id": 79,
+      "slug": "79-data-driven-packet-analysis",
+      "title": "데이터 기반 패킷 분석과 필드 빈도",
+      "description": "페이로드 접두부, TCP 시퀀스, 포트, IPv4 ID와 체크섬의 빈도를 읽고 원본 패킷에서 반례를 확인합니다.",
+      "day": 5,
+      "day_lesson": 6,
+      "printed_pages": [
+        40,
+        51
+      ],
+      "status": "published",
+      "updated": "2026-12-09",
+      "minutes": 105,
+      "editorial_status": "detailed_revision"
+    },
+    {
+      "id": 80,
+      "slug": "80-syn-time-windows-and-dns-clustering",
+      "title": "SYN 시간 창과 DNS 질의 군집 분석",
+      "description": "SYN 관측값을 초·분·시간별로 검산하고 주기성과 DNS 군집에서 후속 조사 후보를 고릅니다.",
+      "day": 5,
+      "day_lesson": 7,
+      "printed_pages": [
+        52,
+        56
+      ],
+      "status": "published",
+      "updated": "2026-12-09",
+      "minutes": 115,
+      "editorial_status": "detailed_revision"
     }
   ]
 }
