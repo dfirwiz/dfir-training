@@ -84,15 +84,35 @@
       15,
       16
     ],
-    "published_day_lessons": [],
+    "published_day_lessons": [
+      9,
+      14,
+      15,
+      16
+    ],
     "publication_pending": {
+      "day_lessons": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": ".learning/reviews/day-five-detailed-revision-20261209.md"
+    },
+    "last_verified_deployment": {
+      "commit": "4936cbf17f59498c843d3aed811a91bd873809f2",
+      "workflow_run_id": 48308383816,
       "day_lessons": [
         9,
         14,
         15,
         16
-      ],
-      "review": ".learning/reviews/day-five-detailed-revision-20261209.md"
+      ]
     }
   }
 }
