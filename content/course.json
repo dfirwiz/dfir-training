@@ -1310,6 +1310,38 @@
         100
       ],
       "minutes": 100
+    },
+    {
+      "day": 5,
+      "status": "published",
+      "updated": "2026-12-09",
+      "editorial_status": "detailed_revision",
+      "printed_pages": [
+        101,
+        101
+      ],
+      "id": 87,
+      "day_lesson": 14,
+      "slug": "87-mail-alert-to-incident-timeline",
+      "title": "메일 경보에서 사고 시간표 만들기",
+      "description": "메일·DNS·프록시·단말 기록을 대조해 다운로드, 실행, 접근, 전송의 확인 범위를 판단합니다.",
+      "minutes": 100
+    },
+    {
+      "day": 5,
+      "status": "published",
+      "updated": "2026-12-09",
+      "editorial_status": "detailed_revision",
+      "printed_pages": [
+        101,
+        101
+      ],
+      "id": 88,
+      "day_lesson": 15,
+      "slug": "88-flow-and-endpoint-impact-scope",
+      "title": "플로우와 단말 로그로 피해 범위 좁히기",
+      "description": "사용자 신고에서 출발해 합성 플로우로 후보를 좁히고 Windows 로그와 파일 증거를 대조합니다.",
+      "minutes": 100
     }
   ]
 }
