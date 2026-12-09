@@ -43,5 +43,55 @@
   "verified_workbook_labs": [
     "5.1",
     "5.2"
-  ]
+  ],
+  "active_lesson": {
+    "status": "source_review_and_build_pending",
+    "draft_date": "2026-12-09",
+    "lesson_ids": [
+      83,
+      84
+    ],
+    "day_lessons": [
+      10,
+      11
+    ],
+    "review": ".learning/reviews/day-five-10-11-draft-20261209.md",
+    "lessons": [
+      {
+        "id": 83,
+        "day": 5,
+        "day_lesson": 10,
+        "slug": "83-features-labels-and-vectorization",
+        "title": "특성·라벨과 벡터화로 이해하는 지도학습",
+        "description": "TCP 옵션을 멀티핫으로 바꾸고 합성 운영 메모에서 단어 분류가 문맥을 놓치는 경우를 검산합니다.",
+        "printed_pages": [
+          78,
+          87
+        ],
+        "minutes": 110,
+        "workbook": "5.3",
+        "draft": ".learning/drafts/day-five/83-features-labels-and-vectorization.html"
+      },
+      {
+        "id": 84,
+        "day": 5,
+        "day_lesson": 11,
+        "slug": "84-ipv4-classification-and-feature-selection",
+        "title": "IPv4 이진 분류와 특징 선택",
+        "description": "합성 이더넷 헤더의 타입과 VLAN을 읽고 장비 상관관계가 바뀌는 검증 자료에서 분류 기준을 비교합니다.",
+        "printed_pages": [
+          88,
+          92
+        ],
+        "minutes": 105,
+        "workbook": "5.4",
+        "draft": ".learning/drafts/day-five/84-ipv4-classification-and-feature-selection.html"
+      }
+    ],
+    "resume": [
+      "Visually verify printed pages 78–92 and both scanned workbook guides. Recheck whether authorized separate notebooks are available.",
+      "Promote the preserved source manuscripts to content/notes only after source coverage review, run the standard builder, and update Day 5 catalogue and navigation.",
+      "Verify GitHub Pages and live HTTPS before advancing completed lessons and printed pages. If verified, next printed page is 93."
+    ]
+  }
 }
