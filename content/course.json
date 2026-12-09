@@ -1278,6 +1278,38 @@
       "status": "published",
       "updated": "2026-12-09",
       "editorial_status": "detailed_revision"
+    },
+    {
+      "day": 5,
+      "status": "published",
+      "updated": "2026-12-09",
+      "editorial_status": "detailed_revision",
+      "id": 85,
+      "day_lesson": 12,
+      "slug": "85-multiclass-protocol-and-unknown-labels",
+      "title": "다중 클래스 프로토콜 분류와 미지 라벨",
+      "description": "합성 IPv4 헤더로 다른 센서에서도 분류 근거가 유지되는지 확인하고 학습 목록 밖의 관측을 기록합니다.",
+      "printed_pages": [
+        93,
+        95
+      ],
+      "minutes": 90
+    },
+    {
+      "day": 5,
+      "status": "published",
+      "updated": "2026-12-09",
+      "editorial_status": "detailed_revision",
+      "id": 86,
+      "day_lesson": 13,
+      "slug": "86-protocol-anomalies-and-reconstruction",
+      "title": "재구성 오차로 찾는 프로토콜 이상 징후",
+      "description": "합성 연결 특징으로 정상 변화, 미지 유형, 중복 적합을 구분하고 재구성 오차의 한계를 검산합니다.",
+      "printed_pages": [
+        96,
+        100
+      ],
+      "minutes": 100
     }
   ]
 }

@@ -1,0 +1,59 @@
+<p class="lead">두 관제 센서에서 IPv4의 다음 프로토콜을 세 가지로 분류합니다. 훈련 표에서는 프로토콜 번호를 읽어도, 서비스 등급만 봐도 모두 맞습니다. 두 센서의 등급 정책을 바꿔 어느 근거가 남는지 확인하고, 학습 목록 밖의 번호를 만났을 때 결과를 어떻게 기록할지 결정합니다.</p>
+
+<section id="label-scope"><h2>1. 여러 후보 중 무엇을 맞히는지 정합니다</h2>
+<p>지난 강의에서는 이더넷에 표시된 IPv4와 기타를 나눴습니다. 이번엔 IPv4 헤더가 있다고 확인한 뒤, 그 안에 선언된 다음 프로토콜을 ICMP(1), TCP(6), UDP(17) 중 하나로 고릅니다. 라벨은 행마다 정답으로 부여한 범주이며, 세 값에는 크기 순서가 없습니다. 17이 6보다 더 강한 신호라는 뜻도 없습니다. 질문의 범위를 이렇게 정하면 헤더 표준에 따라 직접 라벨을 얻을 수 있고 분류 모델의 결과도 검산할 수 있습니다.</p>
+<p>한 행에 정답 하나를 기대하는 다중 클래스 문제에서 신경망은 흔히 클래스별 점수를 내고, softmax로 점수의 합을 1로 바꿉니다. 이진 분류에서는 두 점수에 softmax를 적용하거나 한 점수에 sigmoid를 적용할 수 있습니다. 여러 태그를 동시에 붙이는 문제에서는 별도 설계가 필요합니다. 예컨대 “UDP”, “승인된 리졸버”, “응답 확인”은 한 행에 함께 참일 수 있습니다. 태그 셋을 단일 softmax의 배타적 후보로 두면 데이터의 뜻이 달라집니다.</p>
+<p>관제 담당자가 서류함의 라벨을 복사하는 상황을 떠올려 보세요. 라벨 글자는 직접 읽을 수 있지만 파란 파일철은 한 사무실에서만 회계 자료를 뜻할 수 있습니다. 패킷에서는 표준이 지정한 프로토콜 번호가 라벨 글자처럼 작동합니다. 이 비유의 범위는 헤더에 명시된 값까지입니다. 전송 계층 안의 애플리케이션, 서비스를 사용한 사람, 정책 위반 여부에는 해당 값을 보강할 증거가 필요합니다.</p>
+</section>
+
+<section id="ipv4-bits"><h2>2. IPv4의 20바이트를 160개 비트로 바꿔 봅니다</h2>
+<p>아래의 오프셋은 IPv4 헤더 시작점부터 0으로 셉니다. 첫 바이트의 상위 4비트는 버전이고, 하위 4비트인 IHL은 헤더 길이를 4바이트 단위로 나타냅니다. IHL이 5이면 기본 길이 20바이트입니다. 오프셋 9의 <code>Protocol</code>은 IPv4 페이로드의 해석에 쓰는 1바이트입니다. 패킷 캡처에서는 링크 유형과 VLAN·터널 존재를 확인해 우선 해당 IPv4 헤더의 시작점을 찾습니다. 짧게 잘린 헤더에서는 읽을 수 없는 값과 실제로 0인 값을 분리해 남깁니다.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="IPv4 기본 헤더의 오프셋과 비트 범위"><table>
+<thead><tr><th scope="col">오프셋</th><th scope="col">비트 위치</th><th scope="col">실습에서의 역할</th></tr></thead>
+<tbody>
+<tr><th scope="row">0</th><td>0–7</td><td><code>0x45</code>로 버전 4와 IHL 5를 표시합니다.</td></tr>
+<tr><th scope="row">1</th><td>8–15</td><td>상위 6비트는 DSCP이고 하위 2비트는 ECN입니다. 예제의 ECN은 0입니다.</td></tr>
+<tr><th scope="row">9</th><td>72–79</td><td><code>0x06</code>은 <code>00000110</code>이며 이 예제의 TCP 라벨에 해당합니다.</td></tr>
+<tr><th scope="row">0–19</th><td>0–159</td><td>행당 160개 특징을 만들 수 있습니다. 옵션이 있다면 이 범위 바깥에도 IPv4 헤더가 이어집니다.</td></tr>
+</tbody></table></div>
+<p><code>np.unpackbits</code>에서 <code>axis=1</code>로 지정하면 각 헤더가 별도의 행으로 남습니다. <code>bitorder="big"</code>이면 바이트마다 높은 비트부터 펼칩니다. 데이터가 12행이면 입력 모양은 <code>(12, 20)</code>, 출력 모양은 <code>(12, 160)</code>입니다. Python 슬라이스 <code>72:80</code>은 80을 제외하므로 번호 바이트의 8비트가 정확히 들어옵니다. 바이트를 그대로 20열로 두는 방법과 비트를 160열로 펼치는 방법은 표현이 다릅니다. 정확한 필드 정의나 관측 절차는 어느 쪽이든 먼저 확인해야 합니다.</p>
+<p>실제 캡처에서는 IPv4 길이와 데이터 확보 범위를 먼저 검사합니다. 단편화된 IPv4 데이터그램에서도 이 필드에 프로토콜 번호가 있을 수 있지만, 첫 조각이 아닌 곳에서 TCP나 UDP 포트를 같은 위치로 읽어서는 안 됩니다. IPv6 기본 헤더에는 <code>Next Header</code>가 있습니다. 확장 헤더를 거치는 경우 선언된 다음 헤더를 차례로 따라가야 하므로 IPv4의 바이트 9 규칙을 적용할 수 없습니다.</p>
+</section>
+
+<section id="multiclass-lab"><h2>3. 공개 실습 · 두 센서에서 3×3 혼동행렬을 비교합니다</h2>
+<p>각 클래스별 4행을 만들었습니다. 센서 A의 DSCP 값은 ICMP·TCP·UDP 순서로 8·16·24입니다. B에선 16·24·8입니다. 실제 규격이 이 값을 프로토콜별로 지정한다는 뜻이 아니라, 운영 정책에 따라 헤더 값의 상관관계가 바뀌는 상황을 단순화한 것입니다. 프로그램의 배열은 관련 바이트만 채운 요약 행이며 네트워크에서 송수신할 패킷 파일을 만들지 않습니다.</p>
+<p><a href="../assets/packet-analysis/day05-forensics/protocol-ml-lab.py" download>합성 실습 Python 파일</a>을 내려받습니다. NumPy와 scikit-learn을 설치한 Python 환경에서 다음 명령을 실행하세요.</p>
+<pre><code>python protocol-ml-lab.py classification</code></pre>
+<p>함수 <code>classification()</code>은 같은 구조의 결정 트리 두 개를 학습합니다. 하나는 DSCP만 보고, 하나는 <code>Protocol</code>의 8비트만 봅니다. 결정 트리는 한 특징의 값에 따라 표본을 나누는 규칙을 학습합니다. A에서만 학습한 뒤 B의 행을 각 트리에 넣습니다. 분류별 표본 수와 입력 순서를 고정했으므로 결과가 달라지면 입력 특징의 차이부터 살펴볼 수 있습니다.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="특징별 다중 클래스 판별 결과"><table>
+<thead><tr><th scope="col">사용한 특징</th><th scope="col">A 훈련 정확도</th><th scope="col">B 평가 정확도</th><th scope="col">B 혼동행렬</th></tr></thead>
+<tbody>
+<tr><th scope="row">DSCP</th><td>12/12</td><td>0/12</td><td><code>[[0,4,0],[0,0,4],[4,0,0]]</code></td></tr>
+<tr><th scope="row">Protocol 비트</th><td>12/12</td><td>12/12</td><td><code>[[4,0,0],[0,4,0],[0,0,4]]</code></td></tr>
+</tbody></table></div>
+<p>행은 실제 범주, 열은 예측 범주이고 둘 다 1·6·17 순서입니다. DSCP 행렬에서 두 번째 실제 TCP 행의 마지막 열 4는 TCP 네 건이 모두 UDP로 이동했음을 뜻합니다. B 센서의 TCP DSCP는 24였고 A에서 24를 본 트리가 UDP로 학습했기 때문입니다. 이 행의 TCP 재현율은 <code>0 / 4 = 0</code>입니다. B에서 클래스 수가 같아 전체 정확도와 클래스별 재현율을 같은 비중으로 평균한 값이 일치합니다. 운영 자료에 TCP가 압도적으로 많다면 숫자가 달라질 수 있어 두 지표와 각 행의 표본 수를 함께 봅니다.</p>
+<p>이제 47을 담은 행을 8비트 트리에 넣습니다. <code>classes_</code>는 <code>[1, 6, 17]</code>을 유지하고, 이 실행에서 트리는 6을 골라 점수 1.00을 냅니다. 결정 트리의 <code>predict_proba</code>는 해당 잎에 들어간 훈련 표본의 클래스 비율을 반환합니다. 잎에 있던 훈련 행이 모두 TCP였다는 뜻이며, 새 행이 실제 TCP일 확률이 100%라고 해석할 근거는 없습니다. IANA 표에서 47은 GRE로 등록돼 있습니다. 이 실습에서의 “미지”는 등록 여부가 아니라 모델의 학습 범위에 관한 말입니다.</p>
+<p>조건을 바꿔 보세요. B의 DSCP 매핑을 <code>(8, 24, 16)</code>으로 바꾸면 ICMP 네 건은 맞고 나머지 여덟 건은 뒤바뀝니다. DSCP의 예상 정확도는 4/12이고, 정확도와 행렬을 고정한 프로그램의 검산식도 함께 바꿔야 합니다. 기준선으로 프로토콜 필드를 직접 읽으면 47을 그대로 보존하고 정책에 없는 범주로 검토를 시작할 수 있습니다. 정답을 정의한 필드를 입력에 넣어 얻은 100%는 헤더 해석의 교차 검산이며, 애플리케이션이나 보안 이벤트 예측 성능을 측정할 때 해당 목표를 사실상 드러내는 필드는 라벨 누출이 될 수 있습니다.</p>
+</section>
+
+<section id="flow-evidence"><h2>4. 프로토콜 번호만으로 답할 수 없는 질문을 플로우로 바꿉니다</h2>
+<p>같은 UDP 흐름이라도 운영 질문은 “평소보다 응답 없이 끝나는 세션이 늘었나?”일 수 있습니다. Zeek의 <code>conn.log</code>에서 방향별 바이트와 횟수, 지속 시간, 상태 등을 사용해 1분 창을 비교할 수 있습니다. <code>orig_bytes</code>와 <code>resp_bytes</code>는 방향별 페이로드 바이트입니다. <code>orig_ip_bytes</code>와 <code>resp_ip_bytes</code>에는 IP 계층에서 센 값이 들어가므로 두 계열을 섞으면 비율의 뜻이 달라집니다. Zeek는 UDP와 ICMP에서도 흐름 의미의 연결을 추적하며, ICMP의 포트 필드는 메시지 타입과 코드라는 해석을 앞에 둬야 합니다.</p>
+<p>합성 창 <code>[12:00:00, 12:01:00)</code>에 시작한 세 흐름의 <code>(orig_bytes, resp_bytes)</code>가 (200, 400), (100, 300), (100, 결측)이라면 응답을 보고한 두 행에서만 방향별 바이트 비율을 계산할 수 있습니다. 합계 비율은 <code>(400 + 300) / (200 + 100) = 7/3</code>입니다. 측정값이 있는 행의 비중은 2/3입니다. 결측을 0으로 바꾸고 세 행을 섞으면 700/400 = 1.75가 되어, 관측하지 못한 응답을 길이 0의 실제 응답과 섞게 됩니다.</p>
+<p>흐름 시작 시각을 기준으로 집계하면 창 간 중복을 피할 수 있지만 장기 연결의 모든 바이트를 시작 창에 귀속할 수 있습니다. 분 단위 사용량과 같은 질문이라면 수집기의 내보내기 주기나 별도의 누적 카운터를 확인하고 집계 정의를 문서로 남깁니다. 센서가 단방향만 보면 응답 부재의 원인은 캡처 위치일 수 있습니다. 연결 상태, 누락 바이트, 시간 오차를 살피고 방화벽·서비스 로그에서 같은 관측을 확인합니다.</p>
+</section>
+
+<section id="unknown-review"><h2>5. 미확인 상태를 세 가지로 기록합니다</h2>
+<p>관제 큐에서 <strong>모델 목록 밖</strong>은 번호를 읽었는데 모델의 라벨 집합에 없는 경우입니다. <strong>측정 불충분</strong>은 입력이 잘렸거나 센서에서 방향 정보가 빠져 모델에 줄 만한 근거가 부족한 경우입니다. <strong>행동 검토</strong>는 헤더는 일반적인데 운영 기준과 다른 패턴을 보이는 경우입니다. 서로 다른 대응이 필요하므로 한 필드에 모두 담아 두면 분석자가 다음 조치를 정하기 어렵습니다.</p>
+<p>이미 라벨이 붙은 서비스 예를 구분한다면 지도학습을 고려할 수 있습니다. 모르는 유형을 좁히고 싶다면 고립 정도, 거리, 이웃 관계 또는 재구성 오차를 쓰는 이상치 점수가 후보가 됩니다. Stochastic Outlier Selection은 주변 관계를 이용해 이상치를 찾는 접근의 예입니다. 어떤 방법도 모든 운영망에서 일정한 학습 기간을 요구하거나 미지 트래픽을 항상 가려내는 것은 아닙니다. 기준에 대표성 있는 근무 시간, 점검 시간, 요일과 장비 종류가 들어갔는지 먼저 확인합니다.</p>
+<p>장비·사이트·수집 시점이 겹치지 않게 평가 표를 나누고, 모델에 없던 서비스를 평가에 별도로 남깁니다. 낮은 점수를 보류하는 기준은 검토량을 줄이는 데 도움이 됩니다. 47번 예처럼 높은 점수로 잘못 고를 수 있으므로 확실한 필드는 규칙으로 확인하고, 장비 변경과 입력 품질을 기록하며, 새 유형에 대한 보류 성능도 따로 측정합니다.</p>
+</section>
+
+<section id="review"><h2>6. 복습 · 모델이 배운 근거를 설명합니다</h2>
+<h3>1. IPv4의 두 번째 바이트가 바뀌면 선언된 프로토콜도 바뀌나요?</h3>
+<p>두 번째 바이트는 DSCP와 ECN에 쓰입니다. 다음 프로토콜은 IPv4 헤더 시작에서 오프셋 9로 확인하며, 링크 계층부터의 위치는 캡처 형식에 따라 달라질 수 있습니다.</p>
+<h3>2. 세 범주의 점수 중 하나가 1이면 새 유형도 구별하나요?</h3>
+<p>트리는 훈련 때 정해진 후보와 해당 잎의 분포를 사용합니다. 수치와 함께 라벨 집합, 파서 결과, 보류 규칙을 조사 기록에 남깁니다.</p>
+<h3>3. 업그레이드 뒤 센서가 보고한 응답 바이트가 갑자기 줄었다면?</h3>
+<p>우선 센서 배치, 로그 필드 정의, 수집 누락, 배포 시간의 변경을 확인합니다. 연결별 행을 보존하고 전체·유효 행 수와 트래픽 종류별 변화를 비교한 뒤 서비스 측 관측으로 가설을 검증합니다.</p>
+<p class="update">공식 자료 확인 · 2026-12-09. <a href="https://www.rfc-editor.org/rfc/rfc791.html">RFC 791 IPv4 헤더</a>, <a href="https://www.rfc-editor.org/rfc/rfc2474.html">RFC 2474 DS 필드</a>, <a href="https://www.rfc-editor.org/rfc/rfc3168.html">RFC 3168 ECN</a>, <a href="https://www.rfc-editor.org/rfc/rfc8200.html">RFC 8200 IPv6와 확장 헤더</a>, <a href="https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml">IANA Protocol Numbers</a>, <a href="https://numpy.org/doc/stable/reference/generated/numpy.unpackbits.html">NumPy unpackbits</a>, <a href="https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html">scikit-learn 결정 트리</a>, <a href="https://docs.zeek.org/en/current/scripts/base/protocols/conn/main.zeek.html">Zeek Conn::Info</a>, <a href="https://pure.uvt.nl/ws/portalfiles/portal/1517370/Janssens_outlier_11-06-2013.pdf">Tilburg University 이상치 연구</a>.</p>
+</section>

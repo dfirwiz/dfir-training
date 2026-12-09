@@ -49,5 +49,24 @@
     "5.2",
     "5.3",
     "5.4"
-  ]
+  ],
+  "publication_pending": {
+    "lesson_ids": [
+      85,
+      86
+    ],
+    "day_lessons": [
+      12,
+      13
+    ],
+    "printed_through": 100,
+    "next_lesson_id": 87,
+    "next_day_lesson": 14,
+    "next_printed_page": 101,
+    "review": ".learning/reviews/day-five-12-13-20261209.md",
+    "workbook_labs": [
+      "5.5",
+      "5.6"
+    ]
+  }
 }
