@@ -1,7 +1,7 @@
 {
   "title": "네트워크 트래픽 분석과 위협 탐지",
   "part": "기초 네트워크 분석",
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "lessons": [
     {
       "id": 1,
@@ -1282,13 +1282,13 @@
     {
       "day": 5,
       "status": "published",
-      "updated": "2026-12-09",
+      "updated": "2026-12-10",
       "editorial_status": "detailed_revision",
       "id": 85,
       "day_lesson": 12,
       "slug": "85-multiclass-protocol-and-unknown-labels",
       "title": "다중 클래스 프로토콜 분류와 미지 라벨",
-      "description": "합성 IPv4 헤더로 다른 센서에서도 분류 근거가 유지되는지 확인하고 학습 목록 밖의 관측을 기록합니다.",
+      "description": "센서 정책을 바꿔 분류를 다시 실행하고, 원본 헤더와 혼동행렬에서 오분류 행을 추적합니다.",
       "printed_pages": [
         93,
         95
@@ -1298,13 +1298,13 @@
     {
       "day": 5,
       "status": "published",
-      "updated": "2026-12-09",
+      "updated": "2026-12-10",
       "editorial_status": "detailed_revision",
       "id": 86,
       "day_lesson": 13,
       "slug": "86-protocol-anomalies-and-reconstruction",
       "title": "재구성 오차로 찾는 프로토콜 이상 징후",
-      "description": "합성 연결 특징으로 정상 변화, 미지 유형, 중복 적합을 구분하고 재구성 오차의 한계를 검산합니다.",
+      "description": "임계값과 범위 검사를 바꿔 재실행하고, 별도 평가 자료에서 정상 변화와 미지 누락을 구분합니다.",
       "printed_pages": [
         96,
         100
@@ -1314,7 +1314,7 @@
     {
       "day": 5,
       "status": "published",
-      "updated": "2026-12-09",
+      "updated": "2026-12-10",
       "editorial_status": "detailed_revision",
       "printed_pages": [
         101,
@@ -1324,13 +1324,13 @@
       "day_lesson": 14,
       "slug": "87-mail-alert-to-incident-timeline",
       "title": "메일 경보에서 사고 시간표 만들기",
-      "description": "메일·DNS·프록시·단말 기록을 대조해 다운로드, 실행, 접근, 전송의 확인 범위를 판단합니다.",
+      "description": "메일·프록시·단말·파일 서버의 별도 증거를 대조해 시각을 보정하고 사고 시간표를 갱신합니다.",
       "minutes": 100
     },
     {
       "day": 5,
       "status": "published",
-      "updated": "2026-12-09",
+      "updated": "2026-12-10",
       "editorial_status": "detailed_revision",
       "printed_pages": [
         101,
@@ -1340,7 +1340,7 @@
       "day_lesson": 15,
       "slug": "88-flow-and-endpoint-impact-scope",
       "title": "플로우와 단말 로그로 피해 범위 좁히기",
-      "description": "사용자 신고에서 출발해 합성 플로우로 후보를 좁히고 Windows 로그와 파일 증거를 대조합니다.",
+      "description": "센서별 플로우, Windows 세션, 파일 버전을 직접 대조해 신고 단말의 확인된 피해 범위를 좁힙니다.",
       "minutes": 100
     },
     {
@@ -1349,14 +1349,14 @@
       "day_lesson": 16,
       "slug": "89-network-investigation-without-alerts",
       "title": "경보 없는 대규모 트래픽에서 사고 조사하기",
-      "description": "큰 외부 송신을 출발점으로 웹·DNS·내부 인증과 단말 로그를 연계하고 확인된 노출 범위를 판단합니다.",
+      "description": "경보 없는 트래픽에서 흐름의 분모를 검산하고, 인증과 소켓 증거의 유무에 따라 조사 보고서를 갱신합니다.",
       "printed_pages": [
         101,
         101
       ],
       "minutes": 115,
       "status": "published",
-      "updated": "2026-12-09",
+      "updated": "2026-12-10",
       "editorial_status": "detailed_revision"
     }
   ]

@@ -119,6 +119,17 @@
         16
       ]
     },
-    "review": ".learning/reviews/day-five-detailed-revision-20261209.md"
+    "review": ".learning/reviews/day-five-detailed-revision-20261209.md",
+    "second_pass": {
+      "status": "publication_pending",
+      "day_lessons": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "review": ".learning/reviews/day-five-12-16-second-revision-20261210.md"
+    }
   }
 }
