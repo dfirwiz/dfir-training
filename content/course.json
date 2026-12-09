@@ -1246,6 +1246,38 @@
       "updated": "2026-12-09",
       "minutes": 105,
       "editorial_status": "detailed_revision"
+    },
+    {
+      "id": 83,
+      "day": 5,
+      "day_lesson": 10,
+      "slug": "83-features-labels-and-vectorization",
+      "title": "특성·라벨과 벡터화로 이해하는 지도학습",
+      "description": "TCP 옵션을 멀티핫으로 바꾸고 합성 운영 메모에서 단어 분류가 문맥을 놓치는 경우를 검산합니다.",
+      "printed_pages": [
+        78,
+        87
+      ],
+      "minutes": 110,
+      "status": "published",
+      "updated": "2026-12-09",
+      "editorial_status": "detailed_revision"
+    },
+    {
+      "id": 84,
+      "day": 5,
+      "day_lesson": 11,
+      "slug": "84-ipv4-classification-and-feature-selection",
+      "title": "IPv4 이진 분류와 특징 선택",
+      "description": "합성 이더넷 헤더의 타입과 VLAN을 읽고 장비 상관관계가 바뀌는 검증 자료에서 분류 기준을 비교합니다.",
+      "printed_pages": [
+        88,
+        92
+      ],
+      "minutes": 105,
+      "status": "published",
+      "updated": "2026-12-09",
+      "editorial_status": "detailed_revision"
     }
   ]
 }
