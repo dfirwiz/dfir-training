@@ -39,5 +39,20 @@
   "verified_workbook_labs": [
     "5.1",
     "5.2"
-  ]
+  ],
+  "publication_pending": {
+    "lesson_ids": [
+      81,
+      82
+    ],
+    "day_lessons": [
+      8,
+      9
+    ],
+    "printed_through": 77,
+    "next_lesson_id": 83,
+    "next_day_lesson": 10,
+    "next_printed_page": 78,
+    "review": ".learning/reviews/day-five-08-09-20261209.md"
+  }
 }

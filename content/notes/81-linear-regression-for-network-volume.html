@@ -1,0 +1,79 @@
+<p class="lead">시간마다 기록한 경계 센서의 트래픽이 늘고 있습니다. 다음 시간에는 어느 정도가 예상되며, 실제 값이 그보다 얼마나 높을까요? 관측량을 직선으로 표현하고 값을 손으로 검산하면서, 머신러닝에서 무엇을 학습하는지 알아봅니다.</p>
+
+<section id="question-and-model"><h2>1. 트래픽 용량과 이상 징후에 서로 다른 질문을 던집니다</h2>
+<p>지난 7강에서는 같은 SYN 행을 여러 시간 창으로 세어 반복을 드러냈습니다. 이번에는 시간별 볼륨 자체를 숫자로 예측합니다. 예를 들어 네트워크 운영팀은 “백업 링크의 한 시간 총량이 시간 경과에 따라 얼마나 늘고 있나?”라고 묻습니다. 방어팀은 “현재 한 시간의 전송량이 해당 자산군의 예상치에서 얼마나 벗어났는가?”라고 묻습니다. 첫 질문은 대역폭과 용량을 계획하는 출발점이 되고, 둘째 질문은 로그 조사 순서를 정하는 데 도움을 줍니다.</p>
+<p>택배 창고에서 하루에 지나가는 상자 수를 세면 요즘 입고량이 늘고 있는지 가늠할 수 있습니다. 상자 수만으로 내용이나 누가 발송을 승인했는지는 알기 어렵습니다. 링크 볼륨도 같습니다. 관측 바이트의 증가에는 승인된 백업, 업무량 증가, 소프트웨어 배포, 센서 관측 범위 변경, 미확인 대량 전송이라는 서로 다른 설명이 있습니다. 조사에서는 영향받은 시간과 출발지·목적지로 좁히고, 작업 예약과 전송·종단 로그를 대조합니다.</p>
+<p>이번에는 한 센서의 같은 방향에서 시간 창마다 집계한 총 바이트를 가정합니다. 레코드 수, 양방향 합계, 평균 바이트율을 섞지 마세요. 한 시간 전체가 빠짐없이 관측됐다면 3,600초로 나눠 평균 바이트율을 구할 수 있습니다. 순간 피크나 드롭을 보려면 더 짧은 창과 장비의 카운터가 필요합니다.</p>
+</section>
+
+<section id="line-and-coefficients"><h2>2. 입력 시간, 기울기, 절편을 실제 단위로 읽습니다</h2>
+<p>예측값을 <code>ŷ = m × x + b</code>로 둡니다. <code>x</code>는 관측을 시작한 뒤의 시간 번호이고, <code>ŷ</code>는 해당 한 시간의 예상 볼륨입니다. <code>m</code>은 시간 번호가 1만큼 늘 때 예상 볼륨이 얼마나 달라지는지, <code>b</code>는 시간 번호 0에서 예상한 볼륨입니다. 모델의 입력으로 달력 시각을 그대로 넣으면 절편이 해석하기 어려운 기준점으로 이동할 수 있으므로, 시간 원점을 알려 줄 수 있는 경과 시간을 사용합니다.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="선형회귀에 쓰는 숫자와 단위"><table><thead><tr><th scope="col">기호</th><th scope="col">단위와 의미</th><th scope="col">확인할 조건</th></tr></thead><tbody>
+<tr><td><code>x</code></td><td>경과 시간 번호</td><td>센서 시각과 UTC 기준점을 기록합니다. 관측 누락이 있으면 단순 행 번호로 대체하지 않습니다.</td></tr>
+<tr><td><code>y</code>, <code>ŷ</code></td><td>고정된 한 시간의 실제·예상 MB</td><td>이 예에서 1 MB는 정확히 1,000,000 bytes입니다.</td></tr>
+<tr><td><code>m</code></td><td>한 시간 번호가 증가했을 때의 예상 총량 변화</td><td>현재 관측 경향을 요약합니다. 원인이나 링크의 순간 처리율은 별도 증거로 확인합니다.</td></tr>
+<tr><td><code>b</code></td><td><code>x=0</code>에서 예상한 시간 창의 총량</td><td>시간 원점을 바꾸면 절편도 달라집니다.</td></tr>
+</tbody></table></div>
+<p>예를 들어 시간 0, 1, 2의 관측량이 각각 8, 12, 10 MB였다고 합시다. 직선 <code>ŷ=x+9</code>는 9, 10, 11 MB를 예측합니다. 기울기가 1이어도 실제 관측이 한 시간마다 정확히 1 MB 증가했다는 설명은 성립하지 않습니다. 직선은 여러 점의 평균적 관계를 표현합니다. 같은 이유로 기울기가 양수라는 사실 하나로 정상 업무량 증가와 외부 유출을 구분할 수 없습니다.</p>
+</section>
+
+<section id="load-inspect-and-split"><h2>3. 데이터를 읽고 배열의 모양과 시간 순서를 확인합니다</h2>
+<p><a href="../assets/packet-analysis/day05-forensics/synthetic-link-volume.csv" download>합성 링크 볼륨 CSV 내려받기</a>. 각 행에 <code>elapsed_hour</code>와 <code>bytes_total</code> 두 숫자가 들어 있습니다. 32개 행을 관측 시각 순으로 저장했습니다. 첫 행은 <code>0,48000000</code>입니다. 행의 원 단위는 bytes이고 실습 모델은 이를 MB로 바꿉니다.</p>
+<pre><code>import numpy as np
+
+data = np.genfromtxt("synthetic-link-volume.csv", delimiter=",",
+                     skip_header=1, ndmin=2)
+print(data.shape, data.ndim)          # (32, 2) 2
+hour = data[:, 0]
+volume = data[:, 1] / 1_000_000
+x_train, y_train = hour[:20], volume[:20]
+x_validation, y_validation = hour[20:26], volume[20:26]
+x_test, y_test = hour[26:], volume[26:]</code></pre>
+<p><code>shape=(32, 2)</code>는 행 32개와 열 2개라는 뜻입니다. <code>ndim=2</code>는 행과 열의 두 축을 센 값입니다. 모델에는 시간이라는 입력 특징 하나와 볼륨이라는 예측 대상 하나가 있습니다. 배열 축이 두 개라고 입력 특징이 두 개가 되는 것은 아닙니다. <code>data[:, 1]</code>에서 콜론 앞뒤가 비어 있으면 해당 축의 전 범위를 사용합니다. 열은 0부터 세므로 인덱스 1은 두 번째 열입니다. <code>[:20]</code>은 인덱스 19까지입니다.</p>
+<p>훈련은 시간 0~19, 모델을 비교하는 검증은 20~25, 마지막 시험은 26~31입니다. 미래를 예측하려면 사용 가능한 과거로 학습하고 이후 값을 평가합니다. 시각이 00:00, 01:00, 04:00이라면 행 번호 0·1·2를 시간처럼 쓰는 순간, 두 번째와 세 번째 값의 3시간 간격이 사라집니다. 누락인지 실제 0인지 수집 기록으로 구분한 뒤, 원래 시간 축을 보존하세요. 실습 스크립트는 결측이나 일정하지 않은 시간 간격을 발견하면 중단합니다.</p>
+<p>교재의 Jupyter VM은 당시 Python과 과학 계산 패키지로 구성된 실습 환경입니다. Jupyter에서는 코드와 해설을 셀에 두고 실행할 수 있습니다. 셀을 구간별로 실행하면 이전 커널 상태가 남을 수 있으므로 공유하는 숫자는 커널을 다시 시작해 처음부터 모든 셀을 실행한 결과와 대조합니다. 이번 공개 실습은 NumPy가 설치된 Python에서 실행할 수 있고, 그래프를 다시 만들 때 Matplotlib을 씁니다. TensorFlow 또는 Keras가 없어도 이 예제는 실행됩니다.</p>
+</section>
+
+<section id="residual-and-mse"><h2>4. 잔차와 평균제곱오차를 손으로 검산합니다</h2>
+<p>잔차는 <code>실제값 − 예측값</code>으로 정의합니다. 양수면 실제 관측값이 모델보다 높았고 음수면 낮았습니다. 앞의 작은 예제에서 직선 <code>ŷ=x+9</code>를 적용하면 잔차는 <code>−1, +2, −1 MB</code>입니다. 부호가 있는 값을 단순 합하면 0으로 상쇄됩니다. 평균제곱오차(MSE)는 각 잔차를 제곱한 뒤 개수로 나눕니다. 따라서 <code>(1+4+1)/3 = 2 MB²</code>입니다.</p>
+<p>시간을 쓰지 않고 모든 창을 평균 10 MB로 예측하면 잔차는 <code>−2, +2, 0 MB</code>이고 MSE는 <code>8/3 ≈ 2.667 MB²</code>입니다. 두 모델에 같은 행·단위를 사용하면 숫자를 직접 비교할 수 있습니다. 제곱의 영향으로 큰 잔차가 결과를 강하게 바꿉니다. 잔차가 1, 1, 7 MB이면 MAE(평균절대오차)는 3 MB이지만, MSE는 17 MB²이고 RMSE(평균제곱오차의 제곱근)는 약 4.12 MB입니다. 운영 팀에 MB 단위로 편차를 전달하고 싶으면 RMSE와 오차 분포를 같이 보고하세요.</p>
+<p>갑자기 아주 큰 잔차가 생겼을 때 그 값을 바로 학습 데이터에서 빼면 실제 변경을 가릴 수 있습니다. 수집 재시작, 카운터 리셋, 패킷 손실, 정기 점검, 신규 트래픽을 나누어 확인하고, 제외가 필요했다면 사유와 전후 지표를 기록합니다.</p>
+</section>
+
+<section id="fit-and-plot"><h2>5. NumPy로 직선을 적합하고 결과를 눈으로 확인합니다</h2>
+<p>최소제곱법은 훈련 자료에서 제곱 잔차의 합을 가장 작게 하는 계수를 찾습니다. 행 수가 고정이면 합을 최소화하는 계수와 평균을 최소화하는 계수가 같습니다. 교재의 <code>np.polyfit(x, y, 1)</code>은 기울기, 절편 순서로 계수를 반환하고 <code>np.poly1d</code>로 평가할 수 있습니다. NumPy의 새 다항식 API인 <code>Polynomial.fit</code>은 보통 입력 범위를 스케일링해 수치 계산을 돕습니다. 반환 객체는 <code>model(x)</code>로 직접 평가하고, 원래 시간 축의 계수가 필요하면 <code>model.convert().coef</code>를 사용합니다. 이 배열은 절편부터 올라가는 순서입니다.</p>
+<pre><code>from numpy.polynomial import Polynomial
+
+model = Polynomial.fit(x_train, y_train, deg=1)
+intercept, slope = model.convert().coef
+predicted = model(x_train)
+training_mse = np.mean((y_train - predicted) ** 2)
+print(slope, intercept, training_mse)</code></pre>
+<figure class="diagram"><div class="diagram-scroll" role="region" tabindex="0" aria-label="시간별 관측과 직선 적합 그래프" style="overflow-x:auto">
+<img src="../assets/packet-analysis/day05-forensics/line-fit-volume.png" width="1320" height="570" style="display:block;width:100%;height:auto;min-width:540px" alt="시간 0에서 19까지 훈련 관측에 직선을 맞췄다. 시간 20에서 25까지 검증 관측에서는 실제 값이 선보다 높다. 가로축은 경과 시간 번호, 세로축은 한 시간의 MB 총량이다.">
+</div><figcaption>흰 점은 훈련 기간, 보라 점은 검증 기간입니다. 하늘색 선은 훈련 점만으로 계산했습니다. 검증 쪽에 남는 오차의 방향을 확인해 보세요.</figcaption></figure>
+<p>이번 직선은 기울기 약 <code>2.525</code>, 절편 약 <code>46.623</code>을 얻고 훈련 MSE가 <code>6.047 MB²</code>입니다. 시간 0의 관측 48.000 MB와 예상 46.623 MB는 약 +1.377 MB 차이입니다. 훈련 마지막인 시간 19의 잔차는 +2.663 MB이고, 다음 시간의 실제값 103.000 MB와 예측 97.122 MB의 차이는 +5.878 MB입니다. 시간 20은 학습에 넣지 않은 점입니다. 그 뒤에도 실제값이 계속 위쪽이라면 직선이 시간에 따른 곡률을 놓쳤을 가능성을 검토할 수 있습니다.</p>
+</section>
+
+<section id="practical-lab"><h2>6. 실습 · 예측에서 실제 발생 지점으로 되돌아갑니다</h2>
+<p><a href="../assets/packet-analysis/day05-forensics/link-regression-lab.py" download>링크 볼륨 회귀 실습 스크립트 내려받기</a>. 스크립트와 CSV를 같은 폴더에 두고 실행합니다. 임의의 운영 캡처나 외부 연결은 필요 없습니다.</p>
+<pre><code>python3 link-regression-lab.py linear
+# 동일 그래프를 따로 얻으려면 Matplotlib을 준비합니다.
+python3 link-regression-lab.py linear --plot line-fit-volume.png</code></pre>
+<ol>
+<li>처음 세 행의 시간과 bytes를 직접 읽어 MB로 바꿉니다. 기대값은 48.000, 53.460, 52.040 MB입니다.</li>
+<li>시간 20의 양수 잔차 약 5.878 MB를 찾습니다. 소수점 세 자리로 반올림된 계수로 계산하면 미세한 차이가 날 수 있습니다.</li>
+<li>탐지 업무라면 예상보다 많이 보인 그 한 시간의 볼륨에 어떤 출발지·목적지와 프로토콜이 기여했는지를 묻습니다. 유지보수 일정, 백업 작업, NAT 변경, 흐름 수집 상태를 같이 펼쳐 봅니다.</li>
+</ol>
+<p>여기서 학습한 것은 자료에 가장 잘 맞는 기울기와 절편입니다. 누가 파일을 전송했고 왜 그랬는지는 모델에 입력하지 않았으므로 출력에서 확인할 수 없습니다. 계수를 맞춰 근사하는 일이 실제 운영 질문에 얼마나 도움이 되는지는 다음 회차에서 검증 오차를 비교해 판단합니다.</p>
+</section>
+
+<section id="review"><h2>7. 복습 · 관측과 모델의 답을 구분합니다</h2>
+<h3>1. 32×2 배열에서 모델이 활용하는 정보는 무엇인가요?</h3>
+<p>시간을 입력 특징으로 사용하고, 같은 행의 시간별 볼륨을 학습 대상 값으로 사용합니다. 방향이나 목적지를 함께 제공한 배열이 아니므로 기울기가 어느 목적지 때문에 달라졌는지는 말할 수 없습니다.</p>
+<h3>2. MSE 6.047이 평균 6.047 MB 틀린다는 뜻인가요?</h3>
+<p>MSE는 제곱한 값의 평균이므로 단위가 MB²입니다. 제곱근을 취하면 이 훈련 자료의 RMSE가 약 2.46 MB입니다. 미래 표본의 오차는 따로 측정합니다.</p>
+<h3>3. 관측이 1시간 끊겼다면 해당 창에 0 바이트를 적어도 될까요?</h3>
+<p>정상적으로 수집된 창에서 총량이 0인 경우와 수집이 끊겨 값이 없는 경우를 구분합니다. 결측을 0으로 바꾸면 기울기와 잔차가 모두 달라질 수 있습니다.</p>
+<p class="update">공식 자료 확인 · 2026-12-09. <a href="https://numpy.org/doc/stable/reference/generated/numpy.genfromtxt.html">NumPy genfromtxt</a>, <a href="https://numpy.org/doc/stable/reference/generated/numpy.polyfit.html">NumPy polyfit</a>, <a href="https://numpy.org/doc/stable/reference/generated/numpy.polynomial.polynomial.Polynomial.fit.html">NumPy Polynomial.fit</a>, <a href="https://numpy.org/doc/stable/reference/generated/numpy.polynomial.polynomial.Polynomial.convert.html">NumPy Polynomial.convert</a>, <a href="https://jupyterlab.readthedocs.io/en/latest/user/commands_list.html">JupyterLab 명령</a>, <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.root_mean_squared_error.html">scikit-learn RMSE</a>.</p>
+</section>

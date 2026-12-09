@@ -1214,6 +1214,38 @@
       "updated": "2026-12-09",
       "minutes": 115,
       "editorial_status": "detailed_revision"
+    },
+    {
+      "id": 81,
+      "slug": "81-linear-regression-for-network-volume",
+      "title": "네트워크 볼륨으로 배우는 선형회귀",
+      "description": "시간별 트래픽을 NumPy로 읽고, 직선의 기울기와 잔차·평균제곱오차를 계산합니다.",
+      "day": 5,
+      "day_lesson": 8,
+      "printed_pages": [
+        57,
+        70
+      ],
+      "status": "published",
+      "updated": "2026-12-09",
+      "minutes": 105,
+      "editorial_status": "detailed_revision"
+    },
+    {
+      "id": 82,
+      "slug": "82-overfitting-and-time-aware-validation",
+      "title": "과적합과 시간 순서 검증",
+      "description": "1·2·3·15차 다항식의 훈련·검증 오차를 비교해 예측 모델의 과적합과 외삽 한계를 확인합니다.",
+      "day": 5,
+      "day_lesson": 9,
+      "printed_pages": [
+        71,
+        77
+      ],
+      "status": "published",
+      "updated": "2026-12-09",
+      "minutes": 105,
+      "editorial_status": "detailed_revision"
     }
   ]
 }
